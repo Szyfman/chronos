@@ -116,7 +116,9 @@ const ITEM_BONUSES = {
 
 /* Sets: `pieces` lists the accepted item ids per category; `tiers` unlock by
    the number of categories matched (every tier reached applies). `lore` is a
-   draft line, pending agreement like any trivia. */
+   draft line, pending agreement like any trivia. A `secret` set shows as ❓
+   until the player owns a piece of it in every category, or wears it
+   (setRevealed) — nothing is stored, so it is derived the same on every device. */
 const CUSTOM_SETS = [
   // Level ladder
   { id: 'set_scribes', icon: '✍️', name: 'School of Scribes', name_pt: 'Escola de Escribas',
@@ -150,7 +152,7 @@ const CUSTOM_SETS = [
     tiers: [{ n: 3, fx: [{ k: 'pts', pct: 15, when: { tag: 'roman' } }] }, { n: 4, fx: [{ k: 'every', when: { tag: 'roman' }, n: 5, give: 'hint' }] }],
     lore: 'SPQR — Senatus Populusque Romanus, "the Senate and People of Rome" — was carved on monuments and carried on the legions\' standards; Rome\'s manhole covers still bear it.',
     lore_pt: 'SPQR — Senatus Populusque Romanus, "o Senado e o Povo de Roma" — era gravado em monumentos e levado nos estandartes das legiões; as tampas de bueiro de Roma ainda o exibem.' },
-  { id: 'set_pharaohs', icon: '🏺', name: 'Pharaohs', name_pt: 'Faraós',
+  { id: 'set_pharaohs', secret: true, icon: '🏺', name: 'Pharaohs', name_pt: 'Faraós',
     pieces: { emblem: ['emblem_wheat'], title: ['title_pharaoh'], frame: ['frame_iron'], effect: ['effect_gold_leaf'], theme: ['theme_candlelight'] },
     tiers: [{ n: 3, fx: [{ k: 'pts', pct: 20, when: { era: 'Ancient' } }] }, { n: 5, fx: [{ k: 'miss_shield', id: 'egypt', when: { cult: ['egyptian'] } }] }],
     lore: 'Tutankhamun was buried with a dagger whose blade was forged from meteoritic iron, at a time when smelting iron was still rare in Egypt.',
@@ -160,7 +162,7 @@ const CUSTOM_SETS = [
     tiers: [{ n: 3, fx: [{ k: 'pts', pct: 20, when: { era: 'Classical' } }] }, { n: 4, fx: [{ k: 'pts', pct: 50, when: { missed: true } }] }],
     lore: 'In Raphael\'s School of Athens, Plato points up to the world of ideas while Aristotle holds his hand level, towards the world we see.',
     lore_pt: 'Na Escola de Atenas de Rafael, Platão aponta para cima, para o mundo das ideias, enquanto Aristóteles estende a mão na horizontal, para o mundo que vemos.' },
-  { id: 'set_silk_road', icon: '🐫', name: 'Silk Road', name_pt: 'Rota da Seda',
+  { id: 'set_silk_road', secret: true, icon: '🐫', name: 'Silk Road', name_pt: 'Rota da Seda',
     pieces: { emblem: ['emblem_dragon'], theme: ['theme_lacquer'], effect: ['effect_coins'], title: ['title_number_cruncher'] },
     tiers: [{ n: 3, fx: [{ k: 'pts', pct: 20, when: { tag: 'eastern' } }] }, { n: 4, fx: [{ k: 'every', when: { tag: 'eastern' }, n: 10, give: 'skip' }] }],
     lore: 'The name "Silk Road" is modern: the German geographer Ferdinand von Richthofen coined it in 1877.',
@@ -195,7 +197,7 @@ const CUSTOM_SETS = [
     tiers: [{ n: 3, fx: [{ k: 'pts', pct: 15, when: { cult: ['french'] } }, { k: 'pts', pct: 10, when: { era: 'Modern' } }] }, { n: 4, fx: [{ k: 'streak_lost_skip', min: 10 }] }],
     lore: 'The tricolour cockade, worn from July 1789, became the badge of the French Revolution.',
     lore_pt: 'A cocarda tricolor, usada a partir de julho de 1789, tornou-se o símbolo da Revolução Francesa.' },
-  { id: 'set_cold_war', icon: '🧱', name: 'Cold War', name_pt: 'Guerra Fria',
+  { id: 'set_cold_war', secret: true, icon: '🧱', name: 'Cold War', name_pt: 'Guerra Fria',
     pieces: { emblem: ['emblem_wall_piece'], title: ['title_double_agent'], theme: ['theme_night_sky'], effect: ['effect_seal'] },
     tiers: [{ n: 3, fx: [{ k: 'pts', pct: 20, when: { era: 'Contemporary' } }] }, { n: 4, fx: [{ k: 'miss_shield', id: 'contemporary', when: { era: 'Contemporary' } }] }],
     lore: 'The Berlin Wall stood for 28 years, from August 1961 to November 1989.',
@@ -220,12 +222,12 @@ const CUSTOM_SETS = [
     tiers: [{ n: 3, fx: [{ k: 'pts', pct: 30, when: { tag: 'usa' } }, { k: 'hints', n: 1, mode: 'usa' }] }],
     lore: 'Yellowstone, created in 1872, was the world\'s first national park.',
     lore_pt: 'Yellowstone, criado em 1872, foi o primeiro parque nacional do mundo.' },
-  { id: 'set_outlaws', icon: '🏴‍☠️', name: 'Outlaws', name_pt: 'Fora da Lei',
+  { id: 'set_outlaws', secret: true, icon: '🏴‍☠️', name: 'Outlaws', name_pt: 'Fora da Lei',
     pieces: { title: ['title_outlaw'], emblem: ['emblem_black_cat'], effect: ['effect_coins'] },
     tiers: [{ n: 3, fx: [{ k: 'skip_every', n: 10 }] }],
     lore: 'Blackbeard was said to tuck slow-burning fuses under his hat, so that he went into battle wreathed in smoke.',
     lore_pt: 'Dizia-se que o Barba Negra prendia pavios de queima lenta sob o chapéu, para entrar em combate envolto em fumaça.' },
-  { id: 'set_astronomers', icon: '🌌', name: 'Astronomers', name_pt: 'Astrônomos',
+  { id: 'set_astronomers', secret: true, icon: '🌌', name: 'Astronomers', name_pt: 'Astrônomos',
     pieces: { emblem: ['emblem_owl', 'emblem_clock'], frame: ['frame_zodiac'], theme: ['theme_night_sky'], effect: ['effect_shooting_stars'] },
     tiers: [{ n: 3, fx: [{ k: 'hints', n: 1 }] }, { n: 4, fx: [{ k: 'pts', pct: 10, when: { any: true } }] }],
     lore: 'The twelve signs of the zodiac come from Babylonian astronomy, which split the Sun\'s yearly path across the sky into 12 parts of 30 degrees.',
@@ -236,7 +238,7 @@ const CUSTOM_SETS = [
     tiers: [{ n: 2, fx: [{ k: 'ceiling', x: 40 }] }, { n: 3, fx: [{ k: 'ceiling', x: 48 }] }, { n: 4, fx: [{ k: 'ceiling', x: 64 }] }, { n: 5, fx: [{ k: 'ceiling', x: 80 }] }],
     lore: 'In Rome, the Vestal Virgins kept the sacred fire of Vesta burning for over a thousand years, until it was put out in 394 CE.',
     lore_pt: 'Em Roma, as Virgens Vestais mantiveram o fogo sagrado de Vesta aceso por mais de mil anos, até ele ser apagado em 394 d.C.' },
-  { id: 'set_lord_of_ages', icon: '♾️', name: 'Lord of Ages', name_pt: 'Senhor das Eras',
+  { id: 'set_lord_of_ages', secret: true, icon: '♾️', name: 'Lord of Ages', name_pt: 'Senhor das Eras',
     pieces: { emblem: ['emblem_crown', 'emblem_key'], title: ['title_time_traveller'], frame: ['frame_ouroboros'], effect: ['effect_shooting_stars'], theme: ['theme_night_sky'] },
     tiers: [{ n: 3, fx: [{ k: 'hints', n: 1 }, { k: 'skips', n: 1 }] }, { n: 5, fx: [{ k: 'pts', pct: 15, when: { any: true } }, { k: 'life_shield' }] }],
     lore: 'The ouroboros, a serpent biting its own tail, already appears in a funerary text found in Tutankhamun\'s tomb, in the 14th century BCE.',
@@ -326,6 +328,29 @@ function setPieceCount(set, lo) {
   return Object.keys(set.pieces).filter(function(cat) { return set.pieces[cat].indexOf(lo[cat]) >= 0; }).length;
 }
 function setSize(set) { return Object.keys(set.pieces).length; }
+
+/* The item to wear for each category of a set — the one worn if it is a
+   piece, else the first piece the player can use — or null while a category
+   has no piece unlocked (preview: every item can be used) */
+function setEquipIds(set, lo) {
+  var ids = {};
+  var ok = Object.keys(set.pieces).every(function(cat) {
+    var opts = set.pieces[cat].filter(function(id) { var it = _bnItem(id); return it && isCustomSelectable(it); });
+    if (!opts.length) return false;
+    ids[cat] = opts.indexOf(lo[cat]) >= 0 ? lo[cat] : opts[0];
+    return true;
+  });
+  return ok ? ids : null;
+}
+
+// A secret set is shown once all its pieces are owned, or while it is worn
+function setRevealed(set, lo) {
+  if (!set.secret || customPreview) return true;
+  if (setPieceCount(set, lo) >= set.tiers[0].n) return true;
+  return Object.keys(set.pieces).every(function(cat) {
+    return set.pieces[cat].some(function(id) { var it = _bnItem(id); return it && isCustomUnlocked(it); });
+  });
+}
 
 /* Everything the loadout gives in a run of `mode`:
    { sources: [{ type: 'item'|'set'|'outfit'|'syn', id, icon, name, name_pt,

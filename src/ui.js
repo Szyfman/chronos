@@ -1671,10 +1671,9 @@ function renderProgress(){
   var emblem = selectedCustom('emblem');
   var frame = selectedCustom('frame');
 
-  // The avatar opens the Player Card (bonuses, sets)
+  // The emblem (bigger here) is the button that opens the Player Card
   var html = '<div class="pf-card">';
-  html += '<div class="pf-avatar pf-tap pf-frame-'+frame.style+'" onclick="openPlayerCard()">'+emblem.icon+'</div>';
-  html += '<button class="pf-pcard-btn" onclick="openPlayerCard()">'+t('pc_open')+'</button>';
+  html += '<button class="pf-avatar lg pf-tap pf-frame-'+frame.style+'" onclick="openPlayerCard()" aria-label="'+t('pc_open')+'">'+emblem.icon+'</button>';
   html += '<div class="pf-name-wrap"><input id="pf-name" class="pf-name" type="text" maxlength="'+PLAYER_NAME_MAX+'" autocomplete="off" spellcheck="false"><span class="pf-name-edit">✎</span></div>';
   html += '<div class="pf-title">'+(lang==='pt'?title.name_pt:title.name)+'</div>';
   html += '</div>';
@@ -2030,7 +2029,8 @@ function _customBonusText(item){
   var lines = fx.map(function(f){ return bonusKindIcon(f)+' '+bonusText(f); });
   if(item.cat==='theme' && fx.length) lines.push(t('cu_theme_xp_note'));
   if(!lines.length) lines.push(t('pc_none'));
-  var sets = setsWithItem(item.id);
+  var lo = bonusLoadout();
+  var sets = setsWithItem(item.id).filter(function(s){ return setRevealed(s, lo); });
   if(sets.length) lines.push(t('cu_in_sets').replace('{sets}', sets.map(function(s){ return s.icon+' '+_nm(s); }).join(' · ')));
   return lines.join('\n');
 }
@@ -2041,6 +2041,10 @@ function _customBonusText(item){
    the sets, outfit and synergies in effect, the sets one piece away and every
    set (bonuses.js, documentation/CUSTOM_BONUSES.md). Shows the loadout as the
    menus see it: a Cultures run also wears its culture's theme. */
+// The player's ranking position for the card — null until the ranking
+// exists (Part C, documentation/CLOUD_SYNC.md); then e.g. '#12 · Daily'
+function playerRankLabel(){ return null; }
+
 function openPlayerCard(){
   var pc=document.getElementById('pcard');
   pc.classList.remove('flipped');
@@ -2078,7 +2082,10 @@ function _renderPlayerCard(){
   var f='<div class="pc-hd"><div class="pf-avatar pf-frame-'+frame.style+'">'+emblem.icon+'</div>';
   f+='<div class="pc-id"><div class="pc-name">'+esc(playerName||t('pc_noname'))+'</div>';
   f+='<div class="pc-title">'+esc(_nm(shownTitle()))+'</div>';
-  f+='<div class="pc-lvl">'+t('pf_level').replace('{n}',info.level)+'</div></div></div>';
+  f+='<div class="pc-lvl">'+t('pf_level').replace('{n}',info.level)+'</div>';
+  var rank=playerRankLabel();
+  f+='<div class="pc-rank">🏆 '+t('pc_rank')+' <b>'+(rank?esc(rank):'—')+'</b>'+(rank?'':' <span>'+t('pc_rank_soon')+'</span>')+'</div>';
+  f+='</div></div>';
   f+='<div class="pc-sec">'+t('pc_worn')+'</div>';
   CUSTOM_CATEGORIES.forEach(function(cat){
     var id=lo[cat.id], item=CUSTOMIZATIONS.find(function(c){ return c.id===id; });
@@ -2120,7 +2127,7 @@ function _renderPlayerCard(){
   // One piece away from a set's next extras (sets not in effect yet)
   var almost=CUSTOM_SETS.filter(function(s){
     var n=setPieceCount(s,lo);
-    return active.indexOf(s.id)<0 && n>0 && n===s.tiers[0].n-1;
+    return active.indexOf(s.id)<0 && n>0 && n===s.tiers[0].n-1 && setRevealed(s,lo);
   });
   if(almost.length){
     b+='<div class="pc-sec">'+t('pc_almost')+'</div>';
@@ -2175,7 +2182,11 @@ function _pcChips(r){
 // once in effect, or in preview — its lore
 function _pcSet(set, lo){
   var count=setPieceCount(set,lo), size=setSize(set), on=count>=set.tiers[0].n;
-  var h='<div class="pc-set'+(on?' on':'')+'"><div class="pc-set-hd"><span>'+set.icon+' '+esc(_nm(set))+'</span>';
+  if(!setRevealed(set,lo)){
+    return '<div class="pc-set secret"><div class="pc-set-hd"><span>❓ '+t('pc_secret_set')+'</span>'
+      +'<span class="pc-dots">'+'○'.repeat(size)+'</span></div><div class="pc-lore">'+t('pc_secret_hint')+'</div></div>';
+  }
+  var h='<div class="pc-set'+(on?' on':'')+'"><div class="pc-set-hd"><span>'+set.icon+' '+esc(_nm(set))+(set.secret?' 🤫':'')+'</span>';
   h+='<span class="pc-dots">'+'●'.repeat(count)+'○'.repeat(size-count)+'</span></div>';
   h+='<div class="pc-pieces">'+Object.keys(set.pieces).map(function(cat){
     var ids=set.pieces[cat];
@@ -2187,7 +2198,24 @@ function _pcSet(set, lo){
     h+=tier.fx.map(function(x){ return esc(bonusText(x)); }).join(' · ')+'</div>';
   });
   if(on||customPreview) h+='<div class="pc-lore">'+esc(lang==='pt'?set.lore_pt:set.lore)+'</div>';
+  // Every piece owned: one tap wears the whole set
+  if(count===size) h+='<div class="pc-equip done">'+t('pc_equipped')+'</div>';
+  else if(setEquipIds(set,lo)) h+='<button class="pc-equip" onclick="equipSet(\''+set.id+'\')">'+t('pc_equip')+'</button>';
   return h+'</div>';
+}
+
+// Wears every piece of a set (the ones owned; a piece already worn stays)
+function equipSet(id){
+  var set=CUSTOM_SETS.find(function(s){ return s.id===id; });
+  var ids=set&&setEquipIds(set,bonusLoadout());
+  if(!ids) return;
+  Object.keys(ids).forEach(function(cat){ selectCustomization(ids[cat]); });
+  applyTheme();
+  SFX.play('drop');
+  var back=document.getElementById('pc-back'), top=back.scrollTop;
+  _renderPlayerCard();
+  back.scrollTop=top;
+  renderProgress();
 }
 function _pcPieceName(id){
   var item=CUSTOMIZATIONS.find(function(c){ return c.id===id; });

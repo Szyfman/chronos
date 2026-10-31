@@ -111,7 +111,11 @@ Candlelight, Night Sky, Jerusalem Stone, Greek Vase and Chinese Lacquer: **+10% 
 
 ## Sets
 
-A set lists one or more accepted items per category. Its extras unlock by the number of categories matched; several sets can be active at once. All sets are visible.
+A set lists one or more accepted items per category. Its extras unlock by the number of categories matched; several sets can be active at once.
+
+**Secret sets** (`secret: true`: Pharaohs, Silk Road, Cold War, Outlaws, Astronomers, Lord of Ages) show as ❓ until the player owns a piece of them in every category, or while they are worn — so a player who wears the right pieces by chance discovers them. Nothing is stored: the rule is derived from the items unlocked, the same on every device. They are left out of "One piece away" and of an item's "Piece of" line until revealed.
+
+**Wearing a set**: once a piece of every category is owned, the set's card has a button that wears all of it in one tap (a piece already worn is kept; for a category with several accepted items, the first one owned).
 
 | Set | Pieces | Extras |
 |---|---|---|
@@ -174,10 +178,10 @@ Once the trophy is earned, wearing its outfit again: the trophy's card is dealt 
 
 ## Player Card
 
-Opened by tapping the big emblem in the Progress tab. A card that flips:
+Opened by tapping the emblem of the Progress tab (bigger there, it is the button). A card that flips:
 
-- **Front** — emblem in its frame, name, title, level; the five items worn, each with its bonus in one line (tap opens the item).
-- **Back** — "Your bonuses" (chips by type, greyed when a cap is reached), active sets (pieces ●●○, extras unlocked and next, lore), outfits, origin synergies, and "Almost there" (sets one piece away).
+- **Front** — emblem in its frame, name, title, level, ranking position (a placeholder, `playerRankLabel` in ui.js, until the ranking exists); the five items worn, each with its bonus in one line (tap opens the item).
+- **Back** — "Your bonuses" (chips by type, greyed when a cap is reached), active sets (pieces ●●○, extras unlocked and next, lore), outfits, origin synergies, "One piece away" and every set, each with its "Wear this set" button once owned.
 
 Customization tiles show a small badge with the type of bonus. In-game nothing new is shown except the multiplier; the gameover screen shows one discreet line of chips with the protections and sets that fired, without points.
 
