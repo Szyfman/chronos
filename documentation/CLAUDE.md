@@ -303,9 +303,10 @@ Modes unlocked by a trophy instead of shown on a menu: **United States** (`usa`,
 const basePoints = isInterval(card)
   ? Math.min(30, 10 + Math.floor((card.endYear - card.startYear) / 100))
   : 10;
-// ×2 per full block of 5 consecutive hits, capped at 32×: cards 1–5 → 1×, 6–10 → 2×, 11–15 → 4×, ...
-score += Math.round(basePoints * streakMultiplier(streak));
+score += _hitPoints(card, prev, next, ctx);   // base × (1 + bonus %) × card multipliers × currentMult() + flat bonus
 ```
+
+The multiplier has its own step (`multStep`), not the streak: ×2 every 5 hits up to 32× (cards 1–5 → 1×, 6–10 → 2×, …). **Recovery**: a miss drops it to 1×, but until it is back to the highest step of the run (`multPeak`) it climbs every 3 hits. The streak counter still resets on a miss, so streak trophies are unchanged. Customization bonuses (`src/bonuses.js`, `documentation/CUSTOM_BONUSES.md`) add +% on base points, flat points, card multipliers and, with the Eternal Flame set, a ceiling up to 80×.
 
 **When modifying**:
 - Consider impact on existing trophies (Iron Mind: 500+ points, etc.)
@@ -420,6 +421,8 @@ score += Math.round(basePoints * streakMultiplier(streak));
 **Preview mode**: set `PREVIEW_ENABLED = true` on the feature branch; the game run on the developer's machine (opened as a file or from localhost) then turns preview on by itself — every item becomes selectable (choices kept in memory only, never saved), locked and secret trivia is shown (customization items and trophies: secret trophies are revealed and every locked trophy or family level opens with its trivia), and a 🧪 TEST badge stays on screen. In the Streak tab, "🧪 Tap a day to play its deck" makes any day of the calendar (past, today, future up to 12 months, already won) start a test run of that day's daily (`startTestDaily`); themed and trophy days are outlined in red. A test run counts as an ordinary Classic run with lives but writes nothing daily (no attempt, record, streak, catch-up, daily mode record or date trophy) and is never saved as a run in progress; `DAILY_THEMES` names and counts are checked on load (console warnings). `?nopreview` turns it off locally; it never turns on for the published site. **Set it back to `false` before merging.**
 
 **Sync**: no change needed in `sync.js` — it accepts any id listed in `CUSTOMIZATIONS` under its category.
+
+**Gameplay bonuses** (`src/bonuses.js`, spec in `documentation/CUSTOM_BONUSES.md`): `ITEM_BONUSES` maps item ids to effects (`{ k, … }`, vocabulary at the top of the file); `CUSTOM_SETS` (pieces per category, tiers by pieces matched, a draft `lore`), `OUTFIT_REWARDS` (by `outfit` trophy id) and `ORIGIN_SYNERGIES` add more. `bonusCompute(bonusLoadout(), mode)` gives the totals, with the caps of `BONUS_CAPS`. They apply to every run with lives except the daily (and Free); the loadout is fixed at the run start and saved in `chronos_run` (`runBonus`, game.js). Preview mode: bonuses follow the preview choices. A new item may get an entry in `ITEM_BONUSES` and be listed as a set piece; a new effect kind needs its handling in `_bonusAggregate` and game.js, a sentence in `bonusText` (en + pt) and an icon in `bonusKindIcon`. The Player Card (`openPlayerCard`, ui.js) opens from the Progress tab's avatar.
 
 ### Fixing a Bug
 
@@ -591,6 +594,7 @@ DOM updates (visible to user)
 | `src/ui.js` | Rendering, animations, interactions | Game rules, content data |
 | `src/i18n.js` | Translations, language switching | Game logic, state management |
 | `src/progression.js` | Player profile: name, XP → level, titles, customizations, mode records, era mastery | Rendering (in ui.js) |
+| `src/bonuses.js` | Gameplay bonuses of customization items, sets, outfits and origin synergies (data + totals, `CUSTOM_BONUSES.md`) | Applying them in a run (game.js), the Player Card (ui.js) |
 | `src/dailycards.js` | Daily reward card content (data only) | Daily challenge rules (in game.js) |
 | `src/dailythemes.js` | Themed daily decks: cards each day of the year always deals (data only) | Deck building (`_withDateCards`, game.js) |
 | `assets/bgm.mp3` | Background music | Volume controls (in ui.js) |

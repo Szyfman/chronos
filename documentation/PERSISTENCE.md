@@ -46,7 +46,7 @@ Merge rules are defined at the bottom of this file.
 | Key | Shape | Why it stays |
 |---|---|---|
 | `chronos_sync` | sync bookkeeping (sync.js): user and device id, download cursor, last sync time, this device's counter contribution (`own`) and the totals last written (`base`), the other devices' latest contributions, the choices and history ids last synced, deleted history ids, a hash of the last uploaded row | describes this device's place in the account; removed at logout. Losing it while keeping the progress would make the next sync count this device's progress again — never delete it by hand |
-| `chronos_run` | the run in progress (`RUN_SAVE.md`), written by `saveRun` / cleared by `clearRun` (runsave.js) | a run belongs to the device it is played on; syncing it would allow resuming on two phones and counting it twice |
+| `chronos_run` | the run in progress (`RUN_SAVE.md`), written by `saveRun` / cleared by `clearRun` (runsave.js); since the customization bonuses it also holds the multiplier (`mult`) and the run's bonus state (`bonus`: loadout fixed at the start, protections spent, counters) — optional fields, older saves still load | a run belongs to the device it is played on; syncing it would allow resuming on two phones and counting it twice |
 | `sb-egyrmnrabblsskebkvuh-auth-token` (and keys with that prefix, e.g. `…-code-verifier` during a login) | the login session, written by the Supabase client library (sync.js) | a secret of this device; removed at logout. Not a `chronos_` key because the library names it |
 | `chronos_prune_mark` | 'YYYY-MM-DD' watermark of the timeline sweep | housekeeping of this device's storage |
 | `chronos_music_vol`, `chronos_sfx_vol` | 0–100 | device preference |

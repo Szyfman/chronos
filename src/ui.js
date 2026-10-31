@@ -134,6 +134,7 @@ function drawCard(){
   if(!deck.length){endGame(true);return;}
   currentCard=deck.pop();
   cardCluesUsed=0;
+  bonusOnDraw();   // a free 1st clue (customization bonuses, game.js)
   renderHandCard();
   saveRun();
 }
@@ -161,13 +162,19 @@ function renderHandCard(){
   document.getElementById('g-name').textContent=cName(c);
   document.getElementById('g-cat').textContent=iv?'':cCat(c);
   document.getElementById('score-val').textContent=score;
-  document.getElementById('streak-val').textContent=streak;
+  renderStreak();
   // Clue display: blank, or the last clue revealed
   const clueEl=document.getElementById('hc-clue');
   const clues=cClues(c);
   if(cardCluesUsed>0&&clues&&clues[cardCluesUsed-1]){clueEl.textContent='💡 '+clues[cardCluesUsed-1];clueEl.classList.add('show');}
   else{clueEl.textContent='';clueEl.classList.remove('show');}
   renderSideBtns();
+}
+// The streak and, from 2× up, the score multiplier next to it (game.js, MULTIPLIER)
+function renderStreak(){
+  document.getElementById('streak-val').textContent=streak;
+  const m=document.getElementById('mult-val');
+  if(m){const x=currentMult();m.textContent=x>1?'×'+x:'';}
 }
 function renderLives(){
   const v=document.getElementById('lives-val');
@@ -1664,8 +1671,10 @@ function renderProgress(){
   var emblem = selectedCustom('emblem');
   var frame = selectedCustom('frame');
 
+  // The avatar opens the Player Card (bonuses, sets)
   var html = '<div class="pf-card">';
-  html += '<div class="pf-avatar pf-frame-'+frame.style+'">'+emblem.icon+'</div>';
+  html += '<div class="pf-avatar pf-tap pf-frame-'+frame.style+'" onclick="openPlayerCard()">'+emblem.icon+'</div>';
+  html += '<button class="pf-pcard-btn" onclick="openPlayerCard()">'+t('pc_open')+'</button>';
   html += '<div class="pf-name-wrap"><input id="pf-name" class="pf-name" type="text" maxlength="'+PLAYER_NAME_MAX+'" autocomplete="off" spellcheck="false"><span class="pf-name-edit">✎</span></div>';
   html += '<div class="pf-title">'+(lang==='pt'?title.name_pt:title.name)+'</div>';
   html += '</div>';
@@ -1754,9 +1763,16 @@ function _renderCustomTiles(catId, items, emblem, frame){
     html += '<div class="pf-opt'+(item.id===selected.id?' on':'')+(selectable?'':' locked')+(selectable&&!unlocked?' pv':'')+'" id="pf-opt-'+item.id+'" onclick="'+click+'(\''+item.id+'\')">';
     html += preview;
     html += '<div class="pf-opt-name">'+(hidden?'???':_nm(item))+'</div>';
+    if(!hidden) html += _bonusBadge(item);
     html += '</div>';
   });
   return html + '</div>';
+}
+
+// Corner badge with the kind of bonus an item gives (bonuses.js), if any
+function _bonusBadge(item){
+  var fx = ITEM_BONUSES[item.id];
+  return fx && fx.length ? '<span class="pf-bn">'+bonusKindIcon(fx[0])+'</span>' : '';
 }
 
 // Titles as one-line strips, the size of their section's header: the emoji
@@ -1775,6 +1791,7 @@ function _renderTitleRows(items){
       : ((unlocked ? '' : '🔒 ') + (lvl ? t('pf_level').replace('{n}', lvl.minLevel) : '')).trim();
     html += '<div class="pf-ttl'+(on?' on':'')+(selectable?'':' locked')+(selectable&&!unlocked?' pv':'')+'" onclick="pickTitle(\''+item.id+'\')">';
     html += '<span class="pf-ttl-i">'+titleIcon(item)+'</span><span class="pf-ttl-n">'+esc(_nm(item))+'</span>';
+    html += _bonusBadge(item).replace('pf-bn', 'pf-bn pf-bn-ttl');
     if(right) html += '<span class="pf-ttl-r">'+esc(right)+'</span>';
     html += '</div>';
   });
@@ -2001,9 +2018,182 @@ function openCustomModal(id){
     name: _nm(cat) + ': ' + _nm(item),
     date: date,
     trivia: lang==='pt' ? (item.trivia_pt || item.trivia || '') : (item.trivia || ''),
+    bonus: _customBonusText(item),
     // The current level's title also explains that using it follows the level
     how: _customHowText(item) + (item.cat==='title' && item===levelTitleItem() ? ' '+t('cu_title_follow_note') : '')
   });
+}
+
+// The bonus lines of an item's card: what it gives, and the sets it is a piece of
+function _customBonusText(item){
+  var fx = ITEM_BONUSES[item.id] || [];
+  var lines = fx.map(function(f){ return bonusKindIcon(f)+' '+bonusText(f); });
+  if(item.cat==='theme' && fx.length) lines.push(t('cu_theme_xp_note'));
+  if(!lines.length) lines.push(t('pc_none'));
+  var sets = setsWithItem(item.id);
+  if(sets.length) lines.push(t('cu_in_sets').replace('{sets}', sets.map(function(s){ return s.icon+' '+_nm(s); }).join(' · ')));
+  return lines.join('\n');
+}
+
+// ── PLAYER CARD ───────────────────────────────────────────────────────────
+/* Opened by the avatar of the Progress tab: a card that flips. Front — the
+   profile and the five items worn, each with its bonus; back — the totals,
+   the sets, outfit and synergies in effect, the sets one piece away and every
+   set (bonuses.js, documentation/CUSTOM_BONUSES.md). Shows the loadout as the
+   menus see it: a Cultures run also wears its culture's theme. */
+function openPlayerCard(){
+  var pc=document.getElementById('pcard');
+  pc.classList.remove('flipped');
+  _renderPlayerCard();
+  _pcFlipLabel();
+  document.getElementById('pc-front').scrollTop=0;
+  document.getElementById('pc-back').scrollTop=0;
+  if(!pc.classList.contains('open')) _pushNavState('pcard');
+  document.getElementById('pcard-bg').classList.add('open');
+  pc.classList.add('open');
+}
+function closePlayerCard(){
+  var pc=document.getElementById('pcard');
+  if(!pc.classList.contains('open')) return;
+  _popNavState('pcard');
+  pc.classList.remove('open');
+  document.getElementById('pcard-bg').classList.remove('open');
+}
+function flipPlayerCard(){
+  document.getElementById('pcard').classList.toggle('flipped');
+  SFX.play('drop');
+  _pcFlipLabel();
+}
+function _pcFlipLabel(){
+  var flipped=document.getElementById('pcard').classList.contains('flipped');
+  document.getElementById('pc-flip-btn').textContent=t(flipped?'pc_flip_front':'pc_flip_back');
+  document.getElementById('pc-close-btn').textContent=t('pc_close');
+}
+
+function _renderPlayerCard(){
+  var lo=bonusLoadout(), r=bonusCompute(lo), info=playerLevelInfo();
+  var emblem=selectedCustom('emblem'), frame=selectedCustom('frame');
+
+  // Front: who the player is and what each item worn gives
+  var f='<div class="pc-hd"><div class="pf-avatar pf-frame-'+frame.style+'">'+emblem.icon+'</div>';
+  f+='<div class="pc-id"><div class="pc-name">'+esc(playerName||t('pc_noname'))+'</div>';
+  f+='<div class="pc-title">'+esc(_nm(shownTitle()))+'</div>';
+  f+='<div class="pc-lvl">'+t('pf_level').replace('{n}',info.level)+'</div></div></div>';
+  f+='<div class="pc-sec">'+t('pc_worn')+'</div>';
+  CUSTOM_CATEGORIES.forEach(function(cat){
+    var id=lo[cat.id], item=CUSTOMIZATIONS.find(function(c){ return c.id===id; });
+    var fx=item?(ITEM_BONUSES[item.id]||[]):[];
+    var look=!item?'—'
+      : cat.id==='frame'?'<div class="pf-avatar sm pf-frame-'+item.style+'">'+emblem.icon+'</div>'
+      : cat.id==='theme'?'<div class="pf-th-sw th-'+item.style+'">'+item.icon+'</div>'
+      : cat.id==='title'?titleIcon(item):item.icon;
+    f+='<div class="pc-slot"'+(item?' onclick="openCustomModal(\''+item.id+'\')"':'')+'>';
+    f+='<div class="pc-slot-i">'+look+'</div><div class="pc-slot-b">';
+    f+='<div class="pc-slot-c">'+esc(_nm(cat))+'</div><div class="pc-slot-n">'+esc(item?_nm(item):'—')+'</div>';
+    f+='<div class="pc-slot-x">'+(fx.length?fx.map(function(x){ return esc(bonusText(x)); }).join('<br>'):t('pc_none'))+'</div>';
+    f+='</div></div>';
+  });
+  f+='<div class="pc-note">'+t('pc_rules')+'</div>';
+  document.getElementById('pc-front').innerHTML=f;
+
+  // Back: totals, then sets, outfit and synergies
+  var b='<div class="pc-sec">'+t('pc_bonuses')+'</div><div class="pc-chips">';
+  var chips=_pcChips(r);
+  b+=chips.length?chips.map(function(c){
+    return '<span class="pc-chip'+(c.capped?' capped':'')+'">'+c.i+' '+esc(c.s)+(c.capped?' · '+t('pc_capped'):'')+'</span>';
+  }).join(''):'<span class="pc-empty">'+t('pc_none')+'</span>';
+  b+='</div>';
+
+  var active=r.sources.filter(function(s){ return s.type==='set'; }).map(function(s){ return s.id; });
+  b+='<div class="pc-sec">'+t('pc_sets')+'</div>';
+  b+=active.length?CUSTOM_SETS.filter(function(s){ return active.indexOf(s.id)>=0; }).map(function(s){ return _pcSet(s,lo); }).join('')
+    :'<div class="pc-empty">'+t('pc_empty')+'</div>';
+
+  r.sources.filter(function(s){ return s.type==='outfit'||s.type==='syn'; }).forEach(function(s){
+    var syn=s.type==='syn'&&ORIGIN_SYNERGIES.find(function(x){ return x.id===s.id; });
+    b+='<div class="pc-sec">'+t(s.type==='outfit'?'pc_outfit':'pc_syn')+'</div><div class="pc-set on">';
+    b+='<div class="pc-set-hd"><span>'+s.icon+' '+esc(lang==='pt'?s.name_pt:s.name)+'</span></div>';
+    if(syn) b+='<div class="pc-lore">'+esc(lang==='pt'?syn.desc_pt:syn.desc)+'</div>';
+    b+='<div class="pc-tier on">'+s.fx.map(function(x){ return esc(bonusText(x)); }).join(' · ')+'</div></div>';
+  });
+
+  // One piece away from a set's next extras (sets not in effect yet)
+  var almost=CUSTOM_SETS.filter(function(s){
+    var n=setPieceCount(s,lo);
+    return active.indexOf(s.id)<0 && n>0 && n===s.tiers[0].n-1;
+  });
+  if(almost.length){
+    b+='<div class="pc-sec">'+t('pc_almost')+'</div>';
+    b+=almost.map(function(s){ return _pcSet(s,lo); }).join('');
+  }
+
+  b+='<details class="pc-all"><summary>'+t('pc_all_sets').replace('{n}',CUSTOM_SETS.length)+'</summary>';
+  b+=CUSTOM_SETS.map(function(s){ return _pcSet(s,lo); }).join('')+'</details>';
+  document.getElementById('pc-back').innerHTML=b;
+}
+
+/* Totals of the loadout as chips: resources and "every card" with their caps,
+   +% per kind of card added up, and every other effect once — the ones that
+   only keep their best value (ceiling, intervals…) from the totals */
+function _pcChips(r){
+  var a=r.agg, out=[];
+  [['lives','❤️'],['hints','💡'],['skips','⏭️']].forEach(function(p){
+    if(a[p[0]]) out.push({ i:p[1], s:bonusText({ k:p[0], n:a[p[0]] }), capped:!!a.capped[p[0]] });
+  });
+  if(a.general) out.push({ i:'📈', s:bonusText({ k:'pts', pct:a.general, when:{ any:true } }), capped:!!a.capped.general });
+  var by={}, order=[];
+  a.pts.forEach(function(p){
+    if(p.when.any) return;
+    var w=bonusWhenText(p.when);
+    if(!(w in by)){ by[w]=0; order.push(w); }
+    by[w]+=p.pct;
+  });
+  order.forEach(function(w){ out.push({ i:'📈', s:'+'+by[w]+'% '+(lang==='pt'?'em ':'on ')+w }); });
+  var best=[];
+  if(a.hintEvery) best.push({ k:'hint_every', n:a.hintEvery });
+  if(a.skipEvery) best.push({ k:'skip_every', n:a.skipEvery });
+  if(a.streakLostSkip) best.push({ k:'streak_lost_skip', min:a.streakLostSkip });
+  if(a.multStep) best.push({ k:'mult_step', n:a.multStep });
+  if(a.ceiling>MULT_BASE_MAX) best.push({ k:'ceiling', x:a.ceiling });
+  if(a.multFloor) best.push({ k:'mult_floor', after:a.multFloor.after, x:a.multFloor.x });
+  if(a.tight) best.push({ k:'tight', x:a.tight.x, gap:a.tight.gap });
+  if(a.flat) best.push({ k:'flat', n:a.flat });
+  if(a.xp) best.push({ k:'xp', pct:a.xp });
+  best.forEach(function(f){ out.push({ i:bonusKindIcon(f), s:bonusText(f) }); });
+  var kept=['lives','hints','skips','pts','deal','hint_every','skip_every','streak_lost_skip','mult_step','ceiling','mult_floor','tight','flat','xp'];
+  var seen={};
+  r.sources.forEach(function(src){ src.fx.forEach(function(f){
+    if(kept.indexOf(f.k)>=0) return;
+    var s=bonusText(f);
+    if(seen[s]) return;
+    seen[s]=true; out.push({ i:bonusKindIcon(f), s:s });
+  }); });
+  return out;
+}
+
+// A set: its pieces (worn ones lit), its extras by number of pieces, and —
+// once in effect, or in preview — its lore
+function _pcSet(set, lo){
+  var count=setPieceCount(set,lo), size=setSize(set), on=count>=set.tiers[0].n;
+  var h='<div class="pc-set'+(on?' on':'')+'"><div class="pc-set-hd"><span>'+set.icon+' '+esc(_nm(set))+'</span>';
+  h+='<span class="pc-dots">'+'●'.repeat(count)+'○'.repeat(size-count)+'</span></div>';
+  h+='<div class="pc-pieces">'+Object.keys(set.pieces).map(function(cat){
+    var ids=set.pieces[cat];
+    return '<span class="pc-piece'+(ids.indexOf(lo[cat])>=0?' on':'')+'">'+ids.map(_pcPieceName).join(t('pc_or'))+'</span>';
+  }).join('')+'</div>';
+  set.tiers.forEach(function(tier){
+    var got=count>=tier.n;
+    h+='<div class="pc-tier'+(got?' on':'')+'"><b>'+(got?'✓ ':'')+t('pc_tier').replace('{n}',tier.n)+'</b> ';
+    h+=tier.fx.map(function(x){ return esc(bonusText(x)); }).join(' · ')+'</div>';
+  });
+  if(on||customPreview) h+='<div class="pc-lore">'+esc(lang==='pt'?set.lore_pt:set.lore)+'</div>';
+  return h+'</div>';
+}
+function _pcPieceName(id){
+  var item=CUSTOMIZATIONS.find(function(c){ return c.id===id; });
+  if(!item) return esc(id);
+  if(_customHidden(item)) return '???';
+  return esc(_nm(item))+(isCustomSelectable(item)?'':' 🔒');
 }
 
 // Progress bar under a locked long-term trophy (nothing for yes/no goals)
@@ -2127,7 +2317,8 @@ function startSecretMode(mode){
 }
 
 /* Fills and opens the trophy/customization detail modal.
-   o: { icon, iconHtml?, earned, badge?, name, date (ISO or ''), trivia, how, action? }
+   o: { icon, iconHtml?, earned, badge?, name, date (ISO or ''), trivia, how, action?, bonus? }
+   bonus: an item's gameplay bonus lines, shown under the name.
    action: { label, mode } — a button that starts that secret mode.
    iconHtml (our own markup, e.g. a framed avatar) replaces the icon text;
    badge overrides the earned badge text (preview mode).
@@ -2166,6 +2357,11 @@ function _showTpModal(o){
       dateEl.textContent = (lang==='pt'?'Conquistado em ':'Earned on ') + ds;
     }
   }
+
+  // Gameplay bonus of a customization item (bonuses.js), locked or not
+  var bonusEl = document.getElementById('tp-modal-bonus');
+  bonusEl.textContent = o.bonus || '';
+  bonusEl.style.display = o.bonus ? '' : 'none';
 
   // Section label and body
   var lbl = document.getElementById('tp-modal-section-lbl');
@@ -2613,6 +2809,7 @@ function _closePanel(panel) {
     case 'cultures': closeCultures(); break;
     case 'dailycard': closeDailyCard(); break;
     case 'tpmodal': closeTrophyModal(); break;
+    case 'pcard': closePlayerCard(); break;
     case 'fact': closeFact(); break;
   }
 }

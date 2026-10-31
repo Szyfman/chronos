@@ -60,9 +60,18 @@ Remaining window: the app dying *inside* the single JS task between `recordCardR
   score: 340, streak: 4, lives: 2,
   hints: 2, skip: 1,          // null = unlimited (Free play: Infinity isn't JSON)
   flags: { aidsUsed: true, minGap: 12, maxMissDelta: 300, lastLifeHits: 0, maxStreak: 7, lastMiss: 'Sun Tzu' },  // runFlags minus dailyFinished (set by endGame); minGap null = Infinity; lastMiss: card name or null
-  daily: null                 // or { date: '2026-10-18', attempt: 2, recover: false }
+  daily: null,                // or { date: '2026-10-18', attempt: 2, recover: false }
+  mult: { step: 2, prog: 1, peak: 5 },   // score multiplier (game.js, MULTIPLIER): step 2 = 4×; peak = step before the last miss (Recovery)
+  bonus: {                    // customization bonuses of the run (CUSTOM_BONUSES.md), or null (daily, Free, none)
+    lo: { title: 'title_pharaoh', emblem: 'emblem_wheat', frame: 'frame_iron', effect: 'effect_gold_leaf', theme: 'theme_candlelight', forcedTheme: false, fx: true },  // loadout fixed at the run start
+    used: { life: true }, prot: 1, lifeGain: 0,   // protections spent; lives gained mid-run
+    cnt: { 'set_spqr:0': 7 }, freeClues: 1,      // hits counted by `every` rules; clues of the card in hand shown for free
+    fired: ['life']           // protections and gains that happened (gameover chips)
+  }
 }
 ```
+
+- `mult` and `bonus` are optional (since the customization bonuses): a save without `mult` derives it from the streak (`multFromStreak`); a missing or broken `bonus` — or one naming an item an update removed — only drops the bonuses, never the run. Bonuses come from `lo`, never from the items worn when the run resumes.
 
 - Cards are stored by **English name** (the same key as `chronos_card_stats` / `chronos_discovered`; all 505 names are unique) and looked up in `CARDS`/`INTERVALS` on resume. The full deck as names is ~10 KB.
 - The deck is stored **in order**, so the resumed run draws exactly the same cards: closing the app never re-rolls the hand or the deck.

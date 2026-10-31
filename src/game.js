@@ -753,6 +753,8 @@ function _resetRunDom(){
   var _pv = document.getElementById('placed-val');
   if(_sv) _sv.textContent = '0';
   if(_stv) _stv.textContent = '0';
+  var _mv = document.getElementById('mult-val');
+  if(_mv) _mv.textContent = '';
   if(_pv) _pv.textContent = '0';
 
   // Reset hand card to blank state
@@ -864,8 +866,15 @@ function initGame(){
     }
     else setPlayMode('lives');
   }
+  multStep=0;multProg=0;multPeak=0;
+  // Bonuses of the items worn, fixed for the whole run (never in the daily)
+  _resetRunBonus(_bonusesAllowed()?bonusLoadout():null);
   var _rules=playModeRules();
   lives=_rules.lives;hints=_rules.hints;skip=_rules.skip;
+  if(runBonus.on){
+    lives+=runBonus.agg.lives; hints=Math.max(0,hints+runBonus.agg.hints); skip=Math.max(0,skip+runBonus.agg.skips);
+    if(playMode!=='review') _bonusDealEarly();   // a Review deck is picked by the player's misses
+  }
   // Daily challenge overrides
   if(_isDailyChallenge){
     // Two-stage seeding: WHICH 18 cards comes from the plain day seed, so every
@@ -940,6 +949,13 @@ function resumeSavedRun(){
   if(_isDailyChallenge){ hints=0; skip=0; }
   _resetRunFlags();
   Object.keys(s.flags).forEach(function(k){ runFlags[k]=s.flags[k]; });
+  // The run's own bonuses, from the loadout it started with
+  _resetRunBonus(s.bonus&&_bonusesAllowed()?s.bonus.lo:null);
+  if(runBonus.on){
+    ['used','prot','lifeGain','cnt','fired'].forEach(function(k){ runBonus[k]=s.bonus[k]; });
+    runBonus.freeClues=s.current?Math.min(s.bonus.freeClues,s.clues):0;
+  }
+  multStep=s.mult.step; multProg=s.mult.prog; multPeak=s.mult.peak;
   gameActive=true; _pendingDraw=false;
 
   document.getElementById('intro').classList.remove('show');
@@ -947,7 +963,7 @@ function resumeSavedRun(){
   if(_isDailyChallenge) _applyDailyControls();
   _renderRunHeader();
   document.getElementById('score-val').textContent=score;
-  document.getElementById('streak-val').textContent=streak;
+  renderStreak();
   var _pv=document.getElementById('placed-val');if(_pv)_pv.textContent=timeline.length;
 
   if(_runExpired){ _voluntaryEnd=true; endGame(false); return true; }   // the day closed at midnight
@@ -1018,17 +1034,145 @@ function trophyAllowedInMode(def){
   return true;
 }
 
-// ── GAME LOGIC ────────────────────────────────────────────────────────────
-/* Streak multiplier: grows ×STREAK_MULT_GROWTH for every full block of
-   STREAK_STEP consecutive hits, up to STREAK_MULT_MAX. `streakBefore` is the
-   streak before this card, so cards 1–5 score 1×, 6–10 2×, 11–15 4×,
-   16–20 8×, 21–25 16×, 26+ 32×. A miss resets it to 1×.
-   The cap matters because score becomes XP: uncapped, a 50-hit streak
-   would be worth ~51k points and a 100-hit one ~51M. */
-const STREAK_STEP = 5, STREAK_MULT_GROWTH = 2, STREAK_MULT_MAX = 32;
-function streakMultiplier(streakBefore){
-  return Math.min(STREAK_MULT_MAX, Math.pow(STREAK_MULT_GROWTH, Math.floor(streakBefore / STREAK_STEP)));
+// ── MULTIPLIER ────────────────────────────────────────────────────────────
+/* The score multiplier has its own step (multStep, state.js), apart from the
+   streak counter: 1×, 2×, 4×, 8×, 16×, 32×, one step up every MULT_STEP_HITS
+   hits. Without misses this is the old streak rule: cards 1–5 score 1×,
+   6–10 2×, 11–15 4×, 16–20 8×, 21–25 16×, 26+ 32×.
+   Recovery: a miss drops it to 1× and resets the streak, but until it is
+   back to the highest step reached in the run (multPeak) it climbs every
+   MULT_RECOVERY_HITS hits instead — a long run with a miss or two still
+   scores well, while a run without misses still scores best.
+   Past 32× only with the Eternal Flame set (bonuses.js, `ceiling`): +16× a
+   step up to the ceiling. The cap matters because score becomes XP:
+   uncapped, a 50-hit streak would be worth ~51k points and a 100-hit one ~51M. */
+const MULT_STEP_HITS = 5, MULT_RECOVERY_HITS = 3, MULT_BASE_MAX = 32, MULT_PAST_STEP = 16;
+function _multCeiling(){ return runBonus.on ? runBonus.agg.ceiling : MULT_BASE_MAX; }
+function _multMaxStep(){ return 5 + Math.ceil(Math.max(0, _multCeiling() - MULT_BASE_MAX) / MULT_PAST_STEP); }
+function multValue(step){
+  return step <= 5 ? Math.pow(2, step) : Math.min(_multCeiling(), MULT_BASE_MAX + MULT_PAST_STEP * (step - 5));
 }
+function currentMult(){ return multValue(multStep); }
+// After a hit has scored: one hit more towards the next step
+function _multAdvance(){
+  if(multStep >= _multMaxStep()){ multProg = 0; return; }   // at the ceiling: nothing to count
+  multProg++;
+  var len = multStep < multPeak ? MULT_RECOVERY_HITS : ((runBonus.on && runBonus.agg.multStep) || MULT_STEP_HITS);
+  if(multProg >= len && multStep < _multMaxStep()){ multStep++; multProg = 0; }
+}
+// A miss: back to 1× — or to the Ouroboros floor — remembering the step reached
+function _multDrop(){
+  multPeak = Math.max(multPeak, multStep);
+  var f = runBonus.on && runBonus.agg.multFloor;
+  multStep = f && timeline.length >= f.after ? Math.round(Math.log2(f.x)) : 0;
+  multProg = 0;
+}
+// The multiplier of a run saved before Recovery existed, from its streak
+function multFromStreak(s){
+  return { step: Math.min(5, Math.floor(s / MULT_STEP_HITS)), prog: s % MULT_STEP_HITS, peak: 0 };
+}
+
+// ── CUSTOMIZATION BONUSES ─────────────────────────────────────────────────
+/* What the items worn give (bonuses.js, documentation/CUSTOM_BONUSES.md),
+   fixed when the run starts: every run with lives except the daily — Free
+   play has unlimited aids anyway. Saved with the run (runsave.js).
+   runBonus: { on, lo (loadout), agg (totals), sources, used (protections
+   spent), prot (how many), lifeGain, cnt (hits counted by `every` rules),
+   freeClues (clues of the card in hand shown for free), fired (protections
+   and gains that happened, for the gameover chips) } */
+var runBonus = null;
+function _resetRunBonus(lo){
+  runBonus = { on:false, lo:null, agg:null, sources:[], used:{}, prot:0, lifeGain:0, cnt:{}, freeClues:0, fired:[] };
+  if(!lo) return;
+  var r = bonusCompute(lo, gameMode);
+  runBonus.on = true; runBonus.lo = lo; runBonus.agg = r.agg; runBonus.sources = r.sources;
+}
+_resetRunBonus(null);
+function _bonusesAllowed(){ return playMode !== 'free' && !_isDailyChallenge; }
+
+// Protections: each once per run, BONUS_CAPS.protections in all
+function _canProtect(kind){ return runBonus.on && !runBonus.used[kind] && runBonus.prot < BONUS_CAPS.protections; }
+function _protect(kind, noticeKey){
+  runBonus.used[kind] = true; runBonus.prot++;
+  runBonus.fired.push(kind.indexOf('miss:') === 0 ? 'life' : kind);
+  queueNotice({ text: t(noticeKey) });
+}
+
+// Facts about a placement the card doesn't hold, read before it is recorded
+function _bonusCtx(card){
+  var s = cardStats[card.name];
+  return { fresh: !discoveredCards.has(card.name), mastered: isCardMastered(s), missed: !!s && (s.amiss|0) > 0,
+    nohint: cardCluesUsed <= runBonus.freeClues, solo: normalizeEraFilter(eraFilter).length === 1 };
+}
+
+// Points of a correct placement, before the card joins the timeline
+function _hitPoints(card, prev, next, ctx){
+  var base = isInterval(card) ? Math.min(30, 10 + Math.floor((card.endYear - card.startYear) / 100)) : 10;
+  if(!runBonus.on) return Math.round(base * currentMult());
+  var a = runBonus.agg, x = 1;
+  if(a.spark && streak >= a.spark.min) base += a.spark.n;
+  base *= 1 + bonusCardPct(a, card, ctx) / 100;
+  if(a.tight && prev && next && cardYear(next) - cardYear(prev) <= a.tight.gap) x *= a.tight.x;
+  if(a.thirteen && timeline.length === 12) x *= 13;   // this hit is the run's 13th
+  if(a.cardX[card.name]) x *= a.cardX[card.name];
+  return Math.round(base * x * currentMult()) + a.flat;
+}
+
+// Hints, skips and lives earned by a hit (periodic bonuses)
+function _bonusOnHit(card, ctx){
+  var a = runBonus.agg, changed = false;
+  if(a.skipEvery && timeline.length % a.skipEvery === 0 && isFinite(skip)){ skip++; changed = true; }
+  a.every.forEach(function(r){
+    if(!bonusMatch(r.when, card, ctx)) return;
+    var n = runBonus.cnt[r.key] = (runBonus.cnt[r.key]|0) + 1;
+    if(n % r.n !== 0 || (r.once && n > r.n)) return;
+    if(r.give === 'hint' && isFinite(hints)){ hints++; changed = true; }
+    else if(r.give === 'skip' && isFinite(skip)){ skip++; changed = true; }
+    else if(r.give === 'life' && livesMode && runBonus.lifeGain < BONUS_CAPS.lifeGain){
+      runBonus.lifeGain++; lives++; renderLives(); runBonus.fired.push('gain_life');
+      queueNotice({ text: t('bn_life_gain') });
+    }
+  });
+  if(changed) renderSideBtns();
+}
+
+// Skips and clues a miss gives (bonuses)
+function _bonusOnMiss(lostStreak){
+  var a = runBonus.agg, changed = false;
+  if(a.skipOnMiss && isFinite(skip)){ skip++; changed = true; }
+  if(a.streakLostSkip && lostStreak >= a.streakLostSkip && isFinite(skip)){ skip++; changed = true; }
+  if(a.clueOnMiss && _revealFreeClue()) changed = true;
+  if(changed) renderSideBtns();
+}
+
+// Shows the next clue of the card in hand without spending a hint: it is not
+// "using a hint" (Pure Memory, Cassandra)
+function _revealFreeClue(){
+  var pool = currentCard && (lang === 'pt' ? currentCard.clues_pt : currentCard.clues);
+  if(!pool || cardCluesUsed >= 3 || !pool[cardCluesUsed]) return false;
+  cardCluesUsed++; runBonus.freeClues++;
+  var clueEl = document.getElementById('hc-clue');
+  clueEl.textContent = '💡 ' + pool[cardCluesUsed - 1]; clueEl.classList.add('show');
+  return true;
+}
+// A card just drawn: its free 1st clue, if a bonus covers it
+function bonusOnDraw(){
+  runBonus.freeClues = 0;
+  if(runBonus.on && currentCard && bonusFreeClue(runBonus.agg, currentCard)) _revealFreeClue();
+}
+
+// Outfit cards come out among the next draws — never the first one, which
+// can't be missed (deck.pop draws from the end)
+function _bonusDealEarly(){
+  runBonus.agg.deal.forEach(function(name){
+    var i = deck.findIndex(function(c){ return c.name === name; });
+    if(i < 0 || deck.length < 3) return;
+    var c = deck.splice(i, 1)[0];
+    deck.splice(Math.max(0, deck.length - 1 - Math.floor(Math.random() * 11)), 0, c);
+  });
+}
+
+// ── GAME LOGIC ────────────────────────────────────────────────────────────
 
 // Tallies one placement attempt in cardStats (state.js) and saves right away,
 // so a closed tab never loses it. Skipped cards are not attempts.
@@ -1059,6 +1203,8 @@ function attemptPlacement(idx){
   const cy=cardYear(card);
   const prev=timeline[idx-1],next=timeline[idx];
   const valid=(!prev||cy>=cardYear(prev))&&(!next||cy<=cardYear(next));
+  // Bonus facts (new card, mastered, missed before…) as they were before this placement
+  const ctx=runBonus.on?_bonusCtx(card):null;
   // The first card of a run lands on an empty timeline and can't be wrong,
   // so it says nothing about the player's knowledge
   if(timeline.length>0) recordCardResult(card, valid);
@@ -1072,19 +1218,22 @@ function attemptPlacement(idx){
     if(livesMode&&lives===1) runFlags.lastLifeHits++;
     // Interval scoring: bonus for duration (longer empires = harder to place precisely)
     SFX.play('correct');
-    const basePoints=isInterval(card)?Math.min(30,10+Math.floor((card.endYear-card.startYear)/100)):10;
-    timeline.splice(idx,0,card);score+=Math.round(basePoints*streakMultiplier(streak));streak++;currentCard=null;
+    const pts=_hitPoints(card,prev,next,ctx);
+    timeline.splice(idx,0,card);score+=pts;streak++;currentCard=null;
+    _multAdvance();
     // Best streak only where streak trophies can unlock, so its bar never runs ahead of them
     if(streak>bestStreak&&playModeRules().trophies!=='none'){ bestStreak=streak; saveBestStreak(); }
     if(streak>(runFlags.maxStreak|0)) runFlags.maxStreak=streak;
-    // Streak reward: +1 hint every 20 in a row (pointless when hints are unlimited)
-    if(streak>0&&streak%20===0&&isFinite(hints)){hints++;renderSideBtns();showStreakToast();}
+    // Streak reward: +1 hint every 20 in a row — fewer with some bonuses (pointless when hints are unlimited)
+    const hintEvery=(runBonus.on&&runBonus.agg.hintEvery)||20;
+    if(streak>0&&streak%hintEvery===0&&isFinite(hints)){hints++;renderSideBtns();showStreakToast();}
+    if(runBonus.on) _bonusOnHit(card,ctx);
     saveRun();   // right after the card stats, so a resumed run starts after this card
     _placement={ card:card.name, ok:true }; checkTrophies(true); _placement=null;
     renderTimeline();
     if(!playHitEffect(document.querySelectorAll('#timeline .timeline-card')[idx]))SFX.play('drop');
     document.getElementById('score-val').textContent=score;
-    document.getElementById('streak-val').textContent=streak;
+    renderStreak();
     var _pv=document.getElementById('placed-val');if(_pv)_pv.textContent=timeline.length;
     setTimeout(()=>{const cards=document.querySelectorAll('.timeline-card');if(cards[idx])cards[idx].scrollIntoView({behavior:'smooth',block:'center'});},100);
     _pendingDraw=true;showFeedback(true);
@@ -1092,8 +1241,21 @@ function attemptPlacement(idx){
     else{_pendingDraw=false;drawCard();}
   } else {
     if(!hitSoundOn()){ SFX.play('drop'); SFX.play('wrong'); }
-    const lostStreak=streak;
-    streak=0;document.getElementById('streak-val').textContent=streak;
+    /* Protections (bonuses), at most one per miss: a wish erases the miss;
+       the streak shield keeps a streak of 10+ (and its multiplier); a shield
+       for the card's kind, or the life shield, keeps the life */
+    let keepStreak=false,keepLife=false;
+    if(runBonus.on){
+      const ba=runBonus.agg;
+      const ms=ba.missShields.find(m=>bonusMatch(m.when,card,{})&&_canProtect('miss:'+m.id));
+      if(ba.wish&&_canProtect('wish')){ _protect('wish','bn_wish'); keepStreak=keepLife=true; }
+      else if(ba.streakShield&&streak>=10&&_canProtect('streak')){ _protect('streak','bn_streak'); keepStreak=true; }
+      else if(ms){ _protect('miss:'+ms.id,'bn_life'); keepLife=true; }
+      else if(ba.lifeShield&&_canProtect('life')){ _protect('life','bn_life'); keepLife=true; }
+    }
+    const lostStreak=keepStreak?0:streak;
+    if(!keepStreak){ streak=0; _multDrop(); }
+    renderStreak();
     /* What the miss message needs (showFeedback): the direction, how many
        placed cards the player must move past (`cards`) and by how many years
        the slot missed (`years`: from the card to the nearest card of the slot
@@ -1119,10 +1281,14 @@ function attemptPlacement(idx){
     // a long streak (Icarus) or the same card again (Sisyphus) — are checked
     // right away, as misses otherwise only reach checkTrophies on the next hit
     if(yearDelta!==null&&yearDelta>runFlags.maxMissDelta) runFlags.maxMissDelta=yearDelta;
-    _placement={ card:card.name, ok:false, streak:lostStreak, hinted:cardCluesUsed>0 };
+    // Clues shown for free by a bonus are not a hint used (Cassandra)
+    _placement={ card:card.name, ok:false, streak:lostStreak, hinted:cardCluesUsed>runBonus.freeClues };
     checkTrophies(true); _placement=null;
     runFlags.lastMiss=card.name;
-    if(livesMode){ lives--; renderLives(); }
+    if(livesMode&&!keepLife){ lives--; renderLives(); }
+    if(runBonus.on) _bonusOnMiss(lostStreak);
+    // Phoenix: the last life lost comes back, once
+    if(livesMode&&lives<=0&&runBonus.on&&runBonus.agg.phoenix&&_canProtect('phoenix')){ _protect('phoenix','bn_phoenix'); lives=1; renderLives(); }
     saveRun();
     if(livesMode&&lives<=0) setTimeout(()=>endGame(false),700);
   }
@@ -1153,7 +1319,8 @@ function endGame(won){
   _pendingGameRecord = buildGameRecord(won);
   _eagerSaveDiscovered();
   checkTrophies();
-  _lastXpResult = awardXp(Math.floor(score*playModeRules().xp));
+  // Themes and the Graduate synergy add XP, never points (bonuses.js)
+  _lastXpResult = awardXp(Math.floor(score*playModeRules().xp*(1+(runBonus.on?runBonus.agg.xp:0)/100)));
   announceCustomUnlocks();
   // Restore history button
   document.getElementById('hist-btn').style.visibility='';
@@ -1173,6 +1340,7 @@ function endGame(won){
   document.getElementById('go-again-btn').textContent=t('play_again');
   _renderDailyGameover();
   _renderGameoverXp(true);
+  _renderGameoverBonus();
   // stopMusic(true);
   document.getElementById('gameover').classList.add('show');
   // Everything this run counted is saved: let the cloud copy catch up
@@ -1204,6 +1372,22 @@ function _renderGameoverXp(animate){
   if(r.newTitle) html+='<div class="go-xp-note">'+t('go_new_title').replace('{name}',lang==='pt'?r.newTitle.name_pt:r.newTitle.name)+'</div>';
   box.innerHTML=html;
   if(animate) setTimeout(function(){ var f=document.getElementById('go-xp-fill'); if(f) f.style.width=pct(a)+'%'; }, 350);
+}
+
+// One discreet line of chips: the sets, outfit and synergies worn, and the
+// protections and gains that fired — never their points
+function _renderGameoverBonus(){
+  var box=document.getElementById('go-bonus');
+  if(!box) return;
+  var chips=[];
+  if(runBonus.on){
+    runBonus.sources.forEach(function(s){
+      if(s.type==='item') return;
+      chips.push(s.icon+' '+(lang==='pt'?s.name_pt:s.name)+(s.type==='set'&&s.count<s.size?' '+s.count+'/'+s.size:''));
+    });
+    runBonus.fired.forEach(function(k){ chips.push(t('bn_chip_'+k)); });
+  }
+  box.innerHTML=chips.map(function(c){ return '<span>'+esc(c)+'</span>'; }).join('');
 }
 
 // ── DAILY GAMEOVER CONTROLS ───────────────────────────────────────────────

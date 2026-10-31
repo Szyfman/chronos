@@ -46,6 +46,7 @@ chronos/
 │   ├── state.js        # Global game state variables
 │   ├── game.js         # Core game mechanics (22KB)
 │   ├── runsave.js      # Saves / restores the run in progress (see RUN_SAVE.md)
+│   ├── bonuses.js      # Customization bonuses, sets, outfits (see CUSTOM_BONUSES.md)
 │   ├── ui.js           # UI rendering and interactions (63KB)
 │   ├── i18n.js         # Internationalization and translations (19KB)
 │   ├── cards.js        # Historical card data (727KB, 1200+ cards)
@@ -268,7 +269,7 @@ function attemptPlacement(idx)
 
 **Scoring System**:
 - Base points per card: 10 (events/people), 10-30 (empires, based on duration)
-- Streak multiplier: min(32, 2 ^ floor(streak / 5)), using the streak before the card (`streakMultiplier()` in game.js)
+- Score multiplier: its own step (`multStep`), ×2 every 5 hits up to 32×; after a miss it climbs every 3 hits until it is back to the run's highest step (Recovery, `_multAdvance` / `_multDrop` in game.js). Customization bonuses (`src/bonuses.js`) add to it — see `documentation/CUSTOM_BONUSES.md`
 - Cards 1–5 of a streak: 1× (10 pts), 6–10: 2× (20), 11–15: 4× (40), 16–20: 8× (80), 21–25: 16× (160), 26+: 32× (320)
 - A miss resets the multiplier to 1×
 - Longer empires = more points (harder to place precisely)
