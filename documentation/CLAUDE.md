@@ -15,6 +15,15 @@
 
 ---
 
+## Where Things Stand
+
+`documentation/PROJECT_STATUS.md` (in Portuguese) is the handoff between chats: the published version, each line of work with its phase and branch, what is uncommitted or only on the developer's machine, loose ends, a summary of what recent versions shipped, and the release plan. `documentation/RESUME_PROMPTS.md` holds a prompt to resume each line of work.
+
+- Read it first, then check it against git (`git status`, `git branch -vv`, `git log main -1`). When they disagree, git is right and the file gets fixed.
+- Update it when you merge into `main`, pause a feature midway, or change a decision it records — and the feature's prompt when its phase changes. Chats are deleted; what is not written in the repository is lost.
+
+---
+
 ## How to Help
 
 When working on this codebase, you should:
@@ -856,13 +865,12 @@ Resolves: #issue-number (if applicable)
 
 ### Branching Strategy
 
-**Current**: Direct commits to `main` (solo project)
-
-**If project grows**:
-- `main`: Stable, deployed version
-- `develop`: Integration branch
-- `feature/feature-name`: New features
-- `fix/bug-description`: Bug fixes
+- `main` is the published game: GitHub Pages serves it at `https://szyfman.github.io/chronos/`, so **a push to `main` is a release**.
+- Each feature is built on its own branch (`feat/…`, `feature/…`, `fix/…`, `review/…`) created from an updated `main`, with `PREVIEW_ENABLED = true` (progression.js). The developer tests it in the desktop browser.
+- Before merging: `PREVIEW_ENABLED = false`, `sw.js` set to `main`'s current version + 1 (check at merge time — other chats bump it too), `main` merged into the branch, then `git merge --no-ff` into `main` and push. The developer then tests on the phone; if it is bad, revert and bump `sw.js` forward.
+- The working folder is shared by several chats, one at a time: run `git status` before anything — it may be on another chat's branch, with uncommitted work that is not yours.
+- Small content or documentation changes may go straight to `main`.
+- Push feature branches to `origin` as a backup; a branch that exists only on the developer's machine is lost with it.
 
 ### Versioning
 
@@ -879,15 +887,18 @@ Resolves: #issue-number (if applicable)
 
 ### Current Deployment Method
 
-**Manual** (assumed):
-1. Edit files locally
-2. Test thoroughly
-3. Increment `sw.js` cache version
-4. Commit to git
-5. Upload files to web hosting / push to GitHub Pages
+**GitHub Pages**, from the `main` branch of `Szyfman/chronos`: pushing `main` publishes the game at `https://szyfman.github.io/chronos/` within a few minutes. There is no build and no staging site; the step-by-step for a release is in `documentation/PROJECT_STATUS.md`.
+
+1. Edit files locally, on a feature branch (see *Branching Strategy*)
+2. Test thoroughly in the desktop browser
+3. Preview off, increment `sw.js` cache version
+4. Commit, merge into `main`, push
+5. Check on the phone
 
 ### Pre-Deployment Checklist
 
+- [ ] `PREVIEW_ENABLED` is `false` (progression.js)
+- [ ] `documentation/PROJECT_STATUS.md` updated (published version, what is still in progress)
 - [ ] All files saved
 - [ ] Service worker cache version incremented
 - [ ] No console errors in browser
@@ -1198,4 +1209,4 @@ Migration: None needed (pure UI enhancement)
 
 ---
 
-*This guide was written for AI assistants helping with the Chronos codebase. Last updated: 2026-10-22*
+*This guide was written for AI assistants helping with the Chronos codebase. Last updated: 2026-11-29*
