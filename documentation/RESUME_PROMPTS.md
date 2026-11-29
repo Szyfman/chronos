@@ -34,7 +34,7 @@ Antes de qualquer coisa:
 O escopo eu decido com você. Os candidatos são:
 (a) as cartas novas que estão sem commit no src/cards.js;
 (b) os bônus de personalização da branch feat/custom-bonuses (Recuperação, conjuntos,
-    Cartão do Jogador);
+    Carta do Jogador);
 (c) as cartas diárias de dezembro, se já estiverem escritas.
 Pergunte o que entra, dizendo para cada item o que muda para o jogador e o risco de
 publicar agora. Se eu ainda não tiver testado os bônus, recomende deixá-los de fora.
@@ -70,7 +70,7 @@ Converse comigo em português.
 
 Onde paramos: a feature foi construída em 2026-10-31 e está aguardando o meu teste. Tem
 bônus por item, 24 conjuntos (6 secretos), trajes, sinergias de origem, a Recuperação do
-multiplicador e o Cartão do Jogador. Os números são primeiros valores. As decisões de
+multiplicador e a Carta do Jogador. Os números são primeiros valores. As decisões de
 desenho já foram tomadas e estão em documentation/CUSTOM_BONUSES.md e em
 documentation/PROJECT_STATUS.md (seção 2.1): não reabra essas decisões, a não ser que eu
 peça.
@@ -87,10 +87,10 @@ Antes de propor qualquer coisa, leia:
   diga o que mudou antes de trazer para a branch.
 
 Como vamos trabalhar:
-1. Comece perguntando o que eu observei jogando. Se eu ainda não joguei, me dê um roteiro
-   curto de teste no preview: quais itens e conjuntos vestir, em que modo, e o que
-   observar (pontuação com e sem erro, proteções disparando, tetos, o Cartão do Jogador,
-   retomar uma partida salva com bônus, um traje, um conjunto secreto se revelando).
+1. O roteiro de teste já existe: documentation/RELEASE_V85_VALIDATION.md (o que a máquina
+   já conferiu, o que só dá para validar jogando, e as 7 decisões que liberam o
+   lançamento). Comece perguntando o que eu observei jogando e quais itens do roteiro
+   ficaram marcados; depois passe pelas decisões da seção 3, uma por vez.
 2. Ajustes de número: para cada um, mostre o antes e o depois numa partida de exemplo
    (como a tabela de Recuperação da spec) e a consequência para o jogador. Uma decisão
    por vez. Só altere depois da minha aprovação, e atualize a spec junto.
@@ -109,9 +109,9 @@ Pontos de atenção:
   ele tem de ignorar os bônus ou ranquear só o diário.
 - O conjunto Chama Eterna contém o traje do troféu secreto While Rome Burned: quem veste
   pode ganhar o troféu sem querer. Isso foi aceito.
-- A posição no ranking do Cartão do Jogador é um espaço reservado (playerRankLabel).
-- Esta branch só existe neste computador. Se eu concordar, envie para o GitHub
-  (git push -u origin feat/custom-bonuses) como cópia de segurança; isso não publica nada.
+- A posição no ranking da Carta do Jogador é um espaço reservado (playerRankLabel).
+- A branch tem cópia no GitHub desde 2026-11-29. Depois de cada commit, git push para a
+  cópia acompanhar; isso não publica nada (só a main publica).
 ```
 
 ---
@@ -169,7 +169,7 @@ Use a ferramenta de edição para textos com apóstrofo, não um script.
 Vamos retomar o compartilhamento do resultado do desafio diário no Chronos
 (C:\Users\Usuário\Desktop\Personal\Outros\Game\chronos). Converse comigo em português.
 
-Onde paramos: existe a branch feature/daily-share (só neste computador), com o preview
+Onde paramos: existe a branch feature/daily-share (com cópia no GitHub), com o preview
 ligado e a spec documentation/DAILY_SHARE.md em rascunho, de 2026-10-26. Nada foi
 implementado e nenhuma das decisões em aberto foi respondida.
 
@@ -310,7 +310,7 @@ O que já veio de conversas anteriores, como ponto de partida e não como decis�
   colocadas e depois por quem enviou antes) e liga semanal (soma dos 5 melhores diários,
   com divisões que reaproveitam as molduras). Elo e Glicko foram descartados.
 - A linha do placar mostra nome público, emblema, moldura, título e nível.
-- O Cartão do Jogador já tem o espaço da posição (playerRankLabel, src/ui.js).
+- A Carta do Jogador já tem o espaço da posição (playerRankLabel, src/ui.js).
 - Recompensas de ranking seguem o mapa de recompensas da personalização, com
   curiosidade bilíngue combinada comigo.
 

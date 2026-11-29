@@ -15,15 +15,16 @@ Quem atualiza: o chat que fizer um merge na `main`, pausar uma feature no meio o
 | **Versão publicada** | `main` = **v84**, de 2026-10-25 (commit `7abf7be`). É o que os jogadores têm em `https://szyfman.github.io/chronos/`. Um push na `main` publica. |
 | **Conteúdo publicado** | 557 cartas (388 de ano único + 169 intervalos), 73 troféus, 9 modos com recorde, cartas diárias para 137 dias, 18 diários temáticos, 79 itens de personalização (contando os dois ocultos e os dois temas exclusivos dos modos secretos) |
 | **Branch da pasta de trabalho** | `feat/custom-bonuses`, 4 commits à frente da `main`, com `PREVIEW_ENABLED = true` |
-| **Sem commit na pasta** | `src/cards.js` (6 cartas novas), `sw.js` (v84 → v85), este arquivo, `RESUME_PROMPTS.md`, os três briefings (`DAILY_SHARE_BRIEF.md`, `TIME_ATTACK_BRIEF.md`, `WEEKLY_CHALLENGES_BRIEF.md`) e as edições em `CLAUDE.md` (raiz e `documentation/`) |
-| **Só neste computador** | As branches `feat/custom-bonuses` e `feature/daily-share` **nunca foram enviadas ao GitHub**. Se o disco falhar, o trabalho dos bônus (cerca de 1.400 linhas) se perde. `git push -u origin <branch>` resolve; não publica nada para os jogadores |
+| **Sem commit na pasta** | `src/cards.js` (6 cartas novas) e `sw.js` (v84 → v85). Só existem neste computador até o commit |
+| **Cópia no GitHub** | As branches `feat/custom-bonuses` e `feature/daily-share` foram enviadas ao GitHub em 2026-11-29 como cópia de segurança (isso não publica nada: só a `main` publica). Commits novos nelas precisam de `git push` para a cópia acompanhar |
+| **Onde está esta documentação** | Commitada na branch `feat/custom-bonuses` (este arquivo, `RESUME_PROMPTS.md`, `RELEASE_V85_VALIDATION.md`, os três briefings e as edições em `CLAUDE.md`). Chega à `main` no merge dos bônus ou por `git cherry-pick` |
 | **Próxima versão** | v85. Escopo ainda a decidir (seção 5) |
 
 ### O que está em andamento
 
 | Trabalho | Fase | Onde está | Próximo passo | Prompt |
 |---|---|---|---|---|
-| Bônus de personalização, conjuntos, Recuperação e Cartão do Jogador | **Construído, aguardando o teste do desenvolvedor** | branch `feat/custom-bonuses`; spec [CUSTOM_BONUSES.md](CUSTOM_BONUSES.md) | Jogar, ajustar números, fechar os textos dos conjuntos, merge | Prompt 2 |
+| Bônus de personalização, conjuntos, Recuperação e Carta do Jogador | **Construído, aguardando o teste do desenvolvedor** | branch `feat/custom-bonuses`; spec [CUSTOM_BONUSES.md](CUSTOM_BONUSES.md) | Jogar, ajustar números, fechar os textos dos conjuntos, merge | Prompt 2 |
 | 6 cartas novas | **Em edição** (arquivo mexido em 2026-11-29) | `src/cards.js`, sem commit, na pasta de trabalho | Terminar o lote, revisar contradições, commit | Prompt 3 |
 | Compartilhar o diário | **Spec em rascunho, nada implementado**, 7 decisões em aberto | branch `feature/daily-share`; spec `DAILY_SHARE.md` (só existe nessa branch) | Responder as decisões, uma por vez | Prompt 4 |
 | Cartas diárias de dezembro | **Não começou**, e o prazo é agora | `src/dailycards.js` | Escrever os dias 1 a 24 e 26 a 31 de dezembro | Prompt 5 |
@@ -39,7 +40,7 @@ Os prompts estão em [RESUME_PROMPTS.md](RESUME_PROMPTS.md).
 
 ### 2.1 Bônus de personalização (`feat/custom-bonuses`)
 
-Planejado em 2026-10-28/29 e construído em 2026-10-31, a partir da v84. Quatro commits: spec, preview ligado, a feature, e um segundo passe (emblema abre o Cartão do Jogador, espaço do ranking, conjuntos secretos, vestir um conjunto num toque).
+Planejado em 2026-10-28/29 e construído em 2026-10-31, a partir da v84. Quatro commits: spec, preview ligado, a feature, e um segundo passe (emblema abre a Carta do Jogador, espaço do ranking, conjuntos secretos, vestir um conjunto num toque).
 
 **O que o jogador ganha:**
 
@@ -48,19 +49,19 @@ Planejado em 2026-10-28/29 e construído em 2026-10-31, a partir da v84. Quatro 
 - **Conjuntos**: 24, dos quais 6 secretos (aparecem como ❓ até o jogador ter uma peça de cada categoria). Os extras abrem pelo número de peças vestidas.
 - **Trajes**: os 6 troféus secretos de traje passam a recompensar quem veste o traje de novo.
 - **Sinergias de origem**: 3 regras pelo tipo de troféu que deu os itens.
-- **Cartão do Jogador**: abre ao tocar o emblema na aba Progresso; vira para mostrar bônus, conjuntos ativos e "falta uma peça".
+- **Carta do Jogador**: abre ao tocar o emblema na aba Progresso; vira para mostrar bônus, conjuntos ativos e "falta uma peça".
 
 **Onde vale:** toda partida com vidas, menos o diário e o modo Livre. O conjunto de itens é fixado no começo da partida e vai junto na partida salva.
 
-**Decisões já tomadas** (não rediscutir): bônus fora do diário e do Livre; Recuperação a cada 3 acertos; conjunto Chama Eterna sobe o teto do multiplicador para 40/48/64/80× conforme as peças; escudo de sequência na moldura Brasa **e** nos conjuntos mais difíceis; Cartão do Jogador como carta que vira, aberta pelo avatar; temas dão +10% de XP, menos na partida que força o próprio tema; nenhuma mensagem sobre pontos durante a partida (proteções mostram um aviso curto); a tela de fim mostra fichas sem pontos.
+**Decisões já tomadas** (não rediscutir): bônus fora do diário e do Livre; Recuperação a cada 3 acertos; conjunto Chama Eterna sobe o teto do multiplicador para 40/48/64/80× conforme as peças; escudo de sequência na moldura Brasa **e** nos conjuntos mais difíceis; Carta do Jogador como carta que vira, aberta pelo avatar; temas dão +10% de XP, menos na partida que força o próprio tema; nenhuma mensagem sobre pontos durante a partida (proteções mostram um aviso curto); a tela de fim mostra fichas sem pontos.
 
 **Tetos em vigor** (`BONUS_CAPS`, `src/bonuses.js`): +1 vida no início e +1 ganha na partida; +3 dicas e +3 pulos no início; +20% em bônus de "toda carta"; +60% somados numa carta; 2 proteções por partida; multiplicador até 80×.
 
 **O que falta:**
 
-1. **O teste do desenvolvedor.** Nenhum número foi mexido desde a construção; a spec diz que são "primeiros valores".
+1. **O teste do desenvolvedor**, pelo roteiro [RELEASE_V85_VALIDATION.md](RELEASE_V85_VALIDATION.md): o que a máquina já conferiu (conta da Recuperação igual à da spec, tetos respeitados em todas as combinações de itens, textos nos dois idiomas), o que só dá para validar jogando, e as 7 decisões que liberam o lançamento. Nenhum número foi mexido desde a construção; a spec diz que são "primeiros valores".
 2. **Textos dos conjuntos** (`lore` / `lore_pt` dos 24 conjuntos em `src/bonuses.js`): são rascunhos. Como toda curiosidade, o tema de cada um é combinado com o desenvolvedor.
-3. **Posição no ranking** no Cartão do Jogador: é um espaço reservado (`playerRankLabel`, `src/ui.js`) até o ranking existir.
+3. **Posição no ranking** na Carta do Jogador: é um espaço reservado (`playerRankLabel`, `src/ui.js`) até o ranking existir.
 4. **Antes do merge:** `PREVIEW_ENABLED = false`, `sw.js` na versão da `main` + 1 (o `bonuses.js` já está na lista `FILES`), `main` trazida para a branch.
 5. **Para o ranking:** placares por modo terão de ignorar os bônus ou ranquear só o diário. Está anotado na spec.
 
@@ -170,7 +171,7 @@ A `main` está na v84 desde 25 de outubro. O que existe pronto ou quase:
 | Candidato | Estado | Risco de publicar agora |
 |---|---|---|
 | 6 cartas novas | Estrutura conferida; falta a revisão de conteúdo e o teste no jogo | Baixo. Só acrescenta cartas |
-| Bônus, conjuntos, Recuperação, Cartão do Jogador | Construído, **sem o teste do desenvolvedor** | Médio. Muda a pontuação de todos os modos (Recuperação) e os números são provisórios. Recordes feitos com números errados não voltam atrás |
+| Bônus, conjuntos, Recuperação, Carta do Jogador | Construído, **sem o teste do desenvolvedor** | Médio. Muda a pontuação de todos os modos (Recuperação) e os números são provisórios. Recordes feitos com números errados não voltam atrás |
 | Cartas diárias de dezembro | Não escritas | Sem elas, dezembro fica quase todo sem carta do dia |
 
 **Escopo: a decidir pelo desenvolvedor.** Dois caminhos:
@@ -178,13 +179,13 @@ A `main` está na v84 desde 25 de outubro. O que existe pronto ou quase:
 **A. Só conteúdo (v85 agora, bônus depois).** Para o jogador: seis cartas novas no baralho, nada mais muda.
 
 1. Fechar e revisar as cartas (Prompt 3).
-2. Levar o que está sem commit para a `main`: `git stash -u`, `git checkout main`, `git pull`, `git stash pop`. Depois **confira o `sw.js`**: tem de estar na v85 e **sem** a linha do `src/bonuses.js` (esse arquivo não existe na `main`). Confira também que `PREVIEW_ENABLED` está `false` em `src/progression.js`.
+2. Levar as cartas para a `main`: `git stash` (guarda `cards.js` e `sw.js`), `git checkout main`, `git pull`, `git stash pop`. Depois **confira o `sw.js`**: tem de estar na v85 e **sem** a linha do `src/bonuses.js` (esse arquivo não existe na `main`). Confira também que `PREVIEW_ENABLED` está `false` em `src/progression.js`. A documentação de 2026-11-29 foi commitada na branch `feat/custom-bonuses`: para tê-la na `main` antes do merge dos bônus, `git cherry-pick` do commit `docs: project status…` (ele não toca em código).
 3. Abrir o jogo localmente a partir da `main` e conferir: sem erros no console, as cartas novas aparecem nos modos certos, nos dois idiomas.
 4. Commit (`content: …`) e `git push`. O GitHub Pages publica em poucos minutos.
 5. Conferir no celular (seção *Post-Deployment Verification* de [CLAUDE.md](CLAUDE.md)).
 6. Voltar para `feat/custom-bonuses` e fazer `git merge main`. No conflito do `sw.js`, fica a versão nova **e** a linha do `bonuses.js`.
 
-**B. Tudo junto (bônus + cartas).** Para o jogador: a pontuação muda (errar custa menos no longo prazo), itens passam a dar bônus, aparece o Cartão do Jogador.
+**B. Tudo junto (bônus + cartas).** Para o jogador: a pontuação muda (errar custa menos no longo prazo), itens passam a dar bônus, aparece a Carta do Jogador.
 
 1. Teste do desenvolvedor na branch e ajustes (Prompt 2), cartas revisadas (Prompt 3).
 2. Na branch: commit das cartas, `PREVIEW_ENABLED = false` em `src/progression.js`, `sw.js` na versão da `main` + 1 (conferir na hora).
@@ -223,8 +224,9 @@ Regras que valem para qualquer chat, reunidas das conversas anteriores:
 | [RUN_SAVE.md](RUN_SAVE.md) | Partida salva (parte A) |
 | [CLOUD_SYNC.md](CLOUD_SYNC.md), [CLOUD_SYNC_SPEC.md](CLOUD_SYNC_SPEC.md), [SUPABASE_SETUP.md](SUPABASE_SETUP.md) | Login e sincronização (parte B) e a configuração feita no painel |
 | [REVIEW_MODE.md](REVIEW_MODE.md) | Modo Revisão, estatística das cartas e domínio |
-| [CUSTOM_BONUSES.md](CUSTOM_BONUSES.md) | Bônus, conjuntos, trajes, Recuperação, Cartão do Jogador |
+| [CUSTOM_BONUSES.md](CUSTOM_BONUSES.md) | Bônus, conjuntos, trajes, Recuperação, Carta do Jogador |
 | [CULTURE_MODES_BY_ERA.md](CULTURE_MODES_BY_ERA.md) | Cartas dos modos culturais por era |
 | [REPOSITORY_SUMMARY.md](REPOSITORY_SUMMARY.md) | Visão geral do código |
 | `*_BRIEF.md` | Prompts de abertura de features que ainda não começaram |
 | [RESUME_PROMPTS.md](RESUME_PROMPTS.md) | Prompts para retomar o que está em andamento e para lançar a versão |
+| [RELEASE_V85_VALIDATION.md](RELEASE_V85_VALIDATION.md) | Roteiro do que validar antes de aprovar a v85 |
