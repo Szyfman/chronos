@@ -14,10 +14,11 @@ Quem atualiza: o chat que fizer um merge na `main`, pausar uma feature no meio o
 |---|---|
 | **Versão publicada** | `main` = **v84**, de 2026-10-25 (commit `7abf7be`). É o que os jogadores têm em `https://szyfman.github.io/chronos/`. Um push na `main` publica. |
 | **Conteúdo publicado** | 557 cartas (388 de ano único + 169 intervalos), 73 troféus, 9 modos com recorde, cartas diárias para 137 dias, 18 diários temáticos, 79 itens de personalização (contando os dois ocultos e os dois temas exclusivos dos modos secretos) |
-| **Branch da pasta de trabalho** | `feat/custom-bonuses`, 4 commits à frente da `main`, com `PREVIEW_ENABLED = true` |
-| **Sem commit na pasta** | `src/cards.js` (6 cartas novas) e `sw.js` (v84 → v85). Só existem neste computador até o commit |
+| **Branch da pasta de trabalho** | `feat/custom-bonuses`, com `PREVIEW_ENABLED = true`. À frente da `main` ela tem: os bônus (4 commits de 31/out), as 6 cartas novas (`e2e5d96`), o `sw.js` na v85 (`7d2aca6`) e esta documentação |
+| **Sem commit na pasta** | `src/dailycards.js` (cartas diárias de dezembro, dias 1 a 17 escritos até a madrugada de 29/nov) e `documentation/DAILY_CARDS.md`. **É o trabalho de outro chat, em andamento: não mexer nem commitar por ele** |
 | **Cópia no GitHub** | As branches `feat/custom-bonuses` e `feature/daily-share` foram enviadas ao GitHub em 2026-11-29 como cópia de segurança (isso não publica nada: só a `main` publica). Commits novos nelas precisam de `git push` para a cópia acompanhar |
 | **Onde está esta documentação** | Commitada na branch `feat/custom-bonuses` (este arquivo, `RESUME_PROMPTS.md`, `RELEASE_V85_VALIDATION.md`, os três briefings e as edições em `CLAUDE.md`). Chega à `main` no merge dos bônus ou por `git cherry-pick` |
+| **Mais de um chat ao mesmo tempo** | Em 29/nov dois chats trabalharam nesta pasta na mesma hora, e um commitou arquivos que o outro ainda estava escrevendo. Antes de cada commit: `git status` de novo, e `git add` só dos seus arquivos, pelo nome (nunca `git add -A` nem `git commit -a`) |
 | **Próxima versão** | v85. Escopo ainda a decidir (seção 5) |
 
 ### O que está em andamento
@@ -25,9 +26,9 @@ Quem atualiza: o chat que fizer um merge na `main`, pausar uma feature no meio o
 | Trabalho | Fase | Onde está | Próximo passo | Prompt |
 |---|---|---|---|---|
 | Bônus de personalização, conjuntos, Recuperação e Carta do Jogador | **Construído, aguardando o teste do desenvolvedor** | branch `feat/custom-bonuses`; spec [CUSTOM_BONUSES.md](CUSTOM_BONUSES.md) | Jogar, ajustar números, fechar os textos dos conjuntos, merge | Prompt 2 |
-| 6 cartas novas | **Em edição** (arquivo mexido em 2026-11-29) | `src/cards.js`, sem commit, na pasta de trabalho | Terminar o lote, revisar contradições, commit | Prompt 3 |
+| 6 cartas novas | **Commitadas em 2026-11-29, sem revisão de conteúdo** | commit `e2e5d96` na branch `feat/custom-bonuses` | Revisar datas e contradições, testar no jogo | Prompt 3 |
 | Compartilhar o diário | **Spec em rascunho, nada implementado**, 7 decisões em aberto | branch `feature/daily-share`; spec `DAILY_SHARE.md` (só existe nessa branch) | Responder as decisões, uma por vez | Prompt 4 |
-| Cartas diárias de dezembro | **Não começou**, e o prazo é agora | `src/dailycards.js` | Escrever os dias 1 a 24 e 26 a 31 de dezembro | Prompt 5 |
+| Cartas diárias de dezembro | **Em andamento em outro chat** (dias 1 a 17 escritos, sem commit), e o prazo é 1º de dezembro | `src/dailycards.js` na pasta de trabalho; padrão de escrita em `DAILY_CARDS.md` (novo, sem commit) | Terminar os dias 18 a 24 e 26 a 31, commit, publicar | Prompt 5 |
 | Contra o Relógio | Não começou | briefing [TIME_ATTACK_BRIEF.md](TIME_ATTACK_BRIEF.md) | Abrir o chat com o briefing | Prompt 6 |
 | Desafios Semanais | Não começou | briefing [WEEKLY_CHALLENGES_BRIEF.md](WEEKLY_CHALLENGES_BRIEF.md) | Abrir o chat com o briefing | Prompt 6 |
 | Ranking (parte C do cloud sync) | Alinhamento, na pergunta 1; sem spec nem código | Só anotações (resumidas no Prompt 7) | Decidir o que é ranqueado primeiro | Prompt 7 |
@@ -67,9 +68,9 @@ Planejado em 2026-10-28/29 e construído em 2026-10-31, a partir da v84. Quatro 
 
 **Persistência:** nenhuma chave nova. `chronos_run` ganhou campos opcionais (`loadout`, `mult`, `bonus`), já registrados em [PERSISTENCE.md](PERSISTENCE.md) e [RUN_SAVE.md](RUN_SAVE.md). Partidas salvas antigas continuam carregando.
 
-### 2.2 Cartas novas (sem commit)
+### 2.2 Cartas novas (commit `e2e5d96`, na branch dos bônus)
 
-Seis cartas, todas depois da v84:
+Seis cartas, todas depois da v84. O mesmo commit reescreveu a carta diária de 15 de março (Idos de Março) como "The Other Brutus".
 
 | Carta | Data | Era | Modos (tags) |
 |---|---|---|---|
@@ -86,7 +87,7 @@ Com elas o baralho vai a 563 cartas (393 + 170). Christopher Columbus e Himyarit
 
 **Não conferido:** datas contra fontes, contradições com as outras cartas (por exemplo, fatos de Hipátia contra as cartas de Alexandria; a Dinastia Plantageneta contra as cartas da Guerra dos Cem Anos e de Ricardo III), se as relações das pistas batem com os anos das cartas citadas, e o teste dentro do jogo.
 
-**Atenção à branch:** o `cards.js` não difere entre `main` e `feat/custom-bonuses`, então essas cartas podem ir para qualquer uma das duas. O `sw.js` difere (a branch lista o `bonuses.js`): o salto para v85 feito na pasta de trabalho está em cima da versão da branch.
+**Atenção à branch:** as cartas foram commitadas na branch dos bônus, não na `main`. Para publicá-las sem os bônus é preciso levar só esse commit para a `main` (`git cherry-pick e2e5d96`, que aplica limpo porque `cards.js` e `dailycards.js` eram iguais nas duas) e subir o `sw.js` da `main` à parte: o `sw.js` da branch lista o `bonuses.js`, que não existe na `main`.
 
 ### 2.3 Compartilhar o diário (`feature/daily-share`)
 
@@ -104,7 +105,7 @@ Dois commits, de 2026-10-26: preview ligado e a spec `DAILY_SHARE.md`. **Nenhum 
 
 ## 3. Pendências soltas
 
-- **Cartas diárias:** 137 dos 366 dias têm carta. Cobertura contínua de 28 de julho a 30 de novembro, mais datas soltas (dias de troféu e de tema, como 1º de janeiro, 15 de março e 14 de julho). Em dezembro só existe o dia 25. **A partir de 1º de dezembro de 2026, quem vencer o diário vê "A carta deste dia ainda está sendo escrita" no lugar da carta do dia.** Nada quebra, mas a recompensa some.
+- **Cartas diárias:** 137 dos 366 dias têm carta. Cobertura contínua de 28 de julho a 30 de novembro, mais datas soltas (dias de troféu e de tema, como 1º de janeiro, 15 de março e 14 de julho). Em dezembro só existe o dia 25. **A partir de 1º de dezembro de 2026, quem vencer o diário vê "A carta deste dia ainda está sendo escrita" no lugar da carta do dia.** Nada quebra, mas a recompensa some. Em 29/nov outro chat estava escrevendo dezembro (dias 1 a 17 prontos na pasta, sem commit) e um padrão de escrita, `DAILY_CARDS.md`. Mesmo prontas, as cartas só chegam ao jogador com uma publicação na `main`.
 - **Curiosidades de 5 títulos de nível:** Aluno, Escriba, Cronista, Historiador e Guardião de Alexandria não têm `trivia` (`PLAYER_TITLES`, `src/progression.js`). Os primeiros candidatos foram recusados; é preciso propor temas novos.
 - **Roteiro da personalização, fases que faltam:** 1 (mostrar a próxima recompensa na tela de fim e na aba Progresso), 5 (fontes extras de XP: troféus, descobertas, diário) e 6 (prestígio depois do nível 100). As fases 2, 3 e 4 estão publicadas.
 - **Testes no celular sem confirmação registrada:** partida salva (v52), áudio no iPhone (v54) e títulos (v58) constavam como "teste no celular pendente" nas anotações de outubro. Um mês de uso provavelmente já respondeu; registrar aqui se algo apareceu.
@@ -170,16 +171,16 @@ A `main` está na v84 desde 25 de outubro. O que existe pronto ou quase:
 
 | Candidato | Estado | Risco de publicar agora |
 |---|---|---|
-| 6 cartas novas | Estrutura conferida; falta a revisão de conteúdo e o teste no jogo | Baixo. Só acrescenta cartas |
+| 6 cartas novas + carta diária de 15 de março reescrita | Commitadas na branch dos bônus; estrutura conferida; falta a revisão de conteúdo e o teste no jogo | Baixo. Só acrescenta cartas |
 | Bônus, conjuntos, Recuperação, Carta do Jogador | Construído, **sem o teste do desenvolvedor** | Médio. Muda a pontuação de todos os modos (Recuperação) e os números são provisórios. Recordes feitos com números errados não voltam atrás |
-| Cartas diárias de dezembro | Não escritas | Sem elas, dezembro fica quase todo sem carta do dia |
+| Cartas diárias de dezembro | Sendo escritas em outro chat (dias 1 a 17 prontos, sem commit) | Baixo. Sem elas, dezembro fica quase todo sem carta do dia; é o item com prazo |
 
 **Escopo: a decidir pelo desenvolvedor.** Dois caminhos:
 
 **A. Só conteúdo (v85 agora, bônus depois).** Para o jogador: seis cartas novas no baralho, nada mais muda.
 
-1. Fechar e revisar as cartas (Prompt 3).
-2. Levar as cartas para a `main`: `git stash` (guarda `cards.js` e `sw.js`), `git checkout main`, `git pull`, `git stash pop`. Depois **confira o `sw.js`**: tem de estar na v85 e **sem** a linha do `src/bonuses.js` (esse arquivo não existe na `main`). Confira também que `PREVIEW_ENABLED` está `false` em `src/progression.js`. A documentação de 2026-11-29 foi commitada na branch `feat/custom-bonuses`: para tê-la na `main` antes do merge dos bônus, `git cherry-pick` do commit `docs: project status…` (ele não toca em código).
+1. Revisar as cartas (Prompt 3) e commitar as correções na branch.
+2. Com a pasta limpa (o chat das cartas diárias já commitou o trabalho dele): `git checkout main`, `git pull`, e `git cherry-pick` dos commits de conteúdo da branch (`e2e5d96`, as correções da revisão e, se prontas, as cartas diárias). Suba o `sw.js` **da `main`** para v85 à mão: não traga o commit `7d2aca6`, porque o `sw.js` da branch lista o `src/bonuses.js`, que não existe na `main`. Confira que `PREVIEW_ENABLED` está `false` em `src/progression.js`. Para ter esta documentação na `main` antes do merge dos bônus, `git cherry-pick` também dos commits `docs:` de 29/nov (não tocam em código).
 3. Abrir o jogo localmente a partir da `main` e conferir: sem erros no console, as cartas novas aparecem nos modos certos, nos dois idiomas.
 4. Commit (`content: …`) e `git push`. O GitHub Pages publica em poucos minutos.
 5. Conferir no celular (seção *Post-Deployment Verification* de [CLAUDE.md](CLAUDE.md)).
@@ -188,7 +189,7 @@ A `main` está na v84 desde 25 de outubro. O que existe pronto ou quase:
 **B. Tudo junto (bônus + cartas).** Para o jogador: a pontuação muda (errar custa menos no longo prazo), itens passam a dar bônus, aparece a Carta do Jogador.
 
 1. Teste do desenvolvedor na branch e ajustes (Prompt 2), cartas revisadas (Prompt 3).
-2. Na branch: commit das cartas, `PREVIEW_ENABLED = false` em `src/progression.js`, `sw.js` na versão da `main` + 1 (conferir na hora).
+2. Na branch (as cartas e o `sw.js` v85 já estão commitados nela): `PREVIEW_ENABLED = false` em `src/progression.js`, e conferir na hora se a `main` continua na v84; se outro chat a subiu, o `sw.js` passa a ser a versão da `main` + 1.
 3. `git merge main` na branch e teste local **sem preview**, nos dois idiomas, incluindo retomar uma partida salva antes da atualização.
 4. `git checkout main`, `git merge --no-ff feat/custom-bonuses`, `git push`.
 5. Conferir no celular.

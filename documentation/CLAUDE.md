@@ -868,7 +868,7 @@ Resolves: #issue-number (if applicable)
 - `main` is the published game: GitHub Pages serves it at `https://szyfman.github.io/chronos/`, so **a push to `main` is a release**.
 - Each feature is built on its own branch (`feat/…`, `feature/…`, `fix/…`, `review/…`) created from an updated `main`, with `PREVIEW_ENABLED = true` (progression.js). The developer tests it in the desktop browser.
 - Before merging: `PREVIEW_ENABLED = false`, `sw.js` set to `main`'s current version + 1 (check at merge time — other chats bump it too), `main` merged into the branch, then `git merge --no-ff` into `main` and push. The developer then tests on the phone; if it is bad, revert and bump `sw.js` forward.
-- The working folder is shared by several chats, one at a time: run `git status` before anything — it may be on another chat's branch, with uncommitted work that is not yours.
+- The working folder is shared by several chats, sometimes at the same moment: run `git status` before anything — it may be on another chat's branch, with uncommitted work that is not yours — and again right before each commit. Stage only your own files, by name (never `git add -A` or `git commit -a`), and never commit, revert or stash another chat's uncommitted work.
 - Small content or documentation changes may go straight to `main`.
 - Push feature branches to `origin` as a backup; a branch that exists only on the developer's machine is lost with it.
 

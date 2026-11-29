@@ -32,7 +32,7 @@ Antes de qualquer coisa:
   me avisa da diferença.
 
 O escopo eu decido com você. Os candidatos são:
-(a) as cartas novas que estão sem commit no src/cards.js;
+(a) as cartas novas, commitadas na branch feat/custom-bonuses (commit e2e5d96);
 (b) os bônus de personalização da branch feat/custom-bonuses (Recuperação, conjuntos,
     Carta do Jogador);
 (c) as cartas diárias de dezembro, se já estiverem escritas.
@@ -124,11 +124,13 @@ Vamos fechar o lote de cartas novas do Chronos
 Quando eu digo "cartas", são as de CARDS e as de INTERVALS em src/cards.js; as cartas
 diárias ficam de fora.
 
-Onde paramos: há cartas novas sem commit no src/cards.js. Em 2026-11-29 eram seis:
-Hypatia (355), Shimon bar Yochai (100), Shoshenq I (-985), Thales of Miletus (-624),
-Pythagoras (-570) e o intervalo Plantagenet Dynasty (1154-1485). Rode
-git diff src/cards.js para ver o lote atual, que pode ter crescido. O arquivo pode estar
-sendo editado por mim: não reescreva nada sem me mostrar antes.
+Onde paramos: seis cartas novas foram commitadas em 2026-11-29 na branch
+feat/custom-bonuses (commit e2e5d96), sem revisão de conteúdo: Hypatia (355), Shimon bar
+Yochai (100), Shoshenq I (-985), Thales of Miletus (-624), Pythagoras (-570) e o
+intervalo Plantagenet Dynasty (1154-1485). Para ver o lote: git show e2e5d96 -- src/cards.js.
+Rode também git status e git diff src/cards.js: pode haver cartas mais novas sem commit, e
+o arquivo pode estar sendo editado por mim ou por outro chat. Não reescreva nada sem me
+mostrar antes, e não commite arquivos que não sejam os seus.
 
 Leia primeiro: CLAUDE.md (raiz) e, em documentation/CLAUDE.md, as seções Adding a New
 Historical Card (regras de data, pistas, tags e culturas), Content Guidelines e a regra
@@ -154,9 +156,10 @@ O que eu quero, nesta ordem:
 5. Diga se alguma carta nova deve entrar em um troféu de coleção, num diário temático
    (src/dailythemes.js) ou no documentation/CULTURE_MODES_BY_ERA.md, e atualize a
    contagem de cartas onde ela aparece.
-6. Commit no formato content: … Em que branch: o cards.js é igual na main e na
-   feat/custom-bonuses, então pergunte se as cartas saem agora (main, com o sw.js + 1)
-   ou junto com os bônus. O roteiro de publicação é o do Prompt 1.
+6. Commit das correções no formato content: …, na branch em que as cartas estão.
+   Pergunte se as cartas saem antes dos bônus (cherry-pick dos commits de conteúdo para
+   a main, com o sw.js da main + 1) ou junto com eles. O roteiro de publicação é o do
+   Prompt 1 e a seção 5 de documentation/PROJECT_STATUS.md.
 
 Use a ferramenta de edição para textos com apóstrofo, não um script.
 ```
@@ -217,10 +220,18 @@ Contexto: src/dailycards.js tem uma carta "neste dia na história" por data (cha
 MM-DD), que o jogador ganha ao vencer o diário. Em 2026-11-29 a cobertura ia de 28 de
 julho a 30 de novembro, mais algumas datas soltas (entre elas 25 de dezembro e 1º de
 janeiro). Sem carta, o jogador que vence o diário vê "A carta deste dia ainda está
-sendo escrita". Faltam os dias 1 a 24 e 26 a 31 de dezembro, e depois
+sendo escrita". Faltavam os dias 1 a 24 e 26 a 31 de dezembro, e depois
 janeiro em diante.
 
-Leia primeiro: CLAUDE.md (raiz), as Content Guidelines de documentation/CLAUDE.md, o
+Onde paramos: na madrugada de 2026-11-29 outro chat estava escrevendo dezembro. Os dias
+1 a 17 estavam na pasta de trabalho, SEM commit, junto com um arquivo novo,
+documentation/DAILY_CARDS.md (o padrão de escrita das cartas diárias). Rode git status e
+git log -5 -- src/dailycards.js para ver se esse trabalho já foi commitado e até que dia
+chegou. Se ainda houver mudanças sem commit que não são suas, não as desfaça nem as
+commite: me pergunte.
+
+Leia primeiro: CLAUDE.md (raiz), documentation/DAILY_CARDS.md se existir (ele manda
+sobre o que este prompt diz), as Content Guidelines de documentation/CLAUDE.md, o
 cabeçalho de src/dailycards.js (o formato da carta) e três ou quatro cartas de novembro
 para pegar o tom e o tamanho. Rode a contagem das chaves que existem para confirmar o
 que falta hoje.

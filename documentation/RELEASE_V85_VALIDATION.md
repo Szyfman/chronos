@@ -121,8 +121,8 @@ Responder cada uma é o que libera o lançamento.
 3. **Textos dos 24 conjuntos**: são rascunhos de uma frase. Publicar assim, revisar antes, ou esconder o texto nesta versão?
 4. **"Ranking — em breve" na Carta do Jogador**: mostrar a promessa agora ou esconder a linha até o ranking existir?
 5. **Recordes antigos**: quem fez recorde antes da Recuperação compete com quem fizer depois, com pontuação mais generosa. Aceitar, ou é um problema para você?
-6. **Cartas novas**: as 6 entram nesta versão? A revisão de conteúdo (datas, contradições com outras cartas) ainda não foi feita.
-7. **Cartas diárias de dezembro**: publicar a v85 sem elas, ou esperar?
+6. **Cartas novas**: as 6 entram nesta versão? Estão commitadas na branch dos bônus, mas a revisão de conteúdo (datas, contradições com outras cartas) ainda não foi feita.
+7. **Cartas diárias de dezembro**: estão sendo escritas em outro chat (dias 1 a 17 prontos em 29/nov, sem commit). Elas têm prazo: a partir de 1º de dezembro o jogador que vence o diário fica sem a carta do dia. Publicá-las antes, sozinhas, sem esperar os bônus?
 
 ---
 
@@ -130,6 +130,7 @@ Responder cada uma é o que libera o lançamento.
 
 - [ ] Leia as 6 cartas nos dois idiomas: Hipátia, Shimon bar Yochai, Shoshenq I, Tales de Mileto, Pitágoras e Dinastia Plantageneta. Para encontrá-las jogando: Greco-Romano (Hipátia, Tales, Pitágoras), Bíblico (Shimon bar Yochai, Shoshenq I), Oriental (Shoshenq I), Clássico com o filtro na era Medieval (Plantageneta).
 - [ ] Em cada uma, gaste as 3 pistas e veja se elas levam mesmo à data.
+- [ ] A carta diária de 15 de março foi reescrita ("The Other Brutus") no mesmo commit: leia nos dois idiomas. No preview, a aba Sequência deixa jogar o diário de qualquer dia.
 - [ ] A revisão de conteúdo é o Prompt 3 de [RESUME_PROMPTS.md](RESUME_PROMPTS.md).
 
 ---
