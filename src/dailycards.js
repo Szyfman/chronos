@@ -79,22 +79,22 @@ var DAILY_CARDS = {
     {
       year: -44,
       pin: true,
-      title: 'The Ides of March',
-      title_pt: 'Os Idos de Março',
+      title: 'The Other Brutus',
+      title_pt: 'O Outro Bruto',
       era: 'Classical',
       region: 'Rome', region_pt: 'Roma',
       tag: 'Politics', tag_pt: 'Política',
-      text: 'On 15 March 44 BCE, in a hall beside the Theatre of Pompey, Julius Caesar was stabbed to death by a group of senators, weeks after being made dictator for life. The conspirators believed they were saving the Republic; instead they ended it, and the civil wars that followed produced an emperor.',
-      text_pt: 'Em 15 de março de 44 AEC, num salão ao lado do Teatro de Pompeu, Júlio César foi assassinado a punhaladas por um grupo de senadores, semanas depois de ser feito ditador perpétuo. Os conspiradores acreditavam estar salvando a República; em vez disso, deram fim a ela, e as guerras civis que se seguiram produziram um imperador.',
+      text: 'On the morning of 15 March 44 BCE Julius Caesar nearly stayed at home. His wife Calpurnia had dreamed she was holding his murdered body, and he was unwell. The man who talked him out of it was Decimus Brutus, one of his most trusted generals, who mocked the idea of sending the Senate away over a woman’s dream and walked him to the meeting. Decimus was in the plot. Within the hour Caesar lay dead in the hall Pompey had built, at the foot of Pompey’s statue.',
+      text_pt: 'Na manhã de 15 de março de 44 AEC, Júlio César quase ficou em casa. Sua mulher, Calpúrnia, sonhara que segurava o corpo dele assassinado, e ele não se sentia bem. Quem o convenceu a sair foi Décimo Bruto, um de seus generais de maior confiança, que zombou da ideia de dispensar o Senado por causa do sonho de uma mulher e o acompanhou até a reunião. Décimo estava na conspiração. Em menos de uma hora, César jazia morto no salão que Pompeu construíra, aos pés da estátua de Pompeu.',
       facts: [
-        'The plot was led by Marcus Junius Brutus and Gaius Cassius Longinus.',
-        'Suetonius counted 23 wounds, only one of them fatal.',
-        'The civil wars that followed ended with Caesar’s heir Octavian as the first Roman emperor.'
+        'Decimus was in the will. When Caesar’s testament was opened days later, it adopted his great-nephew Octavian as his son, left every citizen of Rome 300 sesterces and his gardens across the Tiber to the people — and named Decimus among the heirs in case the first ones failed. The reading turned the city against the men who had killed its benefactor.',
+        'He had made himself easy to reach. Months earlier Caesar had dismissed his bodyguard of Spaniards, saying it was better to die once than to live in fear of it. On the way to the Senate, Plutarch says, a Greek teacher named Artemidorus pressed a note describing the plot into his hand; Caesar kept it with the petitions he meant to read later, and was still holding it when he died.',
+        'Rome tried to erase the place. The Senate had the hall walled up, named the Ides of March the Day of Parricide and never met on that date again. Suetonius adds that hardly any of the assassins outlived Caesar by more than three years, and none died a natural death — Decimus was caught in Gaul the following year and killed on Antony’s orders.'
       ],
       facts_pt: [
-        'A conspiração foi liderada por Marco Júnio Bruto e Caio Cássio Longino.',
-        'Suetônio contou 23 ferimentos, apenas um deles fatal.',
-        'As guerras civis seguintes terminaram com Otaviano, herdeiro de César, como primeiro imperador romano.'
+        'Décimo estava no testamento. Quando o testamento de César foi aberto, dias depois, adotava como filho o sobrinho-neto Otaviano, deixava 300 sestércios a cada cidadão de Roma e seus jardins do outro lado do Tibre para o povo — e incluía Décimo entre os herdeiros chamados caso os primeiros faltassem. A leitura voltou a cidade contra os homens que tinham matado seu benfeitor.',
+        'Ele mesmo se tornara fácil de alcançar. Meses antes, César dispensara sua guarda de hispanos, dizendo que era melhor morrer uma vez do que viver com medo da morte. A caminho do Senado, conta Plutarco, um professor grego chamado Artemidoro pôs em sua mão um bilhete descrevendo a conspiração; César o guardou com as petições que pretendia ler depois, e ainda o segurava quando morreu.',
+        'Roma tentou apagar o lugar. O Senado mandou emparedar o salão, chamou os Idos de Março de Dia do Parricídio e nunca mais se reuniu nessa data. Suetônio acrescenta que quase nenhum dos assassinos sobreviveu a César mais de três anos, e nenhum teve morte natural — Décimo foi capturado na Gália no ano seguinte e morto por ordem de Antônio.'
       ]
     }
   ],
