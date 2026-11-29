@@ -1,4 +1,4 @@
-const CACHE = 'chronos-v84';
+const CACHE = 'chronos-v85';
 
 const BASE = '/chronos/';
 
