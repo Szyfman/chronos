@@ -2,7 +2,7 @@
 
 Retrato de onde o projeto está, para retomar o trabalho depois de uma pausa ou quando o chat que fazia a tarefa não existe mais. **Leia este arquivo antes de qualquer outro** e depois a spec da área em que vai mexer.
 
-**Atualizado em 2026-11-29**, conferido contra o git e o código (não só contra anotações).
+**Atualizado em 2026-11-30**, conferido contra o git e o código (não só contra anotações).
 
 Quem atualiza: o chat que fizer um merge na `main`, pausar uma feature no meio ou mudar uma decisão registrada aqui. Atualize as seções 1 a 3 e, se a feature mudou de fase, o prompt dela em [RESUME_PROMPTS.md](RESUME_PROMPTS.md). Conferir sempre com `git status`, `git branch -vv` e `git log main -1`: a pasta é compartilhada por vários chats e este arquivo pode estar atrasado.
 
@@ -12,23 +12,23 @@ Quem atualiza: o chat que fizer um merge na `main`, pausar uma feature no meio o
 
 | | |
 |---|---|
-| **Versão publicada** | `main` = **v84**, de 2026-10-25 (commit `7abf7be`). É o que os jogadores têm em `https://szyfman.github.io/chronos/`. Um push na `main` publica. |
-| **Conteúdo publicado** | 557 cartas (388 de ano único + 169 intervalos), 73 troféus, 9 modos com recorde, cartas diárias para 137 dias, 18 diários temáticos, 79 itens de personalização (contando os dois ocultos e os dois temas exclusivos dos modos secretos) |
-| **Branch da pasta de trabalho** | `feat/custom-bonuses`, com `PREVIEW_ENABLED = true`. À frente da `main` ela tem: os bônus (4 commits de 31/out), as 6 cartas novas (`e2e5d96`), o `sw.js` na v85 (`7d2aca6`) e esta documentação |
-| **Sem commit na pasta** | `src/dailycards.js` (cartas diárias de dezembro: todos os dias menos o 30, escritos até 30/nov; e as 7 cartas antigas reescritas: 03-15, 07-04 ×2, 07-20, 07-25, 07-26, 11-09 de 1989) e `documentation/DAILY_CARDS.md`. **É o trabalho de outro chat, em andamento: não mexer nem commitar por ele.** Esse chat também corrigiu em `src/cards.js` uma frase da carta *Pope Leo IX* (a bula de 1054 foi posta três meses depois da morte do papa, não “poucos dias antes”, en e pt), que vai junto com as cartas diárias. Também sem commit, em `src/cards.js` (2026-11-30): 2 intervalos novos, Old Kingdom of Egypt (−2686 a −2181) e Middle Kingdom of Egypt (−2055 a −1650), logo depois do New Kingdom. Datas e pistas conferidas contra as cartas vizinhas; falta testar no jogo e commitar (`git add src/cards.js`, só ele) |
-| **Cópia no GitHub** | As branches `feat/custom-bonuses` e `feature/daily-share` foram enviadas ao GitHub em 2026-11-29 como cópia de segurança (isso não publica nada: só a `main` publica). Commits novos nelas precisam de `git push` para a cópia acompanhar |
-| **Onde está esta documentação** | Commitada na branch `feat/custom-bonuses` (este arquivo, `RESUME_PROMPTS.md`, `RELEASE_V85_VALIDATION.md`, os três briefings e as edições em `CLAUDE.md`). Chega à `main` no merge dos bônus ou por `git cherry-pick` |
+| **Versão publicada** | `main` = **v85**, publicada em 2026-11-30 (merge de `feat/custom-bonuses`). É o que os jogadores têm em `https://szyfman.github.io/chronos/`. Um push na `main` publica. A v84 era de 2026-10-25 (`7abf7be`). |
+| **O que a v85 trouxe** | Bônus de personalização, 24 conjuntos, trajes, sinergias de origem, a Recuperação do multiplicador e a Carta do Jogador ([CUSTOM_BONUSES.md](CUSTOM_BONUSES.md)); 8 cartas novas (Hipátia, Shimon bar Yochai, Shoshenq I, Tales, Pitágoras, Dinastia Plantageneta, Antigo Império e Médio Império do Egito); cartas diárias de dezembro (todos os dias menos o 30) e 8 cartas diárias antigas reescritas; correção na carta Pope Leo IX |
+| **Conteúdo publicado** | 565 cartas, 73 troféus, 9 modos com recorde, 18 diários temáticos, 79 itens de personalização |
+| **Como foi lançada** | **Sem o roteiro de validação** ([RELEASE_V85_VALIDATION.md](RELEASE_V85_VALIDATION.md)): o desenvolvedor decidiu testar direto no celular. Antes do merge passaram só as conferências por máquina (sintaxe, cartas, tetos e textos dos bônus, conta da Recuperação). Números dos bônus e textos dos conjuntos seguem como primeiros valores e rascunhos |
+| **Branch da pasta de trabalho** | `main`, com `PREVIEW_ENABLED = false`. Para a próxima feature, criar uma branch nova a partir dela |
+| **Cópia no GitHub** | `feature/daily-share` (spec do compartilhamento) está no GitHub. `feat/custom-bonuses` foi mesclada e pode ser apagada |
 | **Mais de um chat ao mesmo tempo** | Em 29/nov dois chats trabalharam nesta pasta na mesma hora, e um commitou arquivos que o outro ainda estava escrevendo. Antes de cada commit: `git status` de novo, e `git add` só dos seus arquivos, pelo nome (nunca `git add -A` nem `git commit -a`) |
-| **Próxima versão** | v85. Escopo ainda a decidir (seção 5) |
+| **Próxima versão** | v86. Primeiro: o retorno do teste no celular da v85 (ajustes de números, bugs) |
 
 ### O que está em andamento
 
 | Trabalho | Fase | Onde está | Próximo passo | Prompt |
 |---|---|---|---|---|
-| Bônus de personalização, conjuntos, Recuperação e Carta do Jogador | **Construído, aguardando o teste do desenvolvedor** | branch `feat/custom-bonuses`; spec [CUSTOM_BONUSES.md](CUSTOM_BONUSES.md) | Jogar, ajustar números, fechar os textos dos conjuntos, merge | Prompt 2 |
-| 6 cartas novas | **Commitadas em 2026-11-29, sem revisão de conteúdo** | commit `e2e5d96` na branch `feat/custom-bonuses` | Revisar datas e contradições, testar no jogo | Prompt 3 |
+| Bônus de personalização, conjuntos, Recuperação e Carta do Jogador | **Publicado na v85, em teste no celular** | `main`; spec [CUSTOM_BONUSES.md](CUSTOM_BONUSES.md) | Ajustar números com o retorno do teste; fechar os textos dos conjuntos | Prompt 2 |
+| Cartas novas (8) | **Publicadas na v85, sem revisão de conteúdo** | `main` | Revisar datas e contradições | Prompt 3 |
 | Compartilhar o diário | **Spec em rascunho, nada implementado**, 7 decisões em aberto | branch `feature/daily-share`; spec `DAILY_SHARE.md` (só existe nessa branch) | Responder as decisões, uma por vez | Prompt 4 |
-| Cartas diárias de dezembro | **Escritas, sem commit e sem publicar** (todos os dias de dezembro menos o 30), e o prazo é 1º de dezembro | `src/dailycards.js` na pasta de trabalho; padrão de escrita em `DAILY_CARDS.md` (novo, sem commit) | Escolher o evento do dia 30, commit, publicar na `main` | Prompt 5 |
+| Cartas diárias de dezembro | **Publicadas na v85, falta o dia 30** | `main`; padrão em [DAILY_CARDS.md](DAILY_CARDS.md) | Escrever o dia 30 antes de 30/dez; depois janeiro | Prompt 5 |
 | Contra o Relógio | Não começou | briefing [TIME_ATTACK_BRIEF.md](TIME_ATTACK_BRIEF.md) | Abrir o chat com o briefing | Prompt 6 |
 | Desafios Semanais | Não começou | briefing [WEEKLY_CHALLENGES_BRIEF.md](WEEKLY_CHALLENGES_BRIEF.md) | Abrir o chat com o briefing | Prompt 6 |
 | Ranking (parte C do cloud sync) | Alinhamento, na pergunta 1; sem spec nem código | Só anotações (resumidas no Prompt 7) | Decidir o que é ranqueado primeiro | Prompt 7 |
