@@ -1,5 +1,7 @@
 // ── dailycards.js ────────────────────────────────────────────────────────
 // "On this day in history" reward cards for the Daily Challenge.
+// Writing standard, rules and checks: documentation/DAILY_CARDS.md — read
+// it before adding or editing a card.
 // Winning the daily (all 18 cards placed) unlocks that day's card in the
 // challenge calendar.
 //
@@ -79,22 +81,22 @@ var DAILY_CARDS = {
     {
       year: -44,
       pin: true,
-      title: 'The Ides of March',
-      title_pt: 'Os Idos de Março',
+      title: 'The Other Brutus',
+      title_pt: 'O Outro Bruto',
       era: 'Classical',
       region: 'Rome', region_pt: 'Roma',
       tag: 'Politics', tag_pt: 'Política',
-      text: 'On 15 March 44 BCE, in a hall beside the Theatre of Pompey, Julius Caesar was stabbed to death by a group of senators, weeks after being made dictator for life. The conspirators believed they were saving the Republic; instead they ended it, and the civil wars that followed produced an emperor.',
-      text_pt: 'Em 15 de março de 44 AEC, num salão ao lado do Teatro de Pompeu, Júlio César foi assassinado a punhaladas por um grupo de senadores, semanas depois de ser feito ditador perpétuo. Os conspiradores acreditavam estar salvando a República; em vez disso, deram fim a ela, e as guerras civis que se seguiram produziram um imperador.',
+      text: 'On the morning of 15 March 44 BCE Julius Caesar nearly stayed at home. His wife Calpurnia had dreamed she was holding his murdered body, and he was unwell. The man who talked him out of it was Decimus Brutus, one of his most trusted generals, who mocked the idea of sending the Senate away over a woman’s dream and walked him to the meeting. Decimus was in the plot. Within the hour Caesar lay dead in the hall Pompey had built, at the foot of Pompey’s statue.',
+      text_pt: 'Na manhã de 15 de março de 44 AEC, Júlio César quase ficou em casa. Sua mulher, Calpúrnia, sonhara que segurava o corpo dele assassinado, e ele não se sentia bem. Quem o convenceu a sair foi Décimo Bruto, um de seus generais de maior confiança, que zombou da ideia de dispensar o Senado por causa do sonho de uma mulher e o acompanhou até a reunião. Décimo estava na conspiração. Em menos de uma hora, César jazia morto no salão que Pompeu construíra, aos pés da estátua de Pompeu.',
       facts: [
-        'The plot was led by Marcus Junius Brutus and Gaius Cassius Longinus.',
-        'Suetonius counted 23 wounds, only one of them fatal.',
-        'The civil wars that followed ended with Caesar’s heir Octavian as the first Roman emperor.'
+        'Decimus was in the will. When Caesar’s testament was opened days later, it adopted his great-nephew Octavian as his son, left every citizen of Rome 300 sesterces and his gardens across the Tiber to the people — and named Decimus among the heirs in case the first ones failed. The reading turned the city against the men who had killed its benefactor.',
+        'He had made himself easy to reach. Months earlier Caesar had dismissed his bodyguard of Spaniards, saying it was better to die once than to live in fear of it. On the way to the Senate, Plutarch says, a Greek teacher named Artemidorus pressed a note describing the plot into his hand; Caesar kept it with the petitions he meant to read later, and was still holding it when he died.',
+        'Rome tried to erase the place. The Senate had the hall walled up, named the Ides of March the Day of Parricide and never met on that date again. Suetonius adds that hardly any of the assassins outlived Caesar by more than three years, and none died a natural death — Decimus was caught in Gaul the following year and killed on Antony’s orders.'
       ],
       facts_pt: [
-        'A conspiração foi liderada por Marco Júnio Bruto e Caio Cássio Longino.',
-        'Suetônio contou 23 ferimentos, apenas um deles fatal.',
-        'As guerras civis seguintes terminaram com Otaviano, herdeiro de César, como primeiro imperador romano.'
+        'Décimo estava no testamento. Quando o testamento de César foi aberto, dias depois, adotava como filho o sobrinho-neto Otaviano, deixava 300 sestércios a cada cidadão de Roma e seus jardins do outro lado do Tibre para o povo — e incluía Décimo entre os herdeiros chamados caso os primeiros faltassem. A leitura voltou a cidade contra os homens que tinham matado seu benfeitor.',
+        'Ele mesmo se tornara fácil de alcançar. Meses antes, César dispensara sua guarda de hispanos, dizendo que era melhor morrer uma vez do que viver com medo da morte. A caminho do Senado, conta Plutarco, um professor grego chamado Artemidoro pôs em sua mão um bilhete descrevendo a conspiração; César o guardou com as petições que pretendia ler depois, e ainda o segurava quando morreu.',
+        'Roma tentou apagar o lugar. O Senado mandou emparedar o salão, chamou os Idos de Março de Dia do Parricídio e nunca mais se reuniu nessa data. Suetônio acrescenta que quase nenhum dos assassinos sobreviveu a César mais de três anos, e nenhum teve morte natural — Décimo foi capturado na Gália no ano seguinte e morto por ordem de Antônio.'
       ]
     }
   ],
@@ -192,42 +194,42 @@ var DAILY_CARDS = {
   '07-04': [
     {
       year: 1776,
-      title: 'The Declaration of Independence',
-      title_pt: 'A Declaração de Independência',
+      title: 'Adams Bet on the Second of July',
+      title_pt: 'Adams Apostou no Dois de Julho',
       era: 'Early Modern',
       region: 'Philadelphia', region_pt: 'Filadélfia',
       tag: 'Politics', tag_pt: 'Política',
-      text: 'On 4 July 1776 the Second Continental Congress in Philadelphia approved the final text of the Declaration of Independence, announcing that the thirteen colonies were no longer subject to the British Crown. The vote to separate had already passed two days earlier; what happened on the fourth was the wording.',
-      text_pt: 'Em 4 de julho de 1776, o Segundo Congresso Continental, na Filadélfia, aprovou o texto final da Declaração de Independência, anunciando que as treze colônias não estavam mais sujeitas à Coroa Britânica. A votação pela separação já havia passado dois dias antes; o que aconteceu no dia quatro foi a redação.',
+      text: 'On 4 July 1776 the Continental Congress in Philadelphia approved the wording of the Declaration of Independence. The decision itself was two days old: on 2 July the colonies had voted to break with Britain, and John Adams wrote to his wife Abigail that the date would be celebrated by every generation to come, with parades, games, guns, bells, bonfires and illuminations from one end of the continent to the other. He was right about the fireworks and wrong about the day.',
+      text_pt: 'Em 4 de julho de 1776, o Congresso Continental, na Filadélfia, aprovou a redação da Declaração de Independência. A decisão em si tinha dois dias: em 2 de julho as colônias haviam votado pelo rompimento com a Grã-Bretanha, e John Adams escreveu à mulher, Abigail, que a data seria celebrada por todas as gerações futuras, com desfiles, jogos, tiros, sinos, fogueiras e iluminações de uma ponta à outra do continente. Ele acertou nos fogos e errou o dia.',
       facts: [
-        'The vote for independence itself had already passed two days earlier, on 2 July.',
-        'Thomas Jefferson wrote the draft in about seventeen days.',
-        'Most delegates only signed the engrossed copy on 2 August.'
+        'Hardly anyone signed on the Fourth. The fine parchment copy was only ready weeks later, and most delegates signed it on 2 August; some added their names months after that. John Trumbull’s famous painting in the Capitol, usually taken for the signing, shows the drafting committee handing in its text at the end of June.',
+        'Congress cut about a quarter of Jefferson’s draft. The longest passage to go blamed George III for the Atlantic slave trade, calling it a cruel war against human nature; it was struck out to keep South Carolina and Georgia on board. Jefferson, who enslaved more than six hundred people over his lifetime, complained for years that his text had been mangled.',
+        'The printer John Dunlap worked through the night of the Fourth and produced perhaps two hundred broadsides, which riders carried to every colony. Twenty-six are known to survive. One turned up in 1989 behind a painting bought at a flea market for four dollars, and sold two years later for 2.42 million.'
       ],
       facts_pt: [
-        'A votação pela independência já havia sido aprovada dois dias antes, em 2 de julho.',
-        'Thomas Jefferson escreveu o rascunho em cerca de dezessete dias.',
-        'A maioria dos delegados só assinou a cópia oficial em 2 de agosto.'
+        'Quase ninguém assinou no dia 4. A cópia caprichada em pergaminho só ficou pronta semanas depois, e a maioria dos delegados a assinou em 2 de agosto; alguns acrescentaram o nome meses mais tarde. O famoso quadro de John Trumbull no Capitólio, que costuma ser tomado pela assinatura, mostra o comitê de redação entregando seu texto no fim de junho.',
+        'O Congresso cortou cerca de um quarto do rascunho de Jefferson. O trecho mais longo a cair culpava Jorge III pelo tráfico atlântico de escravizados, chamando-o de guerra cruel contra a natureza humana; foi suprimido para manter a Carolina do Sul e a Geórgia a bordo. Jefferson, que escravizou mais de seiscentas pessoas ao longo da vida, reclamou durante anos que seu texto fora mutilado.',
+        'O impressor John Dunlap trabalhou a noite inteira do dia 4 e produziu talvez duzentos cartazes, que mensageiros a cavalo levaram a todas as colônias. Vinte e seis sobrevivem. Um apareceu em 1989 atrás de um quadro comprado num mercado de pulgas por quatro dólares, e foi vendido dois anos depois por 2,42 milhões.'
       ]
     },
     {
       year: 1826,
-      title: 'Jefferson and Adams Die Hours Apart',
-      title_pt: 'Jefferson e Adams Morrem no Mesmo Dia',
+      title: 'Thomas Jefferson Survives',
+      title_pt: 'Thomas Jefferson Sobrevive',
       era: 'Modern',
       region: 'United States', region_pt: 'Estados Unidos',
       tag: 'Coincidence', tag_pt: 'Coincidência',
-      text: 'On 4 July 1826, exactly fifty years after the Declaration they had helped create, Thomas Jefferson and John Adams died within hours of each other — rivals for a decade, then friends by letter for fourteen years. The country was in the middle of celebrating the anniversary when the news came in.',
-      text_pt: 'Em 4 de julho de 1826, exatamente cinquenta anos depois da Declaração que ajudaram a criar, Thomas Jefferson e John Adams morreram com poucas horas de diferença — rivais por uma década, depois amigos por correspondência durante catorze anos. O país estava no meio das comemorações do aniversário quando a notícia chegou.',
+      text: 'On 4 July 1826, fifty years to the day after the Declaration, its two most famous authors died. Thomas Jefferson, 83, died at Monticello a little before one in the afternoon. John Adams, 90, died at Quincy, in Massachusetts, that evening, and his last words were reported as “Thomas Jefferson survives”. Jefferson had been dead for about five hours. The country, in the middle of its jubilee, took it as a sign from Providence.',
+      text_pt: 'Em 4 de julho de 1826, cinquenta anos exatos depois da Declaração, morreram seus dois autores mais famosos. Thomas Jefferson, de 83 anos, morreu em Monticello pouco antes da uma da tarde. John Adams, de 90, morreu em Quincy, Massachusetts, ao anoitecer, e suas últimas palavras teriam sido “Thomas Jefferson sobrevive”. Jefferson estava morto havia umas cinco horas. O país, no meio do jubileu, viu naquilo um sinal da Providência.',
       facts: [
-        'Jefferson died at Monticello in the early afternoon; Adams at Quincy later the same day.',
-        'Adams’ reported last words were "Thomas Jefferson survives" — he did not know Jefferson had already died.',
-        'The two had exchanged 158 letters in their final fourteen years.'
+        'Jefferson held on for the date. He drifted in and out of consciousness from the 2nd, and on the night of the 3rd asked his doctor, “Is it the Fourth?” “It soon will be,” the doctor answered. He lived about thirteen more hours. He had already written his own epitaph, which lists the Declaration and leaves out the presidency.',
+        'They had spent a decade not speaking. Adams lost the bitter election of 1800 to Jefferson and left Washington before dawn on inauguration day rather than attend. Their friend Benjamin Rush brought them back together in 1812, and in their last fourteen years they exchanged 158 letters, still counted among the finest correspondence in American history.',
+        'It happened a third time. James Monroe, who had fought at Trenton as a young officer and was the last president of the revolutionary generation, died in New York on 4 July 1831. Of the first five presidents of the United States, three died on Independence Day.'
       ],
       facts_pt: [
-        'Jefferson morreu em Monticello no início da tarde; Adams em Quincy, mais tarde no mesmo dia.',
-        'As últimas palavras atribuídas a Adams foram "Thomas Jefferson sobrevive" — ele não sabia que Jefferson já havia morrido.',
-        'Os dois trocaram 158 cartas em seus últimos catorze anos de vida.'
+        'Jefferson resistiu até a data. Desde o dia 2 entrava e saía da consciência, e na noite do dia 3 perguntou ao médico: “Já é dia 4?” “Logo será”, respondeu o médico. Viveu mais umas treze horas. Já tinha escrito o próprio epitáfio, que cita a Declaração e deixa de fora a presidência.',
+        'Tinham passado uma década sem se falar. Adams perdeu para Jefferson a amarga eleição de 1800 e deixou Washington antes do amanhecer no dia da posse, para não comparecer. O amigo comum Benjamin Rush os reaproximou em 1812, e nos últimos catorze anos eles trocaram 158 cartas, até hoje contadas entre as melhores correspondências da história americana.',
+        'Aconteceu uma terceira vez. James Monroe, que lutara em Trenton como jovem oficial e foi o último presidente da geração revolucionária, morreu em Nova York em 4 de julho de 1831. Dos cinco primeiros presidentes dos Estados Unidos, três morreram no Dia da Independência.'
       ]
     }
   ],
@@ -260,22 +262,22 @@ var DAILY_CARDS = {
     {
       year: 1969,
       pin: true,
-      title: 'Apollo 11 Lands on the Moon',
-      title_pt: 'Apollo 11 Pousa na Lua',
+      title: 'Program Alarm 1202',
+      title_pt: 'Alarme 1202',
       era: 'Contemporary',
       region: 'Sea of Tranquility', region_pt: 'Mar da Tranquilidade',
       tag: 'Exploration', tag_pt: 'Exploração',
-      text: 'On 20 July 1969 the lunar module Eagle touched down in the Sea of Tranquility with Neil Armstrong and Buzz Aldrin aboard, and human beings stood on another world for the first time. The message that the Eagle had landed reached Houston with less than a minute of fuel margin left.',
-      text_pt: 'Em 20 de julho de 1969, o módulo lunar Eagle pousou no Mar da Tranquilidade com Neil Armstrong e Buzz Aldrin a bordo, e seres humanos pisaram outro mundo pela primeira vez. O aviso de que a Eagle havia pousado chegou a Houston com menos de um minuto de combustível de reserva.',
+      text: 'On 20 July 1969 the lunar module Eagle was coming down toward the Sea of Tranquility with Neil Armstrong and Buzz Aldrin aboard when its guidance computer began flashing an alarm neither of them recognised: 1202. Then Armstrong saw it was steering them into a crater strewn with boulders, took over and flew the last stretch by hand, hunting for flat ground. They touched down with less than a minute of fuel to spare. “Houston, Tranquility Base here. The Eagle has landed.”',
+      text_pt: 'Em 20 de julho de 1969, o módulo lunar Eagle descia rumo ao Mar da Tranquilidade com Neil Armstrong e Buzz Aldrin a bordo quando o computador de navegação começou a piscar um alarme que nenhum dos dois reconheceu: 1202. Depois Armstrong viu que ele os levava para uma cratera cheia de rochas, assumiu o comando e pilotou o último trecho à mão, procurando chão plano. Pousaram com menos de um minuto de combustível de sobra. “Houston, aqui Base Tranquilidade. A Eagle pousou.”',
       facts: [
-        'Armstrong took over manual control to steer clear of a boulder field.',
-        'His first step came hours after landing, already 21 July in universal time.',
-        'An estimated 600 million people watched — a fifth of humanity at the time.'
+        'The alarm meant the computer was overloaded and was dropping lesser tasks to keep the essential ones running. In Houston a 26-year-old flight controller, Steve Bales, had seconds to decide whether to abort; behind him a 24-year-old engineer, Jack Garman, had a handwritten list of alarm codes and said this one was safe. Bales called “Go” — and the alarms came back several more times on the way down.',
+        'Aldrin took communion on the Moon. Before they went outside he unpacked a small kit from his Presbyterian church in Texas, read a verse to himself and took the bread and wine; in one-sixth gravity, he said, the wine curled slowly up the side of the cup. NASA asked him to keep it off the air, because the agency was being sued over the Apollo 8 crew reading Genesis from lunar orbit.',
+        'They nearly could not leave. Moving about the cramped cabin in their bulky suits, one of them snapped off the switch of the circuit breaker that armed the ascent engine. Aldrin pushed the breaker in with a felt-tip pen, and the engine fired on schedule. He kept both the pen and the broken switch.'
       ],
       facts_pt: [
-        'Armstrong assumiu o controle manual para desviar de um campo de rochas.',
-        'O primeiro passo veio horas depois do pouso, já 21 de julho no horário universal.',
-        'Cerca de 600 milhões de pessoas assistiram — um quinto da humanidade na época.'
+        'O alarme queria dizer que o computador estava sobrecarregado e abandonava tarefas menores para manter as essenciais. Em Houston, um controlador de voo de 26 anos, Steve Bales, tinha segundos para decidir se abortava; atrás dele, um engenheiro de 24 anos, Jack Garman, tinha uma lista de códigos de alarme escrita à mão e disse que aquele era seguro. Bales deu o “Go” — e os alarmes voltaram várias vezes durante a descida.',
+        'Aldrin comungou na Lua. Antes de saírem, desembrulhou um pequeno estojo de sua igreja presbiteriana no Texas, leu um versículo para si e tomou o pão e o vinho; em um sexto da gravidade, contou, o vinho subia devagar pela parede do cálice. A NASA pediu que ele deixasse aquilo fora da transmissão, porque a agência estava sendo processada pela leitura do Gênesis feita pela tripulação da Apollo 8 em órbita lunar.',
+        'Quase não conseguiram ir embora. Movendo-se na cabine apertada com os trajes volumosos, um deles quebrou a alavanca do disjuntor que armava o motor de subida. Aldrin empurrou o disjuntor com uma caneta hidrográfica, e o motor acendeu na hora certa. Ele guardou a caneta e a alavanca quebrada.'
       ]
     }
   ],
@@ -283,22 +285,22 @@ var DAILY_CARDS = {
   '07-25': [
     {
       year: 1909,
-      title: 'Blériot Flies the English Channel',
-      title_pt: 'Blériot Cruza o Canal da Mancha',
+      title: 'England Is No Longer an Island',
+      title_pt: 'A Inglaterra Deixou de Ser uma Ilha',
       era: 'Modern',
       region: 'Calais to Dover', region_pt: 'Calais a Dover',
       tag: 'Aviation', tag_pt: 'Aviação',
-      text: 'On 25 July 1909 Louis Blériot flew a fragile monoplane from the French coast to Dover in about thirty-seven minutes — the first crossing of the English Channel by a heavier-than-air machine. Britain had been an island in the military sense for a thousand years, and stopped being one that morning.',
-      text_pt: 'Em 25 de julho de 1909, Louis Blériot voou um frágil monoplano da costa francesa até Dover em cerca de trinta e sete minutos — a primeira travessia do Canal da Mancha por uma máquina mais pesada que o ar. A Grã-Bretanha era uma ilha no sentido militar havia mil anos, e deixou de ser naquela manhã.',
+      text: 'At 4:41 on the morning of 25 July 1909 Louis Blériot took off from a field near Calais in a monoplane of his own design, and about thirty-seven minutes later came down hard in a meadow below Dover Castle, smashing the undercarriage and the propeller. It was the first crossing of the English Channel by a heavier-than-air machine, flown by a man on crutches from an earlier crash. Lord Northcliffe, whose Daily Mail paid him the £1,000 prize, is said to have remarked that England was no longer an island.',
+      text_pt: 'Às 4h41 da manhã de 25 de julho de 1909, Louis Blériot decolou de um campo perto de Calais num monoplano projetado por ele mesmo e, cerca de trinta e sete minutos depois, desceu com violência num prado abaixo do Castelo de Dover, destroçando o trem de pouso e a hélice. Era a primeira travessia do Canal da Mancha por uma máquina mais pesada que o ar, pilotada por um homem de muletas por causa de um acidente anterior. Lorde Northcliffe, cujo Daily Mail lhe pagou o prêmio de £1.000, teria comentado que a Inglaterra deixara de ser uma ilha.',
       facts: [
-        'The flight won the Daily Mail’s £1,000 prize for the first Channel crossing.',
-        'Blériot had no compass and briefly lost sight of land entirely.',
-        'He was flying with a foot still injured from an earlier crash.'
+        'The favourite was asleep. Hubert Latham had tried six days earlier and his engine failed halfway across; a French ship found him sitting on his floating aircraft, smoking a cigarette. On the morning of the 25th his team judged the wind too strong to wake him, and by the time he heard the news Blériot was in England.',
+        'He crossed without a compass. A French destroyer sent to follow him was soon left behind, and for some ten minutes he could see neither coast. He found his landing place because a French journalist waiting on the cliffs, Charles Fontaine, was waving a large tricolour flag.',
+        'The flight saved his business. Blériot had sunk his family’s money into aircraft that kept crashing and was close to ruin; within weeks of landing at Dover he had orders for more than a hundred copies of the machine that had made the crossing, the Blériot XI.'
       ],
       facts_pt: [
-        'O voo rendeu o prêmio de £1.000 do Daily Mail pela primeira travessia do Canal.',
-        'Blériot não levava bússola e chegou a perder a terra de vista por completo.',
-        'Ele voou com um pé ainda machucado de um acidente anterior.'
+        'O favorito estava dormindo. Hubert Latham tentara seis dias antes e seu motor falhou no meio do caminho; um navio francês o encontrou sentado no avião flutuante, fumando um cigarro. Na manhã do dia 25, sua equipe achou o vento forte demais para acordá-lo, e quando ele soube da notícia Blériot já estava na Inglaterra.',
+        'Ele cruzou sem bússola. Um contratorpedeiro francês mandado para segui-lo logo ficou para trás, e por uns dez minutos ele não via nenhuma das duas costas. Achou o lugar de pouso porque um jornalista francês que esperava nos penhascos, Charles Fontaine, agitava uma grande bandeira tricolor.',
+        'O voo salvou seu negócio. Blériot tinha enterrado o dinheiro da família em aviões que viviam caindo e estava à beira da ruína; semanas depois de pousar em Dover, tinha encomendas de mais de cem exemplares da máquina que fizera a travessia, o Blériot XI.'
       ]
     }
   ],
@@ -306,22 +308,22 @@ var DAILY_CARDS = {
   '07-26': [
     {
       year: 1956,
-      title: 'Nasser Nationalises the Suez Canal',
-      title_pt: 'Nasser Nacionaliza o Canal de Suez',
+      title: 'The Code Word Was the Canal’s Builder',
+      title_pt: 'A Senha Era o Construtor do Canal',
       era: 'Contemporary',
       region: 'Alexandria, Egypt', region_pt: 'Alexandria, Egito',
       tag: 'Politics', tag_pt: 'Política',
-      text: 'On 26 July 1956, in a speech in Alexandria, the Egyptian president Gamal Abdel Nasser announced that the Suez Canal Company was being nationalised, taking from Britain and France the waterway they had owned and run for eighty-seven years. Within months the two of them invaded alongside Israel, and were forced to withdraw.',
-      text_pt: 'Em 26 de julho de 1956, num discurso em Alexandria, o presidente egípcio Gamal Abdel Nasser anunciou a nacionalização da Companhia do Canal de Suez, tirando de Reino Unido e França a via que os dois possuíam e operavam havia oitenta e sete anos. Em poucos meses ambos invadiram o país ao lado de Israel, e foram obrigados a recuar.',
+      text: 'On 26 July 1956, in a square in Alexandria, four years to the day after King Farouk sailed into exile, President Gamal Abdel Nasser announced that Egypt had nationalised the Suez Canal Company, owned by British and French shareholders. The speech ran for nearly three hours, and an operation was hidden inside it: the name of the canal’s French builder, Ferdinand de Lesseps, was the signal for Egyptian teams to seize the company’s offices along the canal. Nasser said it again and again, to make sure they heard.',
+      text_pt: 'Em 26 de julho de 1956, numa praça de Alexandria, quatro anos exatos depois de o rei Faruk partir para o exílio, o presidente Gamal Abdel Nasser anunciou que o Egito nacionalizara a Companhia do Canal de Suez, de acionistas britânicos e franceses. O discurso durou quase três horas, e havia uma operação escondida nele: o nome do construtor francês do canal, Ferdinand de Lesseps, era o sinal para equipes egípcias tomarem os escritórios da companhia ao longo do canal. Nasser o repetiu várias e várias vezes, para ter certeza de que ouviriam.',
       facts: [
-        'Nasser used the name "de Lesseps" in the speech as the signal for Egyptian forces to seize the canal offices.',
-        'The revenue was meant to fund the Aswan High Dam after Western financing was withdrawn.',
-        'The crisis is widely read as the moment Britain ceased to act as a global power on its own terms.'
+        'A week earlier the United States had withdrawn its offer to finance the Aswan High Dam, and Nasser told the crowd the canal’s tolls would pay for it instead. The company’s concession — ninety-nine years from the canal’s opening in 1869 — would have run out in 1968 anyway. Egypt took twelve years early what it was due to receive by contract.',
+        'Britain and France were counting on the canal to break down. Ships needed specialist pilots to get through, nearly all of them European, and in September the company pulled them out. Egypt hired replacements wherever it could find them, and traffic never stopped; on some days in the weeks that followed it ran above its usual level.',
+        'It was war that closed it. When Britain and France attacked in November, Egypt scuttled ships in the channel, and the canal stayed blocked until April 1957. It closed again in the war of 1967 and stayed shut for eight years, trapping fifteen merchant ships in the Great Bitter Lake; their crews formed a club, held their own Olympic Games and issued their own stamps.'
       ],
       facts_pt: [
-        'Nasser usou o nome "de Lesseps" no discurso como sinal para as forças egípcias ocuparem os escritórios do canal.',
-        'A receita deveria financiar a Represa de Assuã, depois que o financiamento ocidental foi retirado.',
-        'A crise é lida como o momento em que o Reino Unido deixou de agir como potência global em seus próprios termos.'
+        'Uma semana antes, os Estados Unidos haviam retirado a oferta de financiar a Represa Alta de Assuã, e Nasser disse à multidão que os pedágios do canal pagariam a obra. A concessão da companhia — noventa e nove anos a partir da inauguração do canal, em 1869 — terminaria de qualquer modo em 1968. O Egito tomou com doze anos de antecedência o que receberia por contrato.',
+        'Reino Unido e França contavam que o canal entraria em colapso. Os navios precisavam de práticos especializados para atravessá-lo, quase todos europeus, e em setembro a companhia os retirou. O Egito contratou substitutos onde pôde encontrá-los, e o tráfego nunca parou; em alguns dias das semanas seguintes, ficou acima do normal.',
+        'Foi a guerra que o fechou. Quando Reino Unido e França atacaram em novembro, o Egito afundou navios no canal, que ficou bloqueado até abril de 1957. Fechou de novo na guerra de 1967 e assim ficou por oito anos, prendendo quinze navios mercantes no Grande Lago Amargo; suas tripulações fundaram um clube, fizeram seus próprios Jogos Olímpicos e emitiram seus próprios selos.'
       ]
     }
   ],
@@ -2981,22 +2983,22 @@ var DAILY_CARDS = {
     {
       year: 1989,
       pin: true,
-      title: 'The Berlin Wall Opens',
-      title_pt: 'O Muro de Berlim se Abre',
+      title: 'Immediately, Without Delay',
+      title_pt: 'Imediatamente, sem Demora',
       era: 'Contemporary',
       region: 'Berlin', region_pt: 'Berlim',
       tag: 'Politics', tag_pt: 'Política',
-      text: 'On the evening of 9 November 1989 an East German official announced at a press conference that citizens could cross the border — and, pressed on when, said "immediately". Crowds gathered at the checkpoints until the guards simply let them through, and the Berlin Wall was open.',
-      text_pt: 'Na noite de 9 de novembro de 1989, um dirigente da Alemanha Oriental anunciou numa coletiva de imprensa que os cidadãos poderiam cruzar a fronteira — e, pressionado sobre quando, respondeu "imediatamente". Multidões se formaram nos postos até que os guardas simplesmente as deixaram passar, e o Muro de Berlim estava aberto.',
+      text: 'On the evening of 9 November 1989 Günter Schabowski, spokesman for East Germany’s ruling party, read out at a live press conference a new rule letting citizens travel abroad. He had been handed it shortly before and had not been briefed. Asked when it took effect, he leafed through his papers and said: “As far as I know… immediately, without delay.” It was meant to start the next day, with visas issued in good order. By midnight the wall that had divided Berlin for twenty-eight years was open.',
+      text_pt: 'Na noite de 9 de novembro de 1989, Günter Schabowski, porta-voz do partido que governava a Alemanha Oriental, leu numa coletiva de imprensa ao vivo uma nova regra que permitia aos cidadãos viajar ao exterior. Tinha recebido o papel pouco antes e não fora instruído. Perguntado sobre quando aquilo valia, folheou seus papéis e disse: “Pelo que sei… imediatamente, sem demora.” A regra deveria começar no dia seguinte, com vistos emitidos em ordem. À meia-noite, o muro que dividira Berlim por vinte e oito anos estava aberto.',
       facts: [
-        'The spokesman, Günter Schabowski, had not been briefed that the rule was meant to start the next day.',
-        'Bornholmer Straße was the first crossing to give way, late that night.',
-        'The wall had divided the city for 28 years.'
+        'Television made it true. At 10:42 that night the West German news presenter Hanns Joachim Friedrichs told viewers that the gates in the Wall stood wide open. They did not, yet — but East Berliners watched West German television, and the announcement sent thousands more to the checkpoints.',
+        'No order ever came. At the Bornholmer Strasse crossing the officer in charge, Lieutenant Colonel Harald Jäger, phoned his superiors again and again and got nothing useful, while the crowd outside grew into the thousands. At around half past eleven, afraid that someone would be crushed or shot, he opened the barrier on his own authority.',
+        'At least 140 people died at the Berlin Wall. The last one shot dead trying to cross was Chris Gueffroy, a twenty-year-old waiter, in February 1989 — nine months before it opened. The border guards who killed him were later tried in reunified Germany.'
       ],
       facts_pt: [
-        'O porta-voz, Günter Schabowski, não havia sido informado de que a regra só valeria a partir do dia seguinte.',
-        'Bornholmer Straße foi a primeira passagem a ceder, no fim daquela noite.',
-        'O muro dividia a cidade havia 28 anos.'
+        'A televisão tornou aquilo verdade. Às 22h42, o apresentador de telejornal da Alemanha Ocidental Hanns Joachim Friedrichs disse aos espectadores que os portões do Muro estavam escancarados. Ainda não estavam — mas Berlim Oriental assistia à televisão ocidental, e o anúncio mandou mais milhares de pessoas aos postos de fronteira.',
+        'Nenhuma ordem chegou. Na passagem da Bornholmer Strasse, o oficial no comando, o tenente-coronel Harald Jäger, telefonou aos superiores várias vezes sem obter nada de útil, enquanto a multidão lá fora chegava aos milhares. Por volta das onze e meia, com medo de que alguém fosse esmagado ou baleado, abriu a cancela por conta própria.',
+        'Pelo menos 140 pessoas morreram no Muro de Berlim. A última morta a tiros tentando atravessá-lo foi Chris Gueffroy, um garçom de vinte anos, em fevereiro de 1989 — nove meses antes da abertura. Os guardas de fronteira que o mataram foram julgados mais tarde na Alemanha reunificada.'
       ]
     }
   ],
@@ -3505,6 +3507,598 @@ var DAILY_CARDS = {
     }
   ],
 
+  '12-01': [
+    {
+      year: 1640,
+      title: 'Better a Queen for a Day',
+      title_pt: 'Antes Rainha por um Dia',
+      era: 'Early Modern',
+      region: 'Lisbon', region_pt: 'Lisboa',
+      tag: 'Independence', tag_pt: 'Independência',
+      text: 'On the morning of 1 December 1640 some forty Portuguese noblemen forced their way into the royal palace in Lisbon, killed the secretary of state who governed for Madrid and proclaimed the Duke of Bragança king as João IV. After sixty years and three Spanish kings named Philip, Portugal had a monarch of its own again. The new king was not even in the city: he was at his estate at Vila Viçosa, and had taken a great deal of persuading.',
+      text_pt: 'Na manhã de 1º de dezembro de 1640, cerca de quarenta nobres portugueses invadiram o paço real em Lisboa, mataram o secretário de Estado que governava em nome de Madri e aclamaram rei o Duque de Bragança, como D. João IV. Depois de sessenta anos e três reis espanhóis chamados Filipe, Portugal voltava a ter um monarca próprio. O novo rei nem estava na cidade: estava em sua propriedade de Vila Viçosa, e precisara ser muito convencido.',
+      facts: [
+        'The opening came from Spain’s own troubles. Catalonia had risen against Madrid that summer, and the king’s chief minister, the Count-Duke of Olivares, called on the Portuguese nobility to help put the revolt down. Summoned to fight for Spain inside Spain, they decided to leave it instead.',
+        'The coup’s victim was the secretary of state, Miguel de Vasconcelos, found hiding in a cupboard, shot and thrown from a window to the crowd below; the vicereine, the Duchess of Mantua, was made to order the castle to surrender. The Duke’s Spanish-born wife, Luisa de Guzmán, is remembered for the line said to have decided him: better to be queen for a day than duchess for a lifetime.',
+        'Spain did not accept it for twenty-eight years. The war of the Restoration dragged on until 1668, and Portugal paid for English help with a royal marriage: in 1662 João’s daughter, Catherine of Bragança, married Charles II, bringing a dowry that included Tangier and Bombay. The first of December is still a national holiday in Portugal.'
+      ],
+      facts_pt: [
+        'A ocasião veio dos próprios problemas da Espanha. A Catalunha se revoltara contra Madri naquele verão, e o principal ministro do rei, o Conde-Duque de Olivares, convocou a nobreza portuguesa para ajudar a esmagar a revolta. Chamados a lutar pela Espanha dentro da Espanha, decidiram sair dela.',
+        'A vítima do golpe foi o secretário de Estado, Miguel de Vasconcelos, encontrado escondido num armário, baleado e atirado por uma janela à multidão lá embaixo; a vice-rainha, a Duquesa de Mântua, foi obrigada a ordenar a rendição do castelo. A mulher do Duque, a espanhola Luísa de Gusmão, é lembrada pela frase que o teria decidido: antes rainha por um dia que duquesa toda a vida.',
+        'A Espanha não aceitou aquilo por vinte e oito anos. A Guerra da Restauração se arrastou até 1668, e Portugal pagou a ajuda inglesa com um casamento real: em 1662 a filha de João, Catarina de Bragança, casou-se com Carlos II, levando um dote que incluía Tânger e Bombaim. O 1º de dezembro ainda é feriado nacional em Portugal.'
+      ]
+    }
+  ],
+
+  '12-02': [
+    {
+      year: 1823,
+      title: 'A Cockboat in the Wake of a Man-of-War',
+      title_pt: 'Um Bote na Esteira de um Navio de Guerra',
+      era: 'Modern',
+      region: 'Washington', region_pt: 'Washington',
+      tag: 'Diplomacy', tag_pt: 'Diplomacia',
+      text: 'On 2 December 1823, in his annual message to Congress, President James Monroe declared that the American continents were no longer open to colonisation by any European power, and that any attempt to extend European rule in the hemisphere would be taken as a threat to the United States. In return, the United States would stay out of Europe’s wars. It was a bold warning from a country with a small navy and no way of enforcing it. What actually kept Europe out of Latin America was the British navy, whose government wanted the same thing for the sake of trade.',
+      text_pt: 'Em 2 de dezembro de 1823, em sua mensagem anual ao Congresso, o presidente James Monroe declarou que os continentes americanos não estavam mais abertos à colonização por nenhuma potência europeia, e que qualquer tentativa de estender o domínio europeu no hemisfério seria vista como ameaça aos Estados Unidos. Em troca, os Estados Unidos ficariam fora das guerras da Europa. Era um aviso ousado de um país com uma marinha pequena e nenhum meio de fazê-lo valer. O que de fato mantinha a Europa longe da América Latina era a marinha britânica, cujo governo queria o mesmo por causa do comércio.',
+      facts: [
+        'Britain had offered to say it together. The foreign secretary, George Canning, proposed a joint declaration that summer. Secretary of State John Quincy Adams talked Monroe out of it: it would be more dignified, he told the cabinet, to state American principles openly than “to come in as a cockboat in the wake of the British man-of-war”.',
+        'For decades Europe mostly ignored it. Britain took the Falkland Islands in 1833, and while the United States was absorbed in its civil war France invaded Mexico and installed an Austrian archduke, Maximilian, as emperor. Only after 1865, with an army to spare, did Washington press the French to leave. The name Monroe Doctrine itself only came into use around the 1850s.',
+        'In 1904 Theodore Roosevelt turned it around. His corollary claimed for the United States a police power over the hemisphere: instead of keeping European powers from intervening in Latin America, the doctrine now justified American intervention, and in the decades that followed US troops landed in Cuba, Nicaragua, Haiti and the Dominican Republic.'
+      ],
+      facts_pt: [
+        'O Reino Unido se oferecera para dizer aquilo junto. O ministro do Exterior, George Canning, propôs uma declaração conjunta naquele verão. O secretário de Estado John Quincy Adams dissuadiu Monroe: seria mais digno, disse ao gabinete, declarar abertamente os princípios americanos do que “entrar como um bote na esteira do navio de guerra britânico”.',
+        'Por décadas a Europa praticamente a ignorou. O Reino Unido tomou as Ilhas Malvinas em 1833 e, enquanto os Estados Unidos estavam absorvidos pela guerra civil, a França invadiu o México e instalou como imperador um arquiduque austríaco, Maximiliano. Só depois de 1865, com um exército de sobra, Washington pressionou os franceses a sair. O próprio nome Doutrina Monroe só passou a ser usado por volta da década de 1850.',
+        'Em 1904 Theodore Roosevelt a virou do avesso. Seu corolário reivindicava para os Estados Unidos um poder de polícia sobre o hemisfério: em vez de impedir as potências europeias de intervir na América Latina, a doutrina passava a justificar a intervenção americana, e nas décadas seguintes tropas dos EUA desembarcaram em Cuba, na Nicarágua, no Haiti e na República Dominicana.'
+      ]
+    }
+  ],
+
+  '12-03': [
+    {
+      year: 1533,
+      title: 'The Boy They Forgot to Feed',
+      title_pt: 'O Menino que Esqueciam de Alimentar',
+      era: 'Renaissance',
+      region: 'Moscow', region_pt: 'Moscou',
+      tag: 'Succession', tag_pt: 'Sucessão',
+      text: 'On 3 December 1533 Vasili III, Grand Prince of Moscow, died of an infected abscess, and his son Ivan became ruler of Muscovy at the age of three. His mother, Elena Glinskaya, governed for him until she died suddenly in 1538, very probably poisoned. The boy, now eight, fell into the hands of the great boyar families, the Shuiskys and the Belskys, who fought each other for the regency and the treasury in his name. He grew up to be Ivan Grozny — the Terrible.',
+      text_pt: 'Em 3 de dezembro de 1533, Basílio III, Grão-Príncipe de Moscou, morreu de um abscesso infeccionado, e seu filho Ivan tornou-se soberano da Moscóvia aos três anos de idade. Sua mãe, Elena Glinskaya, governou por ele até morrer de repente em 1538, muito provavelmente envenenada. O menino, então com oito anos, caiu nas mãos das grandes famílias de boiardos, os Shuiski e os Belski, que disputavam entre si a regência e o tesouro em nome dele. Ele cresceu e se tornou Ivan Grozni — o Terrível.',
+      facts: [
+        'He never forgot it. Three decades later, in a letter to Prince Andrei Kurbsky, a general who had defected to Lithuania, Ivan recalled that he and his younger brother had been fed and clothed like beggars, while Prince Ivan Shuisky lounged on a bench in the palace, leaning on his elbow, with his foot on their dead father’s bed.',
+        'At thirteen he struck back. In December 1543 Ivan ordered Prince Andrei Shuisky, then head of the clan, seized and handed over to the royal kennelmen, who killed him on the spot. The chronicle notes that from then on the boyars began to fear their sovereign. Four years later he was crowned the first Tsar of All Russia.',
+        'Grozny does not quite mean terrible: it is closer to formidable, or dreadful in the old sense, the way a storm is. The man earned the harsher translation. In 1581, in a rage, he struck his eldest son with his iron-tipped staff and killed him, leaving the throne to a younger son unfit to rule — and with that son’s death in 1598 the line of the princes of Moscow died out.'
+      ],
+      facts_pt: [
+        'Ele nunca esqueceu. Três décadas depois, numa carta ao príncipe Andrei Kurbski, um general que desertara para a Lituânia, Ivan lembrou que ele e o irmão mais novo eram alimentados e vestidos como mendigos, enquanto o príncipe Ivan Shuiski se refestelava num banco do palácio, apoiado no cotovelo, com o pé sobre a cama do pai morto deles.',
+        'Aos treze anos ele revidou. Em dezembro de 1543, Ivan mandou prender o príncipe Andrei Shuiski, então chefe do clã, e entregá-lo aos tratadores dos cães reais, que o mataram ali mesmo. A crônica registra que a partir de então os boiardos passaram a temer o soberano. Quatro anos depois ele foi coroado o primeiro Czar de Toda a Rússia.',
+        'Grozni não quer dizer exatamente terrível: está mais perto de temível, ou tremendo no sentido antigo, como uma tempestade. O homem fez por merecer a tradução mais dura. Em 1581, num acesso de fúria, golpeou o filho mais velho com seu bastão de ponta de ferro e o matou, deixando o trono para um filho mais novo incapaz de governar — e, com a morte desse filho em 1598, extinguiu-se a linhagem dos príncipes de Moscou.'
+      ]
+    }
+  ],
+
+  '12-04': [
+    {
+      year: 1623,
+      title: 'Fifty Stakes on the Road into Edo',
+      title_pt: 'Cinquenta Fogueiras na Entrada de Edo',
+      era: 'Early Modern',
+      region: 'Edo, Japan', region_pt: 'Edo, Japão',
+      tag: 'Persecution', tag_pt: 'Perseguição',
+      text: 'On 4 December 1623 fifty Christians were burned alive at Fuda-no-tsuji, on the road into Edo from the south, in front of a crowd. The new shogun, Tokugawa Iemitsu, had been in office for a few months, and the execution was his statement on a religion his grandfather Ieyasu had banned across Japan in 1614. Among the dead were two European priests and a samurai who had once served Ieyasu himself as a page.',
+      text_pt: 'Em 4 de dezembro de 1623, cinquenta cristãos foram queimados vivos em Fuda-no-tsuji, na estrada que entrava em Edo pelo sul, diante de uma multidão. O novo xogum, Tokugawa Iemitsu, estava no cargo havia poucos meses, e a execução era seu recado sobre uma religião que o avô, Ieyasu, proibira em todo o Japão em 1614. Entre os mortos estavam dois padres europeus e um samurai que um dia servira o próprio Ieyasu como pajem.',
+      facts: [
+        'The samurai was Hara Mondo. Years earlier, for refusing to renounce his faith, he had been branded on the forehead, had his fingers cut off and the tendons of his feet severed, and been driven out; he went on preaching in hiding until he was betrayed. The priests were the Jesuit Girolamo De Angelis, from Sicily, and the Franciscan Francisco Gálvez, from Spain.',
+        'In the years that followed, the authorities in Nagasaki began making people tread on images of Christ or the Virgin, called fumie, to prove they were not Christians — every year, house by house, for more than two centuries. In 1639 the Portuguese were expelled for good; the Dutch were allowed to stay because they were Protestant traders who showed no interest in converting anyone.',
+        'The faith survived without a single priest. On 17 March 1865, a month after a French mission church opened in Nagasaki, a group of villagers from Urakami approached Father Bernard Petitjean and whispered that their hearts were the same as his. Their families had kept the faith in secret for some 250 years, baptising and praying in words half-remembered from Latin and Portuguese. Japan lifted the ban in 1873.'
+      ],
+      facts_pt: [
+        'O samurai era Hara Mondo. Anos antes, por se recusar a renegar a fé, fora marcado a ferro na testa, tivera os dedos cortados e os tendões dos pés seccionados, e fora expulso; continuou pregando escondido até ser traído. Os padres eram o jesuíta Girolamo De Angelis, da Sicília, e o franciscano Francisco Gálvez, da Espanha.',
+        'Nos anos seguintes, as autoridades de Nagasaki passaram a obrigar as pessoas a pisar em imagens de Cristo ou da Virgem, chamadas fumie, para provar que não eram cristãs — todo ano, casa por casa, por mais de dois séculos. Em 1639 os portugueses foram expulsos de vez; os holandeses puderam ficar porque eram comerciantes protestantes sem nenhum interesse em converter ninguém.',
+        'A fé sobreviveu sem um único padre. Em 17 de março de 1865, um mês depois de uma igreja missionária francesa abrir em Nagasaki, um grupo de camponeses de Urakami se aproximou do padre Bernard Petitjean e sussurrou que o coração deles era igual ao seu. Suas famílias tinham guardado a fé em segredo por uns 250 anos, batizando e rezando com palavras meio lembradas do latim e do português. O Japão suspendeu a proibição em 1873.'
+      ]
+    }
+  ],
+
+  '12-05': [
+    {
+      year: -63,
+      title: 'Vixerunt — They Have Lived',
+      title_pt: 'Vixerunt — Viveram',
+      era: 'Classical',
+      region: 'Rome', region_pt: 'Roma',
+      tag: 'Oratory', tag_pt: 'Oratória',
+      text: 'On 5 December 63 BCE the Senate met to decide the fate of five leading conspirators in Catiline’s plot, arrested two days earlier. The consul Cicero spoke — the fourth of his speeches against Catiline. Julius Caesar argued for life imprisonment; Cato demanded death and carried the house. That evening Cicero led the prisoners himself to the underground cell of the state prison, where they were strangled, and announced it to the waiting crowd in a single word: vixerunt, “they have lived”.',
+      text_pt: 'Em 5 de dezembro de 63 AEC, o Senado se reuniu para decidir o destino de cinco líderes da conspiração de Catilina, presos dois dias antes. O cônsul Cícero discursou — o quarto de seus discursos contra Catilina. Júlio César defendeu a prisão perpétua; Catão exigiu a morte e venceu a votação. Naquela noite, o próprio Cícero conduziu os presos à cela subterrânea da prisão do Estado, onde foram estrangulados, e anunciou o fato à multidão que esperava numa única palavra: vixerunt, “viveram”.',
+      facts: [
+        'The speeches we read are not quite the ones he gave. Cicero published his consular speeches three years later, polished, and sent the collection to his friend Atticus — by then he needed to justify what he had done. The first still opens with the most quoted line in Latin oratory: Quo usque tandem, “how long, Catiline, will you abuse our patience?”',
+        'The debate had an interruption. Plutarch tells that a note was brought to Caesar in the chamber, and Cato, accusing him of corresponding with the conspirators, demanded that it be read aloud. Caesar handed it to him. It was a love letter from Servilia — Cato’s own half-sister. Cato threw it back at him: “Take it, you drunkard.”',
+        'It cost Cicero his house. Roman citizens had the right to appeal against a death sentence, and these five had no trial. In 58 BCE the tribune Clodius passed a law against anyone who had put citizens to death without one; Cicero fled into exile, his house on the Palatine was pulled down and a shrine to Liberty was built on the site. He was recalled about eighteen months later.'
+      ],
+      facts_pt: [
+        'Os discursos que lemos não são bem os que ele fez. Cícero publicou seus discursos de cônsul três anos depois, revisados, e mandou a coleção ao amigo Ático — àquela altura, precisava justificar o que fizera. O primeiro ainda abre com a frase mais citada da oratória latina: Quo usque tandem, “até quando, Catilina, abusarás da nossa paciência?”',
+        'O debate teve uma interrupção. Plutarco conta que um bilhete foi entregue a César no plenário, e Catão, acusando-o de se corresponder com os conspiradores, exigiu que fosse lido em voz alta. César o passou a ele. Era uma carta de amor de Servília — meia-irmã do próprio Catão. Catão a atirou de volta: “Toma, seu bêbado.”',
+        'Aquilo custou a casa de Cícero. Cidadãos romanos tinham o direito de apelar contra uma sentença de morte, e aqueles cinco não tiveram julgamento. Em 58 AEC, o tribuno Clódio aprovou uma lei contra quem tivesse executado cidadãos sem julgamento; Cícero fugiu para o exílio, sua casa no Palatino foi demolida e no terreno ergueram um santuário à Liberdade. Ele foi chamado de volta cerca de dezoito meses depois.'
+      ]
+    }
+  ],
+
+  '12-06': [
+    {
+      year: 1912,
+      title: 'Description Is Useless',
+      title_pt: 'Descrever Não Adianta',
+      era: 'Modern',
+      region: 'Amarna, Egypt', region_pt: 'Amarna, Egito',
+      tag: 'Archaeology', tag_pt: 'Arqueologia',
+      text: 'On 6 December 1912 a German excavation at Amarna — the capital the pharaoh Akhenaten built and his successors abandoned — was clearing the ruins of a house that had belonged to a sculptor named Thutmose. In a storeroom lay a painted limestone bust of a queen, almost undamaged after 3,300 years: Nefertiti, Akhenaten’s wife. The director, Ludwig Borchardt, wrote in his journal that evening: “Description is useless. You must see it.” It left Egypt a year later and has been in Berlin ever since.',
+      text_pt: 'Em 6 de dezembro de 1912, uma escavação alemã em Amarna — a capital que o faraó Akhenaton construiu e seus sucessores abandonaram — limpava as ruínas de uma casa que pertencera a um escultor chamado Tutmés. Num depósito estava o busto de calcário pintado de uma rainha, quase intacto depois de 3.300 anos: Nefertiti, mulher de Akhenaton. O diretor, Ludwig Borchardt, escreveu no diário naquela noite: “Descrever não adianta. É preciso ver.” O busto deixou o Egito um ano depois e está em Berlim desde então.',
+      facts: [
+        'How it left is still argued over. Finds were divided between the excavators and Egypt’s antiquities service, then run by Frenchmen, and in January 1913 the inspector let the Germans keep the bust. Critics say Borchardt showed it in a poor photograph and listed it as painted plaster; his defenders say the division was lawful. Egypt has been asking for it back for about a century.',
+        'It was probably never meant to be seen. The left eye has no inlay — the right is quartz with a painted pupil — and the bust is thought to have been a workshop model for other portraits. A CT scan in 2006 found a carved limestone face beneath the outer layer of stucco, with slight creases at the mouth and cheeks that the finished surface smooths away.',
+        'In 1933 it was nearly sent back. Göring had agreed to return it to King Fuad of Egypt as a gesture of goodwill; Hitler refused, saying he would never give up the head of the queen. During the war it was hidden in a salt mine in Thuringia, where American soldiers found it in 1945 alongside the gold reserves of the Reich.'
+      ],
+      facts_pt: [
+        'Como ele saiu ainda é motivo de disputa. Os achados eram divididos entre os escavadores e o serviço de antiguidades do Egito, então dirigido por franceses, e em janeiro de 1913 o inspetor deixou o busto com os alemães. Críticos dizem que Borchardt o mostrou numa fotografia ruim e o registrou como gesso pintado; seus defensores dizem que a partilha foi legal. O Egito pede sua devolução há cerca de um século.',
+        'Provavelmente nunca foi feito para ser visto. O olho esquerdo não tem incrustação — o direito é de quartzo com a pupila pintada — e acredita-se que o busto fosse um modelo de oficina para outros retratos. Uma tomografia em 2006 revelou, sob a camada externa de estuque, um rosto esculpido no calcário, com leves vincos na boca e nas bochechas que a superfície final alisa.',
+        'Em 1933 ele quase foi devolvido. Göring concordara em entregá-lo ao rei Fuad do Egito como gesto de boa vontade; Hitler recusou, dizendo que jamais abriria mão da cabeça da rainha. Durante a guerra o busto ficou escondido numa mina de sal na Turíngia, onde soldados americanos o encontraram em 1945, junto com as reservas de ouro do Reich.'
+      ]
+    }
+  ],
+
+  '12-07': [
+    {
+      year: 1965,
+      title: 'Forgiving Men Nine Centuries Dead',
+      title_pt: 'Perdão a Homens Mortos Havia Nove Séculos',
+      era: 'Contemporary',
+      region: 'Rome and Istanbul', region_pt: 'Roma e Istambul',
+      tag: 'Religion', tag_pt: 'Religião',
+      text: 'On 7 December 1965 the same declaration was read at the same hour in St Peter’s in Rome, at the last working session of the Second Vatican Council, and in the patriarchal church in Istanbul. Pope Paul VI and Patriarch Athenagoras I regretted the excommunications of 1054 and removed them from the memory of the Church. The schism did not end. What was lifted were sentences passed on a handful of men — a patriarch and three papal envoys — who had been dead for nine hundred years.',
+      text_pt: 'Em 7 de dezembro de 1965, a mesma declaração foi lida na mesma hora na Basílica de São Pedro, em Roma, na última sessão de trabalho do Concílio Vaticano II, e na igreja patriarcal de Istambul. O papa Paulo VI e o patriarca Atenágoras I lamentaram as excomunhões de 1054 e as apagaram da memória da Igreja. O cisma não acabou. O que se levantou foram sentenças contra um punhado de homens — um patriarca e três enviados do papa — mortos havia novecentos anos.',
+      facts: [
+        'The pope who sent the envoys was already dead. Leo IX died in April 1054; Cardinal Humbert laid the bull of excommunication on the altar of Hagia Sophia on 16 July, three months later, and canon lawyers have argued ever since whether a legate’s authority outlives his pope. Patriarch Michael Cerularius answered by excommunicating the legates.',
+        'For most Greeks the real break came later, and it came with fire. In 1204 the Fourth Crusade sacked Constantinople, looted Hagia Sophia and put a Latin patriarch on its throne. In 2001, in Athens, John Paul II asked forgiveness for the sins of Catholics against the Orthodox, and named the sack among them.',
+        'It began with an embrace. In January 1964 the two men met on the Mount of Olives in Jerusalem — the first meeting of a pope and a patriarch of Constantinople since 1439. The two churches are still not in communion, and in most years they still celebrate Easter on different Sundays.'
+      ],
+      facts_pt: [
+        'O papa que enviara os legados já estava morto. Leão IX morreu em abril de 1054; o cardeal Humberto depositou a bula de excomunhão no altar de Santa Sofia em 16 de julho, três meses depois, e canonistas discutem desde então se a autoridade de um legado sobrevive ao seu papa. O patriarca Miguel Cerulário respondeu excomungando os legados.',
+        'Para a maioria dos gregos, a ruptura de verdade veio depois, e veio com fogo. Em 1204, a Quarta Cruzada saqueou Constantinopla, pilhou Santa Sofia e pôs um patriarca latino em seu trono. Em 2001, em Atenas, João Paulo II pediu perdão pelos pecados dos católicos contra os ortodoxos, e citou o saque entre eles.',
+        'Começou com um abraço. Em janeiro de 1964 os dois se encontraram no Monte das Oliveiras, em Jerusalém — o primeiro encontro entre um papa e um patriarca de Constantinopla desde 1439. As duas igrejas ainda não estão em comunhão, e na maioria dos anos ainda celebram a Páscoa em domingos diferentes.'
+      ]
+    }
+  ],
+
+  '12-08': [
+    {
+      year: 1955,
+      title: 'Twelve Offended No One',
+      title_pt: 'Doze Não Ofendia Ninguém',
+      era: 'Contemporary',
+      region: 'Strasbourg', region_pt: 'Estrasburgo',
+      tag: 'Symbols', tag_pt: 'Símbolos',
+      text: 'On 8 December 1955 the Council of Europe — not the European Union, which did not yet exist — adopted a flag: a circle of twelve gold stars on a blue field. It had taken five years of arguing over designs with crosses, rings and stripes. The twelve was not the number of member states, which stood at fifteen, and was never meant to change as members joined. The circle stood for unity and the number for completeness, like the months of the year or the hours on a clock face.',
+      text_pt: 'Em 8 de dezembro de 1955, o Conselho da Europa — não a União Europeia, que ainda não existia — adotou uma bandeira: um círculo de doze estrelas douradas sobre fundo azul. Tinham sido cinco anos de discussão sobre desenhos com cruzes, anéis e listras. O doze não era o número de países-membros, que eram quinze, e nunca deveria mudar com a entrada de novos membros. O círculo representava a união, e o número, a completude, como os meses do ano ou as horas no mostrador de um relógio.',
+      facts: [
+        'Fifteen was ruled out by the Saar. The small territory on the French-German border was then an associate member under French control, claimed by Germany: fifteen stars would have counted it as a state, which Bonn would not accept, and fourteen would have left it out. Thirteen was thought unlucky. Twelve offended no one.',
+        'Crosses were proposed and dropped: Turkey was a member, and a cross was felt to shut out Muslims as well as secular Europeans. Decades later one of the designers, Arsène Heitz, said he had been inspired by the Book of Revelation — a woman crowned with twelve stars — and pointed out that the flag was adopted on the feast of the Immaculate Conception. The Council of Europe says the flag has no religious meaning.',
+        'The European Community borrowed it in 1985, and it first flew outside the Commission in Brussels in May 1986. It is still not written into the EU treaties: the constitution that would have made it official was rejected in 2005, and the Lisbon Treaty that replaced it left the symbols out. Sixteen member states signed a declaration of attachment to the flag anyway.'
+      ],
+      facts_pt: [
+        'O quinze foi descartado por causa do Sarre. O pequeno território na fronteira franco-alemã era então membro associado, sob controle francês, e reivindicado pela Alemanha: quinze estrelas o contariam como Estado, o que Bonn não aceitava, e catorze o deixariam de fora. O treze era tido como azarado. O doze não ofendia ninguém.',
+        'Cruzes foram propostas e abandonadas: a Turquia era membro, e uma cruz pareceria excluir os muçulmanos, além dos europeus laicos. Décadas depois, um dos desenhistas, Arsène Heitz, disse ter se inspirado no Apocalipse — uma mulher coroada com doze estrelas — e lembrou que a bandeira foi adotada no dia da Imaculada Conceição. O Conselho da Europa afirma que a bandeira não tem significado religioso.',
+        'A Comunidade Europeia a tomou emprestada em 1985, e ela foi hasteada pela primeira vez diante da Comissão, em Bruxelas, em maio de 1986. Ainda não consta dos tratados da UE: a constituição que a tornaria oficial foi rejeitada em 2005, e o Tratado de Lisboa, que a substituiu, deixou os símbolos de fora. Dezesseis países-membros assinaram mesmo assim uma declaração de apego à bandeira.'
+      ]
+    }
+  ],
+
+  '12-09': [
+    {
+      year: 536,
+      title: 'The Liberation That Ruined Rome',
+      title_pt: 'A Libertação que Arruinou Roma',
+      era: 'Medieval',
+      region: 'Rome', region_pt: 'Roma',
+      tag: 'Reconquest', tag_pt: 'Reconquista',
+      text: 'On 9 December 536 the Byzantine general Belisarius rode into Rome through the Asinarian Gate while the Gothic garrison marched out through the Flaminian Gate on the far side of the city. The Romans had opened their gates on the advice of their pope, and for the first time in sixty years the city answered to an emperor. They had been liberated. It was the start of the worst twenty years in Rome’s history: the war to win Italy back did what no barbarian invasion had done.',
+      text_pt: 'Em 9 de dezembro de 536, o general bizantino Belisário entrou em Roma pela Porta Asinária enquanto a guarnição goda saía pela Porta Flamínia, do outro lado da cidade. Os romanos tinham aberto os portões a conselho do papa e, pela primeira vez em sessenta anos, a cidade obedecia a um imperador. Estavam libertados. Foi o começo dos piores vinte anos da história de Roma: a guerra para reconquistar a Itália fez o que nenhuma invasão bárbara tinha feito.',
+      facts: [
+        'Within three months the Goths were back, and their king Witigis besieged the city for a year. They cut the aqueducts that had fed Rome’s baths and fountains for centuries, and most never ran again. With the water mills on the Janiculum dry, Belisarius had mills mounted on boats moored in the Tiber, and the defenders of Hadrian’s tomb broke up its marble statues to hurl at the attackers.',
+        'The pope who opened the gates did not keep his throne. In 537 Belisarius accused Silverius of plotting to let the Goths back in and had him deposed and exiled — at the urging, the sources say, of the empress Theodora, who wanted a more pliant man. Silverius died on a small island off the Italian coast; his successor, Vigilius, had been her candidate.',
+        'The war dragged on for almost twenty years. The Gothic king Totila retook Rome in 546, and Procopius claims that for forty days afterwards nobody lived in it at all. When the empire finally won in 554, Italy was ruined, and fourteen years later the Lombards poured in and took most of it.'
+      ],
+      facts_pt: [
+        'Em três meses os godos estavam de volta, e seu rei Vitiges sitiou a cidade por um ano. Cortaram os aquedutos que alimentavam havia séculos as termas e fontes de Roma, e a maioria nunca mais funcionou. Com os moinhos d’água do Janículo secos, Belisário mandou montar moinhos em barcos ancorados no Tibre, e os defensores do túmulo de Adriano quebraram suas estátuas de mármore para atirá-las nos atacantes.',
+        'O papa que abriu os portões não conservou o trono. Em 537 Belisário acusou Silvério de tramar a volta dos godos e mandou depô-lo e exilá-lo — por pressão, dizem as fontes, da imperatriz Teodora, que queria alguém mais dócil. Silvério morreu numa pequena ilha da costa italiana; seu sucessor, Vigílio, era o candidato dela.',
+        'A guerra se arrastou por quase vinte anos. O rei godo Tótila retomou Roma em 546, e Procópio afirma que, por quarenta dias depois disso, ninguém morou na cidade. Quando o império enfim venceu, em 554, a Itália estava arruinada, e catorze anos depois os lombardos a invadiram e tomaram a maior parte dela.'
+      ]
+    }
+  ],
+
+  '12-10': [
+    {
+      year: 1684,
+      title: 'He Had Already Done It and Lost the Paper',
+      title_pt: 'Ele Já Tinha Feito e Perdera o Papel',
+      era: 'Early Modern',
+      region: 'London', region_pt: 'Londres',
+      tag: 'Science', tag_pt: 'Ciência',
+      text: 'On 10 December 1684 Edmond Halley told the Royal Society in London about a short treatise he had just received from Isaac Newton in Cambridge: De motu corporum in gyrum, “on the motion of bodies in orbit”. In nine pages it showed that a force pulling toward the Sun and weakening with the square of the distance would make the planets move in ellipses — Kepler’s laws, derived from a single principle. Within three years it had grown into the Principia.',
+      text_pt: 'Em 10 de dezembro de 1684, Edmond Halley falou à Royal Society, em Londres, sobre um breve tratado que acabara de receber de Isaac Newton, de Cambridge: De motu corporum in gyrum, “sobre o movimento dos corpos em órbita”. Em nove páginas, mostrava que uma força que puxa em direção ao Sol e enfraquece com o quadrado da distância faz os planetas se moverem em elipses — as leis de Kepler, deduzidas de um único princípio. Em três anos, aquilo havia crescido até virar os Principia.',
+      facts: [
+        'It began with a wager in a coffee house. In January 1684 Christopher Wren offered Halley and Robert Hooke a book worth forty shillings to whoever could prove that such a force produced elliptical orbits. Hooke claimed he could, but never showed it. That August Halley put the question to Newton, who answered at once that the orbit was an ellipse — he had calculated it years before. He could not find the paper, and promised to send it.',
+        'The Principia was nearly not printed. The Royal Society had spent its publishing money on Francis Willughby’s History of Fishes, a lavish book that did not sell, so Halley paid for Newton’s book out of his own pocket. The Society later paid Halley’s salary in unsold copies of the book about fish.',
+        'Hooke wanted credit for the inverse square, and Newton answered by striking references to him out of the manuscript and threatening to withhold the third book altogether. Hooke died in 1703, and Newton became president of the Royal Society that same year. No portrait of Hooke survives; the story that Newton had it removed has never been proved.'
+      ],
+      facts_pt: [
+        'Começou com uma aposta num café. Em janeiro de 1684, Christopher Wren ofereceu a Halley e a Robert Hooke um livro de quarenta xelins para quem provasse que uma força assim produzia órbitas elípticas. Hooke disse que sabia, mas nunca mostrou. Em agosto, Halley levou a pergunta a Newton, que respondeu na hora que a órbita era uma elipse — ele tinha feito a conta anos antes. Não conseguiu achar o papel, e prometeu mandá-lo.',
+        'Os Principia quase não foram impressos. A Royal Society gastara sua verba de publicação na História dos Peixes, de Francis Willughby, um livro luxuoso que não vendeu, e Halley pagou o livro de Newton do próprio bolso. Mais tarde, a Sociedade pagou o salário de Halley com exemplares encalhados do livro sobre peixes.',
+        'Hooke queria o crédito pelo inverso do quadrado, e Newton respondeu riscando do manuscrito as referências a ele e ameaçando não entregar o terceiro livro. Hooke morreu em 1703, e Newton se tornou presidente da Royal Society naquele mesmo ano. Nenhum retrato de Hooke sobreviveu; a história de que Newton mandou retirá-lo nunca foi provada.'
+      ]
+    },
+    {
+      year: 1768,
+      title: 'Woman: The Female of Man. See Homo',
+      title_pt: 'Mulher: A Fêmea do Homem. Ver Homo',
+      era: 'Early Modern',
+      region: 'Edinburgh', region_pt: 'Edimburgo',
+      tag: 'Books', tag_pt: 'Livros',
+      text: 'On 10 December 1768 the first instalment of the Encyclopaedia Britannica went on sale in Edinburgh, at sixpence a number. It was the venture of two local tradesmen, the engraver Andrew Bell and the printer Colin Macfarquhar, who paid a 28-year-old scholar and printer, William Smellie, £200 to write and edit it. Issued in a hundred weekly parts, it was completed in 1771 as three volumes, and it would stay in print for 244 years.',
+      text_pt: 'Em 10 de dezembro de 1768, o primeiro fascículo da Encyclopaedia Britannica foi posto à venda em Edimburgo, a seis pence o número. Era o empreendimento de dois comerciantes locais, o gravador Andrew Bell e o impressor Colin Macfarquhar, que pagaram £200 a um estudioso e impressor de 28 anos, William Smellie, para escrevê-la e editá-la. Lançada em cem partes semanais, ficou completa em 1771, em três volumes, e seria impressa por 244 anos.',
+      facts: [
+        'Smellie said he had written it with a pair of scissors: much of it was cut from existing books. What he wrote himself could be brisk. The entry for Woman reads, in full, “the female of man. See HOMO.” California was “a large country of the West Indies”, and it was uncertain whether it was a peninsula or an island.',
+        'The article on midwifery came with engravings of the womb and of childbirth so frank that readers protested, and many surviving copies are missing those plates. The great subjects were treated in long treatises, some running past a hundred pages, with short entries for everything else — the plan that later encyclopedias would copy.',
+        'The encyclopedia left Scotland long ago. American owners bought it at the start of the twentieth century, and it was later published from Chicago. The last printed edition came out in 2010, in 32 volumes; in 2012 the company announced that it would print no more.'
+      ],
+      facts_pt: [
+        'Smellie dizia tê-la escrito com uma tesoura: boa parte foi recortada de livros existentes. O que ele escreveu por conta própria podia ser seco. O verbete Mulher diz, por inteiro: “a fêmea do homem. Ver HOMO.” A Califórnia era “um grande país das Índias Ocidentais”, e não se sabia se era península ou ilha.',
+        'O artigo sobre obstetrícia vinha com gravuras do útero e do parto tão francas que os leitores protestaram, e muitos exemplares que sobreviveram estão sem essas pranchas. Os grandes temas eram tratados em longos tratados, alguns com mais de cem páginas, com verbetes curtos para todo o resto — o plano que enciclopédias posteriores copiariam.',
+        'A enciclopédia deixou a Escócia há muito tempo. Donos americanos a compraram no início do século XX, e depois ela passou a ser publicada em Chicago. A última edição impressa saiu em 2010, em 32 volumes; em 2012 a empresa anunciou que não imprimiria mais.'
+      ]
+    },
+    {
+      year: 1799,
+      title: 'Short by a Fifth of a Millimetre',
+      title_pt: 'Curto por Dois Décimos de Milímetro',
+      era: 'Modern',
+      region: 'Paris', region_pt: 'Paris',
+      tag: 'Measurement', tag_pt: 'Medidas',
+      text: 'On 10 December 1799, a month after Bonaparte seized power, a French law made the metre the legal unit of length, embodied in a platinum bar kept in the national archives. It was meant to be a measure taken from the Earth itself: one ten-millionth of the distance from the North Pole to the Equator. Two astronomers had spent seven years measuring the meridian from Dunkirk to Barcelona, through revolution and war, to find it. The bar is about a fifth of a millimetre short.',
+      text_pt: 'Em 10 de dezembro de 1799, um mês depois de Bonaparte tomar o poder, uma lei francesa fez do metro a unidade legal de comprimento, materializada numa barra de platina guardada nos arquivos nacionais. Devia ser uma medida tirada da própria Terra: um décimo milionésimo da distância do Polo Norte ao Equador. Dois astrônomos tinham passado sete anos medindo o meridiano de Dunquerque a Barcelona, em meio à revolução e à guerra, para encontrá-la. A barra é cerca de dois décimos de milímetro curta demais.',
+      facts: [
+        'One of them knew something was wrong. Pierre Méchain, who measured the southern half, found a discrepancy in his latitude readings at Barcelona that he could not explain, and hid it. It tormented him for the rest of his life; he died of yellow fever in 1804 while trying to extend the survey. His error was small, and it is not the main reason the bar is short — the Earth is flatter than they assumed.',
+        'France itself would not use it. People went on buying cloth by the ell and grain by the bushel, and in 1812 Napoleon allowed shops to go back to traditional units adjusted to metric values. The metric system only became compulsory in France on 1 January 1840.',
+        'The shortfall is now permanent. Since 1983 the metre has been defined as the distance light travels in a vacuum in 1/299,792,458 of a second, a figure chosen so that the metre kept the length it already had. The distance from the pole to the Equator, which was supposed to be exactly ten thousand kilometres, measures about 10,002.'
+      ],
+      facts_pt: [
+        'Um deles sabia que havia algo errado. Pierre Méchain, que mediu a metade sul, encontrou em Barcelona uma discrepância em suas medidas de latitude que não conseguia explicar, e a escondeu. Aquilo o atormentou pelo resto da vida; ele morreu de febre amarela em 1804, tentando estender a medição. Seu erro era pequeno, e não é o motivo principal de a barra ser curta — a Terra é mais achatada do que eles supunham.',
+        'A própria França não quis usá-lo. As pessoas continuaram comprando pano por côvado e grãos por alqueire, e em 1812 Napoleão permitiu que o comércio voltasse às unidades tradicionais, ajustadas a valores métricos. O sistema métrico só se tornou obrigatório na França em 1º de janeiro de 1840.',
+        'A diferença agora é permanente. Desde 1983 o metro é definido como a distância que a luz percorre no vácuo em 1/299.792.458 de segundo, número escolhido para que o metro mantivesse o comprimento que já tinha. A distância do polo ao Equador, que deveria ser de exatos dez mil quilômetros, mede cerca de 10.002.'
+      ]
+    }
+  ],
+
+  '12-11': [
+    {
+      year: 1913,
+      title: 'He Thought He Was Taking It Home',
+      title_pt: 'Ele Achava que a Levava para Casa',
+      era: 'Modern',
+      region: 'Florence', region_pt: 'Florença',
+      tag: 'Art', tag_pt: 'Arte',
+      text: 'On 11 December 1913 police in Florence arrested Vincenzo Peruggia, an Italian decorator who had brought the Mona Lisa to a local art dealer in the false bottom of a wooden trunk. The painting had been missing from the Louvre for more than two years. Peruggia said he had stolen it to return it to Italy, believing Napoleon had looted it. He was wrong: Leonardo had taken it to France himself, and it passed to the collection of King Francis I.',
+      text_pt: 'Em 11 de dezembro de 1913, a polícia de Florença prendeu Vincenzo Peruggia, um decorador italiano que levara a Mona Lisa a um negociante de arte da cidade no fundo falso de um baú de madeira. O quadro estava desaparecido do Louvre havia mais de dois anos. Peruggia disse que o roubara para devolvê-lo à Itália, acreditando que Napoleão o saqueara. Estava enganado: o próprio Leonardo o levara para a França, e ele passou à coleção do rei Francisco I.',
+      facts: [
+        'He had helped build the case it hung in. Peruggia had worked at the Louvre fitting glass over the paintings. On a Monday morning in August 1911, when the museum was closed to the public, he took the panel off the wall, left its frame and glass on a service staircase and walked out with it under his workman’s smock. Nobody noticed it was gone until the following day.',
+        'The empty wall drew crowds. When the Louvre reopened, people queued to look at the four iron hooks where the painting had hung — Franz Kafka and Max Brod among them. The poet Guillaume Apollinaire spent nearly a week in prison as a suspect, and his friend Pablo Picasso was questioned by the police.',
+        'Italy was lenient. Peruggia was sentenced to a year and fifteen days and was released after about seven months. Before going back the painting was shown in Florence, Rome and Milan, and it returned to the Louvre at the start of 1914 more famous than ever: until the theft it had been admired, but it was not yet the most famous painting in the world.'
+      ],
+      facts_pt: [
+        'Ele ajudara a fazer a vitrine em que o quadro ficava. Peruggia trabalhara no Louvre instalando vidros sobre as pinturas. Numa segunda-feira de manhã, em agosto de 1911, com o museu fechado ao público, tirou o painel da parede, deixou a moldura e o vidro numa escada de serviço e saiu com ele debaixo do avental de operário. Ninguém deu pela falta até o dia seguinte.',
+        'A parede vazia atraiu multidões. Quando o Louvre reabriu, formaram-se filas para ver os quatro ganchos de ferro onde o quadro ficava pendurado — Franz Kafka e Max Brod entre os visitantes. O poeta Guillaume Apollinaire passou quase uma semana preso como suspeito, e seu amigo Pablo Picasso foi interrogado pela polícia.',
+        'A Itália foi branda. Peruggia foi condenado a um ano e quinze dias e solto depois de uns sete meses. Antes de voltar, o quadro foi exibido em Florença, Roma e Milão, e retornou ao Louvre no começo de 1914 mais famoso do que nunca: até o roubo era admirado, mas ainda não era a pintura mais famosa do mundo.'
+      ]
+    }
+  ],
+
+  '12-12': [
+    {
+      year: 627,
+      title: 'The War Both Empires Lost',
+      title_pt: 'A Guerra que os Dois Impérios Perderam',
+      era: 'Medieval',
+      region: 'Nineveh, Mesopotamia', region_pt: 'Nínive, Mesopotâmia',
+      tag: 'Battle', tag_pt: 'Batalha',
+      text: 'On 12 December 627, near the ruins of ancient Nineveh, the emperor Heraclius destroyed the Persian army sent against him. He had done what no Roman emperor had dared for centuries, leading his army in person deep into Persia, and in winter. It decided a war of twenty-six years in which the Persians had taken Syria, Jerusalem and Egypt and camped across the water from Constantinople. Both empires came out of it exhausted — and within ten years Arab armies were taking the lands they had fought over.',
+      text_pt: 'Em 12 de dezembro de 627, perto das ruínas da antiga Nínive, o imperador Heráclio destruiu o exército persa enviado contra ele. Fizera o que nenhum imperador romano ousava havia séculos: comandar pessoalmente seu exército até o coração da Pérsia, e no inverno. A batalha decidiu uma guerra de vinte e seis anos em que os persas tinham tomado a Síria, Jerusalém e o Egito e acampado do outro lado do estreito diante de Constantinopla. Os dois impérios saíram dela exaustos — e em dez anos exércitos árabes tomavam as terras pelas quais tinham lutado.',
+      facts: [
+        'Heraclius fought in the front line. The chronicler Theophanes says the Persian commander, Rhahzadh, challenged him to single combat and Heraclius killed him, then two more Persian champions, while his horse, Dorkon, was wounded beneath him. The fighting went on from dawn until late in the day, and the Persians lost their general and most of their officers.',
+        'Khosrau II refused to make peace and fled his palace at Dastagerd as the Romans approached. Two months later his own son, Kavad II, overthrew him and had him put to death, and had his brothers killed too. The True Cross, carried off from Jerusalem in 614, was handed back, and Heraclius restored it to the city in a ceremonial entry.',
+        'Persia came apart. Kavad II died within months, and in four years the empire went through about ten rulers. Then the Arabs came. In 636 they beat the Roman army at the Yarmuk and took Syria; Heraclius, the victor of Nineveh, is said to have left it with the words “Farewell, Syria, my fair province”. Persia fell soon after.'
+      ],
+      facts_pt: [
+        'Heráclio lutou na linha de frente. O cronista Teófanes conta que o comandante persa, Rhahzadh, o desafiou para um combate singular e Heráclio o matou, e depois mais dois campeões persas, enquanto seu cavalo, Dorkon, era ferido debaixo dele. A luta foi do amanhecer até o fim do dia, e os persas perderam o general e a maior parte dos oficiais.',
+        'Cosroes II se recusou a fazer a paz e fugiu de seu palácio em Dastagerd quando os romanos se aproximaram. Dois meses depois, seu próprio filho, Cavades II, o derrubou e o mandou matar, e mandou matar também os irmãos. A Vera Cruz, levada de Jerusalém em 614, foi devolvida, e Heráclio a restituiu à cidade numa entrada solene.',
+        'A Pérsia se desfez. Cavades II morreu em poucos meses, e em quatro anos o império teve uns dez governantes. Então vieram os árabes. Em 636 venceram o exército romano no Jarmuque e tomaram a Síria; Heráclio, o vencedor de Nínive, teria partido dizendo “Adeus, Síria, minha bela província”. A Pérsia caiu pouco depois.'
+      ]
+    }
+  ],
+
+  '12-13': [
+    {
+      year: 1545,
+      title: 'Luther Died Two Months In',
+      title_pt: 'Lutero Morreu Dois Meses Depois',
+      era: 'Renaissance',
+      region: 'Trent', region_pt: 'Trento',
+      tag: 'Council', tag_pt: 'Concílio',
+      text: 'On 13 December 1545, in the cathedral of Trent, the general council the reformers had been demanding for almost thirty years finally opened — with about thirty bishops present. By then there was no one left to reconcile with. Instead of healing the split it became the council of the Counter-Reformation, defining Catholic doctrine against Protestant teaching point by point. Martin Luther, who had first appealed to a council in 1518, died two months after it began.',
+      text_pt: 'Em 13 de dezembro de 1545, na catedral de Trento, finalmente se abriu o concílio geral que os reformadores exigiam havia quase trinta anos — com cerca de trinta bispos presentes. Àquela altura não havia mais com quem se reconciliar. Em vez de curar a divisão, tornou-se o concílio da Contrarreforma, definindo a doutrina católica contra o ensino protestante ponto por ponto. Martinho Lutero, que apelara pela primeira vez a um concílio em 1518, morreu dois meses depois da abertura.',
+      facts: [
+        'The city was a compromise. The emperor Charles V wanted the council on German soil, where Protestants might attend; the pope wanted it in Italy, where he could control it. Trent was an imperial city, but Italian-speaking and on the southern side of the Alps. In 1547 the papal legates moved it to Bologna, citing an outbreak of disease; the emperor’s bishops refused to go.',
+        'Protestants did come, once. In 1551–52 envoys from Württemberg and Saxony arrived and asked that the decrees already passed be reconsidered, and that the council declare itself above the pope. They were refused and went home. The council met in three periods with long suspensions in between, and closed in December 1563, eighteen years after it opened.',
+        'It shaped Catholic life for four hundred years. It ordered seminaries to train priests, who until then had often learned the job by watching; it produced a catechism; and the Roman Missal issued under its mandate in 1570 fixed the Latin Mass that Catholics heard almost unchanged until the Second Vatican Council.'
+      ],
+      facts_pt: [
+        'A cidade era um meio-termo. O imperador Carlos V queria o concílio em solo alemão, onde os protestantes poderiam comparecer; o papa o queria na Itália, onde poderia controlá-lo. Trento era uma cidade do Império, mas de língua italiana e do lado sul dos Alpes. Em 1547 os legados papais o transferiram para Bolonha, alegando um surto de doença; os bispos do imperador se recusaram a ir.',
+        'Os protestantes chegaram a vir, uma vez. Em 1551–52, enviados de Württemberg e da Saxônia apareceram e pediram que os decretos já aprovados fossem revistos e que o concílio se declarasse acima do papa. Foram recusados e voltaram para casa. O concílio se reuniu em três períodos, com longas suspensões entre eles, e se encerrou em dezembro de 1563, dezoito anos depois da abertura.',
+        'Moldou a vida católica por quatrocentos anos. Mandou criar seminários para formar padres, que até então muitas vezes aprendiam o ofício observando; produziu um catecismo; e o Missal Romano publicado por sua ordem em 1570 fixou a missa em latim que os católicos ouviram quase sem mudanças até o Concílio Vaticano II.'
+      ]
+    }
+  ],
+
+  '12-14': [
+    {
+      year: 1958,
+      title: 'Lenin Still Faces Moscow',
+      title_pt: 'Lênin Ainda Olha para Moscou',
+      era: 'Contemporary',
+      region: 'East Antarctica', region_pt: 'Antártida Oriental',
+      tag: 'Exploration', tag_pt: 'Exploração',
+      text: 'On 14 December 1958 a Soviet tractor convoy reached the southern Pole of Inaccessibility: the point in Antarctica farthest from any coast, more than 3,700 metres up on the ice plateau. The men of the third Soviet Antarctic expedition put up a hut, took weather readings for twelve days and left. Before they went, they set a bust of Lenin on its roof, facing Moscow. The hut has since disappeared under the snow. The bust has not.',
+      text_pt: 'Em 14 de dezembro de 1958, um comboio soviético de tratores chegou ao Polo da Inacessibilidade do sul: o ponto da Antártida mais distante de qualquer costa, a mais de 3.700 metros de altitude no planalto de gelo. Os homens da terceira expedição antártica soviética montaram uma cabana, fizeram medições meteorológicas por doze dias e foram embora. Antes de partir, puseram no telhado um busto de Lênin, voltado para Moscou. A cabana desde então desapareceu sob a neve. O busto, não.',
+      facts: [
+        'It was a reply to the Americans. For the International Geophysical Year of 1957–58 the United States had built its station at the geographic South Pole, and the Soviets answered by occupying the poles that were left: the geomagnetic pole, where Vostok station later recorded the lowest natural temperature ever measured on Earth, −89.2 °C, and this one.',
+        'Where exactly the pole lies depends on where you draw the coast. Antarctica is fringed with floating ice shelves, and later calculations that measured to the true edge of the land put the point a couple of hundred kilometres from the Soviet hut. Both spots now go by the same name.',
+        'Few people have been back. An American traverse reached the hut in 1965 and found it and the bust intact. In January 2007 a British-Canadian team arrived on skis pulled by kites, the first to get there without vehicles, and found only Lenin showing above the snow.'
+      ],
+      facts_pt: [
+        'Era uma resposta aos americanos. Para o Ano Geofísico Internacional de 1957–58, os Estados Unidos tinham construído sua estação no Polo Sul geográfico, e os soviéticos responderam ocupando os polos que restavam: o polo geomagnético, onde a estação Vostok registraria mais tarde a menor temperatura natural já medida na Terra, −89,2 °C, e este.',
+        'Onde exatamente fica o polo depende de onde se traça a costa. A Antártida é cercada de plataformas de gelo flutuante, e cálculos posteriores, medindo até a borda real da terra, situaram o ponto a umas duas centenas de quilômetros da cabana soviética. Os dois lugares hoje levam o mesmo nome.',
+        'Pouca gente voltou lá. Uma travessia americana chegou à cabana em 1965 e a encontrou intacta, com o busto. Em janeiro de 2007, uma equipe britânico-canadense chegou de esqui puxada por pipas, a primeira a ir até lá sem veículos, e encontrou só Lênin aparecendo acima da neve.'
+      ]
+    }
+  ],
+
+  '12-15': [
+    {
+      year: 533,
+      title: 'A Lyre, a Sponge and a Loaf of Bread',
+      title_pt: 'Uma Lira, uma Esponja e um Pão',
+      era: 'Medieval',
+      region: 'Near Carthage', region_pt: 'Perto de Cartago',
+      tag: 'Conquest', tag_pt: 'Conquista',
+      text: 'On 15 December 533, at Tricamarum, some thirty kilometres from Carthage, the Byzantine general Belisarius broke the army of Gelimer, king of the Vandals, and Gelimer fled the field. Carthage itself had fallen in September. A kingdom that had held North Africa for a century, and had sacked Rome in 455, was destroyed in three months by an expedition of about fifteen thousand men. Justinian’s war to win back the West had begun with an easy victory. The ones that followed were not.',
+      text_pt: 'Em 15 de dezembro de 533, em Tricamarum, a uns trinta quilômetros de Cartago, o general bizantino Belisário desbaratou o exército de Gelimer, rei dos vândalos, e Gelimer fugiu do campo de batalha. A própria Cartago caíra em setembro. Um reino que dominara o norte da África por um século, e saqueara Roma em 455, foi destruído em três meses por uma expedição de uns quinze mil homens. A guerra de Justiniano para reconquistar o Ocidente começara com uma vitória fácil. As seguintes não foram.',
+      facts: [
+        'Gelimer took refuge on a mountain among Berber allies, where the Herul commander Pharas besieged him through the winter. When Pharas urged him to surrender, Gelimer asked him instead for three things: a lyre, to accompany a lament he had composed on his misfortunes; a sponge, to bathe his swollen eyes; and a loaf of bread, which he had not seen in months. He gave himself up in March 534.',
+        'At the triumph in Constantinople — the first granted to a general who was not an emperor in more than five centuries — Gelimer was led through the Hippodrome in a purple robe. When he came before Justinian he did not weep, Procopius says, but kept repeating: “Vanity of vanities, all is vanity.” He was given estates to live on in Asia Minor.',
+        'The Vandals had held the treasure of the Temple of Jerusalem, carried to Rome by Titus in 70 and taken from Rome in 455, and it was paraded in the triumph. A Jew in the crowd warned that it brought ruin to whoever kept it: Rome had fallen to the Vandals, and the Vandals to Belisarius. Justinian, Procopius writes, sent it to the churches of Jerusalem.'
+      ],
+      facts_pt: [
+        'Gelimer se refugiou numa montanha entre aliados berberes, onde o comandante hérulo Faras o sitiou durante o inverno. Quando Faras insistiu que se rendesse, Gelimer lhe pediu três coisas: uma lira, para acompanhar um lamento que compusera sobre suas desgraças; uma esponja, para lavar os olhos inchados; e um pão, que não via havia meses. Entregou-se em março de 534.',
+        'No triunfo em Constantinopla — o primeiro concedido em mais de cinco séculos a um general que não era imperador —, Gelimer foi conduzido pelo Hipódromo num manto púrpura. Diante de Justiniano, conta Procópio, ele não chorou, mas repetia sem parar: “Vaidade das vaidades, tudo é vaidade.” Recebeu terras para viver na Ásia Menor.',
+        'Os vândalos guardavam o tesouro do Templo de Jerusalém, levado a Roma por Tito em 70 e tirado de Roma em 455, e ele desfilou no triunfo. Um judeu na multidão avisou que ele trazia a ruína a quem o guardasse: Roma caíra diante dos vândalos, e os vândalos diante de Belisário. Justiniano, escreve Procópio, o mandou para as igrejas de Jerusalém.'
+      ]
+    }
+  ],
+
+  '12-16': [
+    {
+      year: 1653,
+      title: 'He Turned Down the Crown',
+      title_pt: 'Ele Recusou a Coroa',
+      era: 'Early Modern',
+      region: 'London', region_pt: 'Londres',
+      tag: 'Republic', tag_pt: 'República',
+      text: 'On 16 December 1653, in Westminster Hall, Oliver Cromwell took the oath as Lord Protector of England, Scotland and Ireland, dressed in a plain black suit and cloak. He would govern under the Instrument of Government, the first written constitution in English history, drafted by army officers. Five years after beheading a king for ruling without Parliament, the revolution had a single ruler for life — a man who that year had dissolved one parliament by force and seen the next hand its power back to him.',
+      text_pt: 'Em 16 de dezembro de 1653, no Westminster Hall, Oliver Cromwell prestou juramento como Lorde Protetor da Inglaterra, da Escócia e da Irlanda, vestido com um terno e uma capa pretos e simples. Governaria segundo o Instrumento de Governo, a primeira constituição escrita da história inglesa, redigida por oficiais do exército. Cinco anos depois de decapitar um rei por governar sem o Parlamento, a revolução tinha um governante único e vitalício — um homem que naquele ano dissolvera um parlamento à força e vira o seguinte lhe devolver o poder.',
+      facts: [
+        'In 1657 Parliament offered him the crown. He agonised over it for weeks and refused, in part because his army officers would not stand for it. He was installed as Protector a second time instead, in a purple robe lined with ermine, holding a sceptre and seated on the ancient coronation chair brought over from Westminster Abbey — a coronation in all but name.',
+        'He died on 3 September 1658, the anniversary of his victories at Dunbar and Worcester, which he called his fortunate day. His son Richard succeeded him and lasted eight months; within two years the monarchy was restored, and Charles II, the son of the beheaded king, was back in London.',
+        'The Restoration took its revenge on his corpse. On 30 January 1661, the anniversary of Charles I’s execution, Cromwell’s body was dug up, hanged at Tyburn and beheaded. The head was set on a pole above Westminster Hall, where he had been installed, and stayed there for some twenty years. It passed through private hands until 1960, when it was buried at his old Cambridge college, Sidney Sussex, in a spot that is kept secret.'
+      ],
+      facts_pt: [
+        'Em 1657 o Parlamento lhe ofereceu a coroa. Ele se atormentou por semanas e recusou, em parte porque seus oficiais não aceitariam. Em vez disso, foi empossado Protetor uma segunda vez, num manto púrpura forrado de arminho, com um cetro na mão e sentado na antiga cadeira da coroação trazida da Abadia de Westminster — uma coroação em tudo, menos no nome.',
+        'Ele morreu em 3 de setembro de 1658, aniversário de suas vitórias em Dunbar e Worcester, que chamava de seu dia de sorte. O filho Richard o sucedeu e durou oito meses; em menos de dois anos a monarquia foi restaurada, e Carlos II, filho do rei decapitado, estava de volta a Londres.',
+        'A Restauração se vingou de seu cadáver. Em 30 de janeiro de 1661, aniversário da execução de Carlos I, o corpo de Cromwell foi exumado, enforcado em Tyburn e decapitado. A cabeça foi espetada num poste sobre o Westminster Hall, onde ele tomara posse, e ficou lá por uns vinte anos. Passou por mãos particulares até 1960, quando foi enterrada em sua antiga faculdade em Cambridge, Sidney Sussex, num local mantido em segredo.'
+      ]
+    }
+  ],
+
+  '12-17': [
+    {
+      year: -497,
+      title: 'The Best of Days',
+      title_pt: 'O Melhor dos Dias',
+      era: 'Classical',
+      region: 'Rome', region_pt: 'Roma',
+      tag: 'Festival', tag_pt: 'Festa',
+      text: 'On 17 December 497 BCE, according to Livy, the temple of Saturn at the foot of the Capitol was dedicated, and Rome held the first Saturnalia. It began as a day of sacrifice and grew into a week of licence: public gambling was allowed, togas were put away, everyone wore the felt cap of freed slaves, and masters waited on their slaves at table. The poet Catullus called it the best of days.',
+      text_pt: 'Em 17 de dezembro de 497 AEC, segundo Tito Lívio, foi consagrado o templo de Saturno, ao pé do Capitólio, e Roma celebrou as primeiras Saturnálias. Começaram como um dia de sacrifício e cresceram até virar uma semana de licença: o jogo em público era permitido, as togas eram guardadas, todos usavam o gorro de feltro dos escravos libertos, e os senhores serviam os escravos à mesa. O poeta Catulo as chamou de o melhor dos dias.',
+      facts: [
+        'The god was set loose for it. The statue of Saturn in the temple had its feet bound with wool all year, and the bonds were untied for the festival. The temple also held the treasury of the Roman state, and eight of its columns, from a late rebuilding, still stand in the Forum.',
+        'Not everyone enjoyed it. Seneca complained that the whole city was in an uproar, as though December had become the entire year. Pliny the Younger had a room built at his villa with walls thick enough to keep out the noise of his household celebrating. Augustus tried to cut the festival back to three days; Romans went on keeping it for seven.',
+        'Each party chose a mock king by lot, whose orders had to be obeyed. Tacitus tells that the teenage emperor Nero drew it once, and ordered his adoptive brother Britannicus to stand up and sing, hoping to humiliate him. Britannicus sang a song about a boy driven from his father’s house and throne. Within weeks he had been poisoned.'
+      ],
+      facts_pt: [
+        'O deus era solto para a festa. A estátua de Saturno no templo tinha os pés amarrados com lã o ano inteiro, e os laços eram desfeitos para as Saturnálias. O templo também guardava o tesouro do Estado romano, e oito de suas colunas, de uma reconstrução tardia, ainda estão de pé no Fórum.',
+        'Nem todo mundo gostava. Sêneca reclamava que a cidade inteira virava um tumulto, como se dezembro tivesse se tornado o ano todo. Plínio, o Jovem, mandou construir em sua vila um quarto com paredes grossas o bastante para não ouvir o barulho da criadagem em festa. Augusto tentou reduzir a festa a três dias; os romanos continuaram a guardá-la por sete.',
+        'Cada grupo sorteava um rei de brincadeira, cujas ordens tinham de ser obedecidas. Tácito conta que o jovem imperador Nero foi sorteado uma vez e mandou o irmão adotivo, Britânico, levantar-se e cantar, esperando humilhá-lo. Britânico cantou uma canção sobre um menino expulso da casa e do trono do pai. Semanas depois, tinha sido envenenado.'
+      ]
+    }
+  ],
+
+  '12-18': [
+    {
+      year: 1271,
+      title: 'A Dynasty Named for an Idea',
+      title_pt: 'Uma Dinastia com Nome de Ideia',
+      era: 'Medieval',
+      region: 'China', region_pt: 'China',
+      tag: 'Dynasty', tag_pt: 'Dinastia',
+      text: 'On 18 December 1271 Kublai Khan, grandson of Genghis, issued an edict giving his dynasty a Chinese name: Da Yuan, the Great Origin. Every Chinese dynasty before had been named after a place, usually the fief its founder had held. Kublai took his from the Book of Changes, the oldest of the Chinese classics, where yuan stands for the source of all things. A Mongol khan was presenting himself as the rightful heir of the Chinese emperors — while the Song still ruled the south.',
+      text_pt: 'Em 18 de dezembro de 1271, Kublai Khan, neto de Gengis, publicou um édito dando à sua dinastia um nome chinês: Da Yuan, a Grande Origem. Todas as dinastias chinesas anteriores tinham nome de lugar, em geral o feudo que o fundador governara. Kublai tirou o seu do Livro das Mutações, o mais antigo dos clássicos chineses, em que yuan representa a fonte de todas as coisas. Um cã mongol se apresentava como herdeiro legítimo dos imperadores chineses — enquanto os Song ainda governavam o sul.',
+      facts: [
+        'The south took eight more years. The Song held out behind the Yangtze until the twin cities of Xiangyang and Fancheng fell in 1273, after a five-year siege broken by counterweight catapults built by engineers from Persia. In 1279, at the sea battle of Yamen, a Song minister took the last boy emperor, aged seven, in his arms and leapt into the sea with him.',
+        'Kublai built a capital to match the name. Dadu, the Great Capital, rose on the site of present-day Beijing on a grid laid out after the classical Chinese plans, with the palace at its heart; the Mongols called it Khanbaliq, the city of the khan. Inside the palace grounds, it is said, Kublai had grass from the steppe planted, to remind his sons where they came from.',
+        'The name outlived the dynasty’s rule in China. When rebels drove the Mongols out in 1368 and founded the Ming, the last Yuan emperor fled to the steppe, and his successors went on calling themselves emperors of the Great Yuan in Mongolia for generations. Kublai also set a fashion: the Ming and the Qing, the two dynasties after him, were named after ideas too — bright and pure.'
+      ],
+      facts_pt: [
+        'O sul levou mais oito anos. Os Song resistiram atrás do Yangtzé até que as cidades gêmeas de Xiangyang e Fancheng caíram em 1273, depois de um cerco de cinco anos rompido por catapultas de contrapeso construídas por engenheiros vindos da Pérsia. Em 1279, na batalha naval de Yamen, um ministro Song tomou nos braços o último imperador, um menino de sete anos, e se atirou com ele ao mar.',
+        'Kublai construiu uma capital à altura do nome. Dadu, a Grande Capital, ergueu-se onde hoje fica Pequim, num traçado em grade segundo os planos clássicos chineses, com o palácio no centro; os mongóis a chamavam de Khanbaliq, a cidade do cã. Dentro do palácio, dizem, Kublai mandou plantar capim da estepe, para lembrar aos filhos de onde vinham.',
+        'O nome sobreviveu ao domínio da dinastia na China. Quando rebeldes expulsaram os mongóis em 1368 e fundaram os Ming, o último imperador Yuan fugiu para a estepe, e seus sucessores continuaram por gerações a se dizer imperadores do Grande Yuan na Mongólia. Kublai também lançou uma moda: os Ming e os Qing, as duas dinastias seguintes, também tiveram nomes de ideias — brilhante e puro.'
+      ]
+    }
+  ],
+
+  '12-19': [
+    {
+      year: 653,
+      title: 'Tried for Treason, Not Heresy',
+      title_pt: 'Julgado por Traição, Não por Heresia',
+      era: 'Medieval',
+      region: 'Constantinople', region_pt: 'Constantinopla',
+      tag: 'Papacy', tag_pt: 'Papado',
+      text: 'On 19 December 653 Pope Martin I was brought before a court in Constantinople after six months as a prisoner. The exarch of Italy had seized him in Rome that summer on the emperor’s orders, ill in bed in the Lateran, and shipped him east. His real offence was theological: he had condemned the emperor’s decree forbidding all debate on whether Christ had one will or two. But the charge was treason, and when he tried to speak about the faith, the judges stopped him.',
+      text_pt: 'Em 19 de dezembro de 653, o papa Martinho I foi levado a um tribunal em Constantinopla depois de seis meses preso. O exarca da Itália o capturara em Roma naquele verão, por ordem do imperador, doente e de cama no Latrão, e o despachara para o Oriente. Sua verdadeira ofensa era teológica: ele condenara o decreto do imperador que proibia qualquer debate sobre se Cristo tinha uma vontade ou duas. Mas a acusação foi de traição, e quando ele tentou falar da fé, os juízes o calaram.',
+      facts: [
+        'The dispute began as an attempt at peace. To win back the Christians of Egypt and Syria, who rejected the official doctrine on Christ’s nature, Constantinople proposed that he had two natures but a single will. Rome refused the compromise, Constans II banned the subject altogether, and Martin had the ban condemned at a council in the Lateran in 649 — without even waiting for the emperor to confirm his election.',
+        'He was condemned to death, stripped of his robes in public and led through the streets in chains. The dying patriarch of Constantinople begged for his life, and the sentence became exile in Cherson, in the Crimea, where he wrote letters complaining of hunger and of being forgotten by Rome, which had elected a successor while he was still alive. He died in 655, the last pope venerated as a martyr.',
+        'His side won in the end. The monk Maximus the Confessor, who had shaped the arguments of the Lateran council, was tried in turn and had his tongue and right hand cut off in 662. In 680–81 a council in Constantinople condemned the doctrine of a single will. By then the compromise had lost its purpose anyway: Egypt and Syria had fallen to the Arabs.'
+      ],
+      facts_pt: [
+        'A disputa começou como tentativa de paz. Para reconquistar os cristãos do Egito e da Síria, que rejeitavam a doutrina oficial sobre a natureza de Cristo, Constantinopla propôs que ele tivesse duas naturezas, mas uma única vontade. Roma recusou o meio-termo, Constante II proibiu o assunto de vez, e Martinho fez um concílio no Latrão condenar a proibição em 649 — sem sequer esperar que o imperador confirmasse sua eleição.',
+        'Ele foi condenado à morte, despojado das vestes em público e levado acorrentado pelas ruas. O patriarca de Constantinopla, à beira da morte, implorou por sua vida, e a sentença virou exílio em Quersoneso, na Crimeia, de onde ele escreveu cartas queixando-se da fome e do esquecimento de Roma, que elegera um sucessor com ele ainda vivo. Morreu em 655, o último papa venerado como mártir.',
+        'No fim, o lado dele venceu. O monge Máximo, o Confessor, que formulara os argumentos do concílio do Latrão, foi julgado por sua vez e teve a língua e a mão direita cortadas em 662. Em 680–81, um concílio em Constantinopla condenou a doutrina da vontade única. Àquela altura o meio-termo já perdera o sentido: o Egito e a Síria tinham caído diante dos árabes.'
+      ]
+    }
+  ],
+
+  '12-20': [
+    {
+      year: 1803,
+      title: 'France Owned It for Twenty Days',
+      title_pt: 'A França Foi Dona por Vinte Dias',
+      era: 'Modern',
+      region: 'New Orleans', region_pt: 'Nova Orleans',
+      tag: 'Treaty', tag_pt: 'Tratado',
+      text: 'On 20 December 1803, in the main square of New Orleans, the French tricolour came down, the American flag went up, and Louisiana passed to the United States. France had owned it for twenty days. Spain had held the colony for forty years and handed it to the French prefect, Pierre-Clément de Laussat, only on 30 November. Laussat had arrived in March to set up a French government, and learned months later that Napoleon had already sold the colony in April.',
+      text_pt: 'Em 20 de dezembro de 1803, na praça principal de Nova Orleans, a bandeira tricolor francesa desceu, a americana subiu, e a Louisiana passou aos Estados Unidos. A França fora dona dela por vinte dias. A Espanha governara a colônia por quarenta anos e só a entregara ao prefeito francês, Pierre-Clément de Laussat, em 30 de novembro. Laussat chegara em março para montar um governo francês e soubera meses depois que Napoleão já vendera a colônia em abril.',
+      facts: [
+        'Upper Louisiana had to wait. The news reached St Louis only in the spring, and on 9 March 1804 the Spanish flag was lowered there and the French one raised in its place. The townspeople, many of them French, asked that it be allowed to fly overnight; the next morning it came down and the American flag went up. St Louis still remembers it as Three Flags Day.',
+        'New Orleans was not pleased. Its people were mostly French-speaking Catholics, and the governor Jefferson sent them, William Claiborne, spoke no French. They petitioned Congress for statehood and the rights of citizens, and kept something of their own: Louisiana is still the only American state whose civil law descends from French and Spanish law rather than English common law.',
+        'A British bank helped pay for it. The United States did not have fifteen million dollars, so it issued bonds, and France sold them at a discount to Barings of London and Hope & Co. of Amsterdam, which paid Napoleon in instalments. Britain had gone back to war with France in May 1803, and its leading bank was supplying the enemy’s treasury.'
+      ],
+      facts_pt: [
+        'A Alta Louisiana teve de esperar. A notícia só chegou a St. Louis na primavera, e em 9 de março de 1804 a bandeira espanhola foi arriada ali e a francesa hasteada em seu lugar. Os moradores, muitos deles franceses, pediram que ela pudesse tremular durante a noite; na manhã seguinte desceu, e subiu a americana. St. Louis ainda lembra a data como o Dia das Três Bandeiras.',
+        'Nova Orleans não gostou. Sua população era sobretudo de católicos de língua francesa, e o governador mandado por Jefferson, William Claiborne, não falava francês. Pediram ao Congresso a condição de estado e os direitos de cidadãos, e guardaram algo próprio: a Louisiana ainda é o único estado americano cujo direito civil descende do direito francês e espanhol, e não da common law inglesa.',
+        'Um banco britânico ajudou a pagar. Os Estados Unidos não tinham quinze milhões de dólares, então emitiram títulos, e a França os vendeu com desconto ao Barings, de Londres, e ao Hope & Co., de Amsterdã, que pagaram Napoleão em parcelas. O Reino Unido voltara à guerra com a França em maio de 1803, e seu principal banco abastecia o tesouro do inimigo.'
+      ]
+    }
+  ],
+
+  '12-21': [
+    {
+      year: 69,
+      title: 'The Secret of Empire',
+      title_pt: 'O Segredo do Império',
+      era: 'Classical',
+      region: 'Rome', region_pt: 'Roma',
+      tag: 'Succession', tag_pt: 'Sucessão',
+      text: 'On 21 December 69 the Roman Senate voted Vespasian all the powers of an emperor, the day after his troops had fought their way into Rome and killed Vitellius. He was the fourth man to hold the throne in eighteen months, and the first since Augustus not to come from the old nobility: his grandfather had collected payments at auctions. He was in Egypt at the time and did not reach Rome until the following autumn. Tacitus had a phrase for what those months revealed: the secret of empire, that an emperor could be made elsewhere than at Rome.',
+      text_pt: 'Em 21 de dezembro de 69, o Senado romano conferiu a Vespasiano todos os poderes de imperador, um dia depois de suas tropas abrirem caminho até Roma e matarem Vitélio. Ele era o quarto homem a ocupar o trono em dezoito meses, e o primeiro desde Augusto a não vir da velha nobreza: seu avô cobrava pagamentos em leilões. Estava no Egito na ocasião e só chegou a Roma no outono seguinte. Tácito tinha uma frase para o que aqueles meses revelaram: o segredo do império, o de que um imperador podia ser feito fora de Roma.',
+      facts: [
+        'The decree survives. Part of the law granting Vespasian his powers, engraved on a bronze tablet, was rediscovered in Rome in the fourteenth century, and Cola di Rienzo had it set up in the Lateran in 1347 to show the people that the Senate and people of Rome had once made emperors. It is now in the Capitoline Museums.',
+        'The Capitol burned the day before. Vespasian’s elder brother, Sabinus, trapped there by Vitellius’s soldiers, was dragged out and killed, and the temple of Jupiter went up in flames. Vespasian’s younger son, Domitian, escaped by hiding among the priests of Isis and slipping out in their linen robes.',
+        'He kept his humour to the end. Emperors were declared gods after death, and as Vespasian lay dying in 79 he is said to have remarked: “Oh dear, I think I’m becoming a god.” He then tried to get up, saying that an emperor ought to die on his feet.'
+      ],
+      facts_pt: [
+        'O decreto sobreviveu. Parte da lei que conferia os poderes a Vespasiano, gravada numa placa de bronze, foi redescoberta em Roma no século XIV, e Cola di Rienzo mandou expô-la no Latrão em 1347 para mostrar ao povo que o Senado e o povo de Roma um dia fizeram imperadores. Hoje está nos Museus Capitolinos.',
+        'O Capitólio ardeu na véspera. O irmão mais velho de Vespasiano, Sabino, encurralado ali pelos soldados de Vitélio, foi arrastado para fora e morto, e o templo de Júpiter pegou fogo. O filho mais novo de Vespasiano, Domiciano, escapou escondido entre os sacerdotes de Ísis e saiu vestido com suas túnicas de linho.',
+        'Ele manteve o humor até o fim. Os imperadores eram declarados deuses depois de mortos, e Vespasiano, no leito de morte em 79, teria comentado: “Ai de mim, acho que estou virando deus.” Depois tentou se levantar, dizendo que um imperador devia morrer de pé.'
+      ]
+    }
+  ],
+
+  '12-22': [
+    {
+      year: 401,
+      title: 'The Pope’s Son Became Pope',
+      title_pt: 'O Filho do Papa Virou Papa',
+      era: 'Classical',
+      region: 'Rome', region_pt: 'Roma',
+      tag: 'Papacy', tag_pt: 'Papado',
+      text: 'On 22 December 401, by the usual reckoning, Innocent became bishop of Rome in succession to Anastasius I — who, according to St Jerome, was his father. If Jerome is right, he is the only pope ever to follow his own father on the throne. It was no scandal at the time: married men could be ordained, and many bishops had families. But Innocent himself ruled that priests and deacons must abstain from their wives, and his rulings were read as law across the Western church.',
+      text_pt: 'Em 22 de dezembro de 401, pela contagem habitual, Inocêncio tornou-se bispo de Roma, sucedendo a Anastácio I — que, segundo São Jerônimo, era seu pai. Se Jerônimo estiver certo, ele é o único papa a suceder o próprio pai. Não havia escândalo nisso na época: homens casados podiam ser ordenados, e muitos bispos tinham família. Mas o próprio Inocêncio determinou que padres e diáconos se abstivessem das esposas, e suas decisões foram lidas como lei em toda a Igreja do Ocidente.',
+      facts: [
+        'He was pope through the worst decade Rome had known. In 408 Alaric’s Goths besieged the city, and the pagan historian Zosimus claims Innocent allowed Etruscan diviners to perform their old rites to call down lightning on the enemy, provided it was done in private. The Senate would only do it in public, so it was never done at all.',
+        'When Rome fell in 410 he was not in it. He had gone to Ravenna with an embassy to persuade the emperor to make peace with Alaric, and was still there when the Goths entered the city. Christian writers took it as a sign: Orosius compared him to Lot, led out of Sodom before the fire came down.',
+        'He made Rome the court of appeal of the West. Bishops from Gaul, Spain and Africa wrote to him with their questions, and his answers — on baptism, on penance, on which books belong in the Bible — went back as rulings rather than advice. When African bishops condemned Pelagius and asked him to confirm it in 417, Augustine is credited with the line that the case was closed.'
+      ],
+      facts_pt: [
+        'Ele foi papa durante a pior década que Roma conhecera. Em 408 os godos de Alarico sitiaram a cidade, e o historiador pagão Zósimo afirma que Inocêncio permitiu que adivinhos etruscos fizessem seus antigos ritos para atrair raios sobre o inimigo, contanto que fosse em segredo. O Senado só aceitava fazê-los em público, e assim eles nunca foram feitos.',
+        'Quando Roma caiu, em 410, ele não estava lá. Fora a Ravena com uma embaixada para convencer o imperador a fazer a paz com Alarico, e ainda estava lá quando os godos entraram na cidade. Escritores cristãos viram nisso um sinal: Orósio o comparou a Ló, tirado de Sodoma antes que o fogo caísse.',
+        'Ele fez de Roma o tribunal de apelação do Ocidente. Bispos da Gália, da Hispânia e da África lhe escreviam com suas dúvidas, e suas respostas — sobre o batismo, a penitência, quais livros pertencem à Bíblia — voltavam como decisões, não como conselhos. Quando bispos africanos condenaram Pelágio e lhe pediram confirmação em 417, atribui-se a Agostinho a frase de que a causa estava encerrada.'
+      ]
+    }
+  ],
+
+  '12-23': [
+    {
+      year: 484,
+      title: 'They Spoke Without Tongues',
+      title_pt: 'Falavam sem Língua',
+      era: 'Medieval',
+      region: 'Carthage', region_pt: 'Cartago',
+      tag: 'Persecution', tag_pt: 'Perseguição',
+      text: 'On 23 December 484 Huneric, king of the Vandals, died at Carthage, and the fiercest persecution of his reign died with him. The Vandals were Arian Christians ruling a Catholic population, and that February Huneric had turned the empire’s own weapon against it: an edict copying, almost word for word, the Roman laws against heretics, with the Catholics now cast as the heretics. Churches were handed over, bishops exiled, and thousands driven into the desert.',
+      text_pt: 'Em 23 de dezembro de 484, Hunerico, rei dos vândalos, morreu em Cartago, e a perseguição mais feroz de seu reinado morreu com ele. Os vândalos eram cristãos arianos governando uma população católica, e em fevereiro daquele ano Hunerico voltara contra ela a própria arma do império: um édito que copiava, quase palavra por palavra, as leis romanas contra os hereges, com os católicos agora no papel de hereges. Igrejas foram entregues, bispos exilados e milhares de pessoas levadas para o deserto.',
+      facts: [
+        'The best-known story comes from Tipasa, on the coast west of Carthage, whose Catholics refused an Arian bishop. Huneric had their right hands and tongues cut off. Several writers of the next generation — among them the historian Procopius and the philosopher Aeneas of Gaza — say they met survivors in Constantinople who could still speak clearly, and took it for a miracle.',
+        'His wife was a Roman princess. Eudocia, daughter of the emperor Valentinian III, had been carried off from Rome in the sack of 455 and married to Huneric. After some sixteen years she left him — a Catholic at an Arian court — and went to live in Jerusalem, where she died.',
+        'His successors softened. His nephew Gunthamund let the exiled bishops come home within ten years, and the last Vandal kings sought peace with the Catholics and with Constantinople. It did not save the kingdom: when Justinian sent Belisarius against it in 533, the persecution was part of his case for war.'
+      ],
+      facts_pt: [
+        'A história mais conhecida vem de Tipasa, no litoral a oeste de Cartago, cujos católicos recusaram um bispo ariano. Hunerico mandou cortar-lhes a mão direita e a língua. Vários escritores da geração seguinte — entre eles o historiador Procópio e o filósofo Eneias de Gaza — dizem ter encontrado sobreviventes em Constantinopla que ainda falavam com clareza, e viram nisso um milagre.',
+        'Sua mulher era uma princesa romana. Eudócia, filha do imperador Valentiniano III, fora levada de Roma no saque de 455 e casada com Hunerico. Depois de uns dezesseis anos ela o deixou — uma católica numa corte ariana — e foi viver em Jerusalém, onde morreu.',
+        'Seus sucessores abrandaram. O sobrinho Guntamundo deixou os bispos exilados voltarem em menos de dez anos, e os últimos reis vândalos buscaram a paz com os católicos e com Constantinopla. Isso não salvou o reino: quando Justiniano mandou Belisário contra ele em 533, a perseguição fazia parte de suas razões para a guerra.'
+      ]
+    }
+  ],
+
+  '12-24': [
+    {
+      year: 1865,
+      title: 'Six Veterans and a Greek Word',
+      title_pt: 'Seis Veteranos e uma Palavra Grega',
+      era: 'Modern',
+      region: 'Pulaski, Tennessee', region_pt: 'Pulaski, Tennessee',
+      tag: 'Terror', tag_pt: 'Terror',
+      text: 'On 24 December 1865, by the traditional date, six Confederate veterans met in a law office in Pulaski, Tennessee, and formed a secret society. They named it from the Greek kyklos, circle, added Klan for the alliteration, and gave its officers absurd titles: Grand Cyclops, Grand Magi, Grand Turk. Within two years it had spread across the defeated South as a terrorist movement, whipping, burning and murdering freed slaves and the white Republicans who worked with them, to keep Black Americans from voting.',
+      text_pt: 'Em 24 de dezembro de 1865, segundo a data tradicional, seis veteranos confederados se reuniram num escritório de advocacia em Pulaski, Tennessee, e fundaram uma sociedade secreta. Tiraram o nome do grego kyklos, círculo, acrescentaram Klan pela aliteração e deram a seus dirigentes títulos absurdos: Grande Ciclope, Grande Mago, Grande Turco. Em dois anos ela se espalhara pelo Sul derrotado como um movimento terrorista, que açoitava, incendiava e assassinava escravos libertos e os republicanos brancos que trabalhavam com eles, para impedir os negros americanos de votar.',
+      facts: [
+        'The federal government crushed it. In 1871 Congress passed the Ku Klux Klan Act, President Grant suspended habeas corpus in nine counties of South Carolina, and hundreds of members were prosecuted. By the mid-1870s the first Klan was gone — but its aims were won by other means, as white Democrats took back the Southern states and Reconstruction ended in 1877.',
+        'The Klan most people picture came fifty years later. It was refounded in 1915 on Stone Mountain, in Georgia, inspired by the film The Birth of a Nation, and it adopted the burning cross, which the first Klan had not used. It now targeted Catholics, Jews and immigrants as well as Black Americans, and in the mid-1920s claimed millions of members.',
+        'Pulaski has spent decades refusing the connection. In 1989, when white supremacist groups planned a march there, businesses across the town closed their doors in protest. The owner of the building where the Klan was founded had its historical plaque turned around, so that it faces the wall.'
+      ],
+      facts_pt: [
+        'O governo federal a esmagou. Em 1871 o Congresso aprovou a Lei da Ku Klux Klan, o presidente Grant suspendeu o habeas corpus em nove condados da Carolina do Sul, e centenas de membros foram processados. Em meados da década de 1870 a primeira Klan tinha acabado — mas seus objetivos foram alcançados por outros meios, quando democratas brancos retomaram os estados do Sul e a Reconstrução terminou, em 1877.',
+        'A Klan que a maioria imagina veio cinquenta anos depois. Foi refundada em 1915 na Stone Mountain, na Geórgia, inspirada no filme O Nascimento de uma Nação, e adotou a cruz em chamas, que a primeira Klan não usava. Passou a atacar também católicos, judeus e imigrantes, além dos negros americanos, e em meados da década de 1920 dizia ter milhões de membros.',
+        'Pulaski passou décadas recusando a ligação. Em 1989, quando grupos supremacistas brancos planejaram uma marcha na cidade, o comércio fechou as portas em protesto. O dono do prédio onde a Klan foi fundada mandou virar a placa histórica, que agora está voltada para a parede.'
+      ]
+    }
+  ],
+
   '12-25': [
     {
       year: 800,
@@ -3584,6 +4178,141 @@ var DAILY_CARDS = {
         'Àquela altura ele presidia quase nada. Em 8 de dezembro, os líderes da Rússia, da Ucrânia e da Bielorrússia haviam declarado que a União Soviética não existia mais, e em 21 de dezembro onze repúblicas o confirmaram. No dia seguinte, o último parlamento da União votou sua própria extinção.',
         'A maleta nuclear, com os códigos do arsenal soviético, passou a Boris Iéltsin, presidente da Rússia, naquela mesma noite.',
         'O Estado soviético trocara o Natal pelo Ano-Novo. Depois de anos em que as árvores de Natal foram proibidas por serem religiosas, elas voltaram nos anos 1930 como árvores de Ano-Novo, e os presentes e o Ded Moroz, o Avô Gelo, mudaram-se com elas para a noite de 31 de dezembro, onde continuam na Rússia.'
+      ]
+    }
+  ],
+
+  '12-26': [
+    {
+      year: 1991,
+      title: 'The Chamber Was Half Empty',
+      title_pt: 'O Plenário Estava Meio Vazio',
+      era: 'Contemporary',
+      region: 'Moscow', region_pt: 'Moscou',
+      tag: 'Politics', tag_pt: 'Política',
+      text: 'On 26 December 1991 the Council of the Republics, the upper house of the Supreme Soviet, met in Moscow and adopted a declaration recognising that the Union of Soviet Socialist Republics had ceased to exist as a state. Most of the seats were empty: Russia had recalled its deputies, and several republics had stopped sending anyone months before. The last session of the Union’s parliament was chaired by a Kazakh writer, Anuarbek Alimzhanov — and Kazakhstan had been the last republic to declare independence, ten days earlier.',
+      text_pt: 'Em 26 de dezembro de 1991, o Conselho das Repúblicas, câmara alta do Soviete Supremo, reuniu-se em Moscou e aprovou uma declaração reconhecendo que a União das Repúblicas Socialistas Soviéticas deixara de existir como Estado. A maioria das cadeiras estava vazia: a Rússia chamara de volta seus deputados, e várias repúblicas tinham parado de mandar alguém meses antes. A última sessão do parlamento da União foi presidida por um escritor cazaque, Anuarbek Alimjanov — e o Cazaquistão fora a última república a declarar independência, dez dias antes.',
+      facts: [
+        'Russia took the Soviet seat at the United Nations without a vote. On 24 December Yeltsin wrote to the Secretary-General that Russia would continue the Soviet Union’s membership, including its permanent seat on the Security Council, with the support of the other republics. No one formally objected, and the nameplate was simply changed.',
+        'Russia also took the debts. In exchange for the Soviet Union’s assets abroad — embassies, gold, claims on other countries — it agreed to pay everything the Union had owed. The last payment, to Bosnia and Herzegovina for an old Yugoslav trade debt, was made in 2017, and Moscow announced that the Soviet debt was finally settled.',
+        'Some of it never ended. The internet domain .su, created for the Soviet Union in September 1990, fifteen months before the country disappeared, is still active and still registering addresses. Nobody ever switched it off, and its registry simply kept running.'
+      ],
+      facts_pt: [
+        'A Rússia ficou com a cadeira soviética nas Nações Unidas sem votação. Em 24 de dezembro, Iéltsin escreveu ao secretário-geral que a Rússia daria continuidade à participação da União Soviética, inclusive à cadeira permanente no Conselho de Segurança, com o apoio das demais repúblicas. Ninguém se opôs formalmente, e a placa com o nome foi simplesmente trocada.',
+        'A Rússia também ficou com as dívidas. Em troca dos bens da União Soviética no exterior — embaixadas, ouro, créditos com outros países —, aceitou pagar tudo o que a União devia. O último pagamento, à Bósnia e Herzegovina por uma antiga dívida comercial com a Iugoslávia, foi feito em 2017, e Moscou anunciou que a dívida soviética estava enfim quitada.',
+        'Uma parte nunca acabou. O domínio de internet .su, criado para a União Soviética em setembro de 1990, quinze meses antes de o país desaparecer, continua ativo e registrando endereços. Ninguém nunca o desligou, e seu registro simplesmente continuou funcionando.'
+      ]
+    }
+  ],
+
+  '12-27': [
+    {
+      year: 537,
+      title: 'Designed by Two Mathematicians',
+      title_pt: 'Projetada por Dois Matemáticos',
+      era: 'Medieval',
+      region: 'Constantinople', region_pt: 'Constantinopla',
+      tag: 'Architecture', tag_pt: 'Arquitetura',
+      text: 'On 27 December 537 Justinian consecrated the new cathedral of Holy Wisdom in Constantinople, less than six years after rioters had burned the church that stood on the site. It was designed not by master builders but by two mathematicians: Anthemius of Tralles, who wrote on burning mirrors and conic sections, and Isidore of Miletus, who edited the works of Archimedes. They set a dome 31 metres across over four great piers, wider and higher than anyone had dared. Twenty-one years later it fell in.',
+      text_pt: 'Em 27 de dezembro de 537, Justiniano consagrou a nova catedral da Santa Sabedoria em Constantinopla, menos de seis anos depois de revoltosos incendiarem a igreja que ficava ali. Ela não foi projetada por mestres de obras, mas por dois matemáticos: Antêmio de Trales, que escreveu sobre espelhos incendiários e seções cônicas, e Isidoro de Mileto, que editou as obras de Arquimedes. Puseram uma cúpula de 31 metros de diâmetro sobre quatro grandes pilares, mais larga e mais alta do que alguém ousara. Vinte e um anos depois ela desabou.',
+      facts: [
+        'Hagia Sophia is not named after a saint called Sophia. The name means Holy Wisdom, one of the titles of Christ. And Justinian’s church was the third on the site: the first, of the 360s, burned in a riot in 404, and the second, dedicated in 415, was destroyed in the Nika revolt of 532.',
+        'Earthquakes had weakened it, and in May 558 the dome collapsed. Isidore’s nephew, Isidore the Younger, rebuilt it about six metres higher and more steeply curved, to reduce the outward thrust on the walls, and the church was rededicated in 562. That dome, patched after later partial collapses, is the one that stands today.',
+        'Some visitors left their names. On a marble parapet of the upper gallery, someone carved runes that read, as far as they can still be made out, Halfdan — probably a Norseman in Byzantine service. A second runic inscription was found in the same gallery in the 1960s.'
+      ],
+      facts_pt: [
+        'A Hagia Sophia não tem o nome de uma santa chamada Sofia. O nome significa Santa Sabedoria, um dos títulos de Cristo. E a igreja de Justiniano era a terceira no local: a primeira, dos anos 360, ardeu num motim em 404, e a segunda, dedicada em 415, foi destruída na revolta de Nika, em 532.',
+        'Terremotos a tinham enfraquecido, e em maio de 558 a cúpula desabou. O sobrinho de Isidoro, Isidoro, o Jovem, a reconstruiu cerca de seis metros mais alta e mais curva, para reduzir o empuxo sobre as paredes, e a igreja foi consagrada de novo em 562. Essa cúpula, remendada depois de desabamentos parciais posteriores, é a que está de pé hoje.',
+        'Alguns visitantes deixaram o nome. Num parapeito de mármore da galeria superior, alguém gravou runas que dizem, até onde ainda se consegue ler, Halfdan — provavelmente um nórdico a serviço de Bizâncio. Uma segunda inscrição rúnica foi encontrada na mesma galeria nos anos 1960.'
+      ]
+    }
+  ],
+
+  '12-28': [
+    {
+      year: 457,
+      title: 'Two Friends Took the West',
+      title_pt: 'Dois Amigos Tomaram o Ocidente',
+      era: 'Classical',
+      region: 'Ravenna', region_pt: 'Ravena',
+      tag: 'Coronation', tag_pt: 'Coroação',
+      text: 'On 28 December 457 Majorian was raised to the purple at Ravenna, nine months after the army had first acclaimed him. He came to power with a partner. He and Ricimer had served together under Aetius, the last great general of the West, and the year before they had brought down the emperor Avitus together. Ricimer kept the army; Majorian took the throne. Their partnership lasted less than four years.',
+      text_pt: 'Em 28 de dezembro de 457, Majoriano foi elevado à púrpura em Ravena, nove meses depois de o exército tê-lo aclamado pela primeira vez. Ele chegou ao poder com um sócio. Ele e Ricímero tinham servido juntos sob Aécio, o último grande general do Ocidente, e no ano anterior haviam derrubado juntos o imperador Ávito. Ricímero ficou com o exército; Majoriano, com o trono. A parceria durou menos de quatro anos.',
+      facts: [
+        'Avitus was spared and made a bishop. After his defeat at Placentia in October 456 he was consecrated bishop of that city — a way of removing him from politics — and died soon after. His son-in-law, the poet Sidonius Apollinaris, had to make his peace with the new regime: in 458 he recited a long verse panegyric to Majorian at Lyon, and won a pardon for himself and tax relief for his city.',
+        'He began by writing to the Senate. In a letter that survives among his laws, Majorian promised to govern together with the senators and to suppress the informers who had grown rich on accusations, and said he had accepted the throne out of duty, not desire. His laws over the next years went after tax fraud, corrupt officials and the abuse of the poor by the powerful.',
+        'Procopius tells a story historians doubt but enjoy. Before attacking the Vandals, Majorian went to Carthage himself, disguised as his own ambassador, with his famous hair dyed so that no one would know him. Gaiseric showed him his armoury to impress him, and the weapons began to clash of their own accord. Majorian went home having seen everything he needed.'
+      ],
+      facts_pt: [
+        'Ávito foi poupado e feito bispo. Depois da derrota em Placência, em outubro de 456, foi sagrado bispo daquela cidade — um modo de tirá-lo da política — e morreu pouco depois. Seu genro, o poeta Sidônio Apolinário, teve de fazer as pazes com o novo regime: em 458 recitou um longo panegírico em versos a Majoriano em Lyon, e conseguiu o perdão para si e alívio de impostos para sua cidade.',
+        'Ele começou escrevendo ao Senado. Numa carta que sobrevive entre suas leis, Majoriano prometeu governar junto com os senadores e reprimir os delatores que enriqueciam com acusações, e disse ter aceitado o trono por dever, não por desejo. Suas leis dos anos seguintes atacaram a sonegação, os funcionários corruptos e os abusos dos poderosos contra os pobres.',
+        'Procópio conta uma história de que os historiadores duvidam, mas que adoram. Antes de atacar os vândalos, Majoriano foi pessoalmente a Cartago, disfarçado de seu próprio embaixador, com o cabelo famoso tingido para que ninguém o reconhecesse. Genserico lhe mostrou o arsenal para impressioná-lo, e as armas começaram a se chocar sozinhas. Majoriano voltou para casa tendo visto tudo de que precisava.'
+      ]
+    }
+  ],
+
+  '12-29': [
+    {
+      year: 534,
+      title: 'The First Edition Was Already Out of Date',
+      title_pt: 'A Primeira Edição Já Estava Desatualizada',
+      era: 'Medieval',
+      region: 'Constantinople', region_pt: 'Constantinopla',
+      tag: 'Law', tag_pt: 'Direito',
+      text: 'On 29 December 534 the second edition of Justinian’s Code came into force across the Eastern Roman Empire, and every earlier version became void. The first edition had appeared only five years before, in 529, but since then a commission had condensed the writings of the classical jurists into the Digest, and Justinian had issued dozens of new laws to settle the disputes it uncovered. The code had to be redone. The first edition is lost: we know it from its preface and a scrap of papyrus.',
+      text_pt: 'Em 29 de dezembro de 534, a segunda edição do Código de Justiniano entrou em vigor em todo o Império Romano do Oriente, e todas as versões anteriores perderam a validade. A primeira edição saíra só cinco anos antes, em 529, mas desde então uma comissão condensara os escritos dos juristas clássicos no Digesto, e Justiniano publicara dezenas de leis novas para resolver as controvérsias que o trabalho revelou. O código teve de ser refeito. A primeira edição se perdeu: nós a conhecemos pelo prefácio e por um fragmento de papiro.',
+      facts: [
+        'The Digest was the greater feat. A team led by the jurist Tribonian read some two thousand books of earlier legal writing, about three million lines, and cut them to about a twentieth, in three years. Justinian forbade anyone to write commentaries on it, so that the law could not be confused again; the ban was ignored almost at once.',
+        'It was written in Latin for an empire that spoke Greek. Justinian, a Latin speaker from the Balkans, wanted the law in the language of Rome, but his new laws after 534 were mostly issued in Greek so that they could be understood. Within a few generations the Latin texts were hardly read in Constantinople at all.',
+        'The West nearly lost it. Knowledge of the Digest faded for centuries, until a complete early manuscript resurfaced in Italy in the eleventh century and a teacher at Bologna named Irnerius began lecturing on it. Europe’s first university grew around those lectures, and through Bologna Justinian’s law shaped the legal systems of most of continental Europe and Latin America — Brazil included.'
+      ],
+      facts_pt: [
+        'O Digesto foi a façanha maior. Uma equipe chefiada pelo jurista Triboniano leu uns dois mil livros de doutrina jurídica anterior, cerca de três milhões de linhas, e os reduziu a mais ou menos um vigésimo, em três anos. Justiniano proibiu que se escrevessem comentários a ele, para que o direito não voltasse a se confundir; a proibição foi ignorada quase de imediato.',
+        'Foi escrito em latim para um império que falava grego. Justiniano, um falante de latim vindo dos Bálcãs, queria a lei na língua de Roma, mas suas leis novas depois de 534 foram em geral publicadas em grego, para que fossem entendidas. Em poucas gerações, os textos latinos quase não eram mais lidos em Constantinopla.',
+        'O Ocidente quase o perdeu. O conhecimento do Digesto se apagou por séculos, até que um manuscrito antigo e completo reapareceu na Itália no século XI e um professor de Bolonha chamado Irnério começou a dar aulas sobre ele. A primeira universidade da Europa cresceu em torno dessas aulas, e por meio de Bolonha o direito de Justiniano moldou os sistemas jurídicos de quase toda a Europa continental e da América Latina — o Brasil incluído.'
+      ]
+    },
+    {
+      year: 1607,
+      title: 'He Told the Story Seventeen Years Later',
+      title_pt: 'Ele Contou a História Dezessete Anos Depois',
+      era: 'Early Modern',
+      region: 'Virginia', region_pt: 'Virgínia',
+      tag: 'Encounter', tag_pt: 'Encontro',
+      text: 'Late in December 1607 — on the 29th, by tradition — the English captain John Smith, captured by Powhatan warriors near Jamestown, was brought before Wahunsenacawh, the paramount chief known as Powhatan. According to Smith, his head was laid on two stones and men stood ready to beat out his brains with clubs, when the chief’s daughter Pocahontas, a girl of ten or eleven, took his head in her arms and laid her own upon it to save him. He was released a few days later.',
+      text_pt: 'No fim de dezembro de 1607 — no dia 29, segundo a tradição —, o capitão inglês John Smith, capturado por guerreiros powhatan perto de Jamestown, foi levado diante de Wahunsenacawh, o chefe supremo conhecido como Powhatan. Segundo Smith, puseram sua cabeça sobre duas pedras e homens se prepararam para esmagá-la a golpes de clava, quando a filha do chefe, Pocahontas, uma menina de dez ou onze anos, tomou a cabeça dele nos braços e deitou a sua por cima para salvá-lo. Ele foi solto poucos dias depois.',
+      facts: [
+        'He did not mention it at first. Smith’s account of his captivity, printed in 1608, describes being well fed and kindly treated, with no rescue. The story first appears in a letter he wrote in 1616, while Pocahontas was visiting England, and in full in his history of Virginia of 1624, by which time she was dead and could not contradict it. Smith also wrote of being saved by women in Turkey and in Russia.',
+        'Some historians think something like it happened, but not as he understood it: a ritual of mock execution and adoption that made Smith a subject of Powhatan. Others think he invented it. Pocahontas itself was a nickname, meaning something like playful one; her names were Amonute and, privately, Matoaka.',
+        'Her own story was shorter and harder. In 1613 the English kidnapped her to bargain with her father; she converted, was baptised Rebecca and married the tobacco planter John Rolfe in 1614. The Virginia Company took her to London as proof that the colony could civilise its neighbours. She died at Gravesend in March 1617, at the start of the voyage home, aged about twenty-one.'
+      ],
+      facts_pt: [
+        'No começo ele não falou disso. O relato de Smith sobre o cativeiro, impresso em 1608, descreve que ele foi bem alimentado e bem tratado, sem salvamento nenhum. A história aparece pela primeira vez numa carta que ele escreveu em 1616, quando Pocahontas visitava a Inglaterra, e por inteiro em sua história da Virgínia, de 1624, quando ela já estava morta e não podia desmenti-lo. Smith também contou ter sido salvo por mulheres na Turquia e na Rússia.',
+        'Alguns historiadores acham que algo parecido aconteceu, mas não como ele entendeu: um ritual de execução simulada e adoção que fez de Smith um súdito de Powhatan. Outros acham que ele inventou tudo. O próprio Pocahontas era um apelido, algo como brincalhona; seus nomes eram Amonute e, na intimidade, Matoaka.',
+        'A história dela foi mais curta e mais dura. Em 1613 os ingleses a sequestraram para negociar com o pai; ela se converteu, foi batizada Rebecca e casou-se com o plantador de tabaco John Rolfe em 1614. A Companhia da Virgínia a levou a Londres como prova de que a colônia podia civilizar seus vizinhos. Ela morreu em Gravesend em março de 1617, no início da viagem de volta, com cerca de vinte e um anos.'
+      ]
+    }
+  ],
+
+  '12-31': [
+    {
+      year: 1907,
+      title: 'A Signal Borrowed from Sailors',
+      title_pt: 'Um Sinal Emprestado dos Marinheiros',
+      era: 'Modern',
+      region: 'New York', region_pt: 'Nova York',
+      tag: 'Festival', tag_pt: 'Festa',
+      text: 'At midnight on 31 December 1907 a ball of iron and wood, five feet across and lit by a hundred electric bulbs, was lowered down a flagpole on the roof of One Times Square, the new tower of The New York Times, to welcome 1908. The newspaper had been throwing New Year fireworks parties there, and the city had banned them. The paper’s owner, Adolph Ochs, needed something else, and his chief electrician borrowed the idea from the harbour.',
+      text_pt: 'À meia-noite de 31 de dezembro de 1907, uma bola de ferro e madeira de um metro e meio de diâmetro, iluminada por cem lâmpadas elétricas, desceu por um mastro no alto do One Times Square, a nova torre do The New York Times, para saudar 1908. O jornal vinha dando festas de Ano-Novo com fogos ali, e a cidade os proibira. O dono do jornal, Adolph Ochs, precisava de outra coisa, e seu eletricista-chefe tirou a ideia do porto.',
+      facts: [
+        'Time balls had been telling sailors the hour for seventy years. From 1833 a ball on a mast at the Royal Observatory in Greenwich dropped at exactly one o’clock every afternoon, so that ships on the Thames could set the chronometers their navigation depended on. Ports around the world copied it. Times Square turned a working signal into a party.',
+        'Times Square itself was barely three years old. Until 1904 it was Longacre Square, a district of carriage makers and stables; it was renamed when the Times moved into its new tower, and the paper celebrated with fireworks that New Year’s Eve. The Times moved out to a bigger building in 1913, but the name and the ball stayed.',
+        'Only twice has the ball not dropped. In 1942 and 1943, under the wartime dimout of New York, the crowd in Times Square marked midnight with a minute of silence, followed by chimes played from a sound truck parked at the foot of the tower.'
+      ],
+      facts_pt: [
+        'Bolas do tempo davam a hora aos marinheiros havia setenta anos. A partir de 1833, uma bola num mastro do Observatório Real de Greenwich caía exatamente à uma da tarde, todos os dias, para que os navios no Tâmisa acertassem os cronômetros de que dependia sua navegação. Portos do mundo todo copiaram a ideia. A Times Square transformou um sinal de trabalho numa festa.',
+        'A própria Times Square tinha apenas três anos. Até 1904 era a Longacre Square, um bairro de fabricantes de carruagens e estábulos; ganhou o novo nome quando o Times se mudou para sua nova torre, e o jornal comemorou com fogos naquele réveillon. O Times se mudou para um prédio maior em 1913, mas o nome e a bola ficaram.',
+        'Só duas vezes a bola não desceu. Em 1942 e 1943, com as luzes de Nova York reduzidas pela guerra, a multidão na Times Square marcou a meia-noite com um minuto de silêncio, seguido de sinos tocados de um caminhão de som estacionado ao pé da torre.'
       ]
     }
   ]

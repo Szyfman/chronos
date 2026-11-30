@@ -24,6 +24,12 @@ var currentCard = null;
 
 var score = 0;
 var streak = 0;
+// Score multiplier of the running game (game.js, MULTIPLIER): its step
+// (0 = 1×, 1 = 2×, … 5 = 32×), hits since the last step up, and the highest
+// step reached before the last miss (Recovery climbs back to it faster)
+var multStep = 0;
+var multProg = 0;
+var multPeak = 0;
 var lives = 3;
 var hints = 3;
 var skip = 1;

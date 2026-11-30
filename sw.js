@@ -1,4 +1,4 @@
-const CACHE = 'chronos-v84';
+const CACHE = 'chronos-v85';
 
 const BASE = '/chronos/';
 
@@ -15,6 +15,7 @@ const FILES = [
   BASE + 'src/sfx.js',
   BASE + 'src/hitsfx.js',
   BASE + 'src/i18n.js',
+  BASE + 'src/bonuses.js',
   BASE + 'src/game.js',
   BASE + 'src/runsave.js',
   BASE + 'src/sync.js',

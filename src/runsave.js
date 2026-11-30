@@ -6,9 +6,11 @@
 // game is resumeSavedRun (game.js).
 // Depends on: state.js (deck, timeline, currentCard, cardCluesUsed, score,
 //             streak, lives, hints, skip, gameMode, playMode, eraFilter,
-//             gameActive), cards.js (CARDS, INTERVALS), progression.js
-//             (RECORD_MODES), game.js (runFlags, PLAY_MODE_RULES, daily run
-//             flags, _runStartedDay, normalizeEraFilter, cardYear, _dayStamp)
+//             gameActive, multStep, multProg, multPeak), cards.js (CARDS,
+//             INTERVALS), progression.js (RECORD_MODES, CUSTOM_CATEGORIES),
+//             bonuses.js (bonusLoadoutValid), game.js (runFlags, runBonus,
+//             PLAY_MODE_RULES, daily run flags, _runStartedDay,
+//             normalizeEraFilter, cardYear, _dayStamp, multFromStreak)
 // ─────────────────────────────────────────────────────────────────────────
 
 var RUN_SAVE_KEY = 'chronos_run';
@@ -49,6 +51,9 @@ function saveRun() {
     score: score, streak: streak, lives: lives,
     hints: _runNum(hints), skip: _runNum(skip),
     flags: flags,
+    mult: { step: multStep, prog: multProg, peak: multPeak },
+    bonus: runBonus.on ? { lo: runBonus.lo, used: runBonus.used, prot: runBonus.prot, lifeGain: runBonus.lifeGain,
+      cnt: runBonus.cnt, freeClues: runBonus.freeClues, fired: runBonus.fired } : null,
     daily: _isDailyChallenge && _dailyRunDate
       ? { date: _dayStamp(_dailyRunDate), attempt: _dailyAttempt, recover: !!_isRecoverRun }
       : null
@@ -122,11 +127,40 @@ function _parseRun(raw) {
     else flags[k] = (typeof v === 'number' && isFinite(v) && v >= 0) ? v : def;
   });
 
+  // Multiplier: saves made before Recovery existed derive it from the streak
+  var m = s.mult, mult = multFromStreak(s.streak);
+  if (m && typeof m === 'object' && _runInt(m.step, 0, 20) && _runInt(m.prog, 0, 20) && _runInt(m.peak, 0, 20)) {
+    mult = { step: m.step, prog: m.prog, peak: m.peak };
+  }
+
   return {
     startedDay: s.startedDay, mode: s.mode, playMode: s.playMode,
     eraFilter: normalizeEraFilter(s.eraFilter),
     deck: deck, timeline: timeline, current: current, clues: current ? s.clues : 0,
     score: s.score, streak: s.streak, lives: s.lives, hints: s.hints, skip: s.skip,
-    flags: flags, daily: daily
+    flags: flags, daily: daily, mult: mult, bonus: _parseRunBonus(s.bonus)
+  };
+}
+
+/* The run's bonus state (CUSTOM_BONUSES.md), or null: a missing or broken one
+   — or an item an update removed — only drops the bonuses, never the run. */
+var _RUN_BONUS_KIND = /^(wish|life|streak|phoenix|gain_life|miss:[a-z_]{1,30})$/;
+function _parseRunBonus(b) {
+  if (!b || typeof b !== 'object' || !bonusLoadoutValid(b.lo)) return null;
+  var lo = { forcedTheme: b.lo.forcedTheme === true, fx: b.lo.fx !== false };
+  CUSTOM_CATEGORIES.forEach(function(cat) { lo[cat.id] = b.lo[cat.id]; });
+  var used = {}, cnt = {};
+  if (b.used && typeof b.used === 'object') Object.keys(b.used).forEach(function(k) {
+    if (_RUN_BONUS_KIND.test(k) && b.used[k] === true) used[k] = true;
+  });
+  if (b.cnt && typeof b.cnt === 'object') Object.keys(b.cnt).forEach(function(k) {
+    if (k.length <= 60 && _runInt(b.cnt[k], 0, 1e4)) cnt[k] = b.cnt[k];
+  });
+  var fired = Array.isArray(b.fired) ? b.fired.filter(function(k) { return typeof k === 'string' && _RUN_BONUS_KIND.test(k); }).slice(0, 20) : [];
+  return {
+    lo: lo, used: used, cnt: cnt, fired: fired,
+    prot: _runInt(b.prot, 0, 10) ? b.prot : 0,
+    lifeGain: _runInt(b.lifeGain, 0, 10) ? b.lifeGain : 0,
+    freeClues: _runInt(b.freeClues, 0, 3) ? b.freeClues : 0
   };
 }

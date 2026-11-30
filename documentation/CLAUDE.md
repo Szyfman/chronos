@@ -15,6 +15,15 @@
 
 ---
 
+## Where Things Stand
+
+`documentation/PROJECT_STATUS.md` (in Portuguese) is the handoff between chats: the published version, each line of work with its phase and branch, what is uncommitted or only on the developer's machine, loose ends, a summary of what recent versions shipped, and the release plan. `documentation/RESUME_PROMPTS.md` holds a prompt to resume each line of work.
+
+- Read it first, then check it against git (`git status`, `git branch -vv`, `git log main -1`). When they disagree, git is right and the file gets fixed.
+- Update it when you merge into `main`, pause a feature midway, or change a decision it records — and the feature's prompt when its phase changes. Chats are deleted; what is not written in the repository is lost.
+
+---
+
 ## How to Help
 
 When working on this codebase, you should:
@@ -303,9 +312,10 @@ Modes unlocked by a trophy instead of shown on a menu: **United States** (`usa`,
 const basePoints = isInterval(card)
   ? Math.min(30, 10 + Math.floor((card.endYear - card.startYear) / 100))
   : 10;
-// ×2 per full block of 5 consecutive hits, capped at 32×: cards 1–5 → 1×, 6–10 → 2×, 11–15 → 4×, ...
-score += Math.round(basePoints * streakMultiplier(streak));
+score += _hitPoints(card, prev, next, ctx);   // base × (1 + bonus %) × card multipliers × currentMult() + flat bonus
 ```
+
+The multiplier has its own step (`multStep`), not the streak: ×2 every 5 hits up to 32× (cards 1–5 → 1×, 6–10 → 2×, …). **Recovery**: a miss drops it to 1×, but until it is back to the highest step of the run (`multPeak`) it climbs every 3 hits. The streak counter still resets on a miss, so streak trophies are unchanged. Customization bonuses (`src/bonuses.js`, `documentation/CUSTOM_BONUSES.md`) add +% on base points, flat points, card multipliers and, with the Eternal Flame set, a ceiling up to 80×.
 
 **When modifying**:
 - Consider impact on existing trophies (Iron Mind: 500+ points, etc.)
@@ -420,6 +430,8 @@ score += Math.round(basePoints * streakMultiplier(streak));
 **Preview mode**: set `PREVIEW_ENABLED = true` on the feature branch; the game run on the developer's machine (opened as a file or from localhost) then turns preview on by itself — every item becomes selectable (choices kept in memory only, never saved), locked and secret trivia is shown (customization items and trophies: secret trophies are revealed and every locked trophy or family level opens with its trivia), and a 🧪 TEST badge stays on screen. In the Streak tab, "🧪 Tap a day to play its deck" makes any day of the calendar (past, today, future up to 12 months, already won) start a test run of that day's daily (`startTestDaily`); themed and trophy days are outlined in red. A test run counts as an ordinary Classic run with lives but writes nothing daily (no attempt, record, streak, catch-up, daily mode record or date trophy) and is never saved as a run in progress; `DAILY_THEMES` names and counts are checked on load (console warnings). `?nopreview` turns it off locally; it never turns on for the published site. **Set it back to `false` before merging.**
 
 **Sync**: no change needed in `sync.js` — it accepts any id listed in `CUSTOMIZATIONS` under its category.
+
+**Gameplay bonuses** (`src/bonuses.js`, spec in `documentation/CUSTOM_BONUSES.md`): `ITEM_BONUSES` maps item ids to effects (`{ k, … }`, vocabulary at the top of the file); `CUSTOM_SETS` (pieces per category, tiers by pieces matched, a draft `lore`), `OUTFIT_REWARDS` (by `outfit` trophy id) and `ORIGIN_SYNERGIES` add more. `bonusCompute(bonusLoadout(), mode)` gives the totals, with the caps of `BONUS_CAPS`. They apply to every run with lives except the daily (and Free); the loadout is fixed at the run start and saved in `chronos_run` (`runBonus`, game.js). Preview mode: bonuses follow the preview choices. A new item may get an entry in `ITEM_BONUSES` and be listed as a set piece; a new effect kind needs its handling in `_bonusAggregate` and game.js, a sentence in `bonusText` (en + pt) and an icon in `bonusKindIcon`. The Player Card (`openPlayerCard`, ui.js) opens from the Progress tab's avatar.
 
 ### Fixing a Bug
 
@@ -591,6 +603,7 @@ DOM updates (visible to user)
 | `src/ui.js` | Rendering, animations, interactions | Game rules, content data |
 | `src/i18n.js` | Translations, language switching | Game logic, state management |
 | `src/progression.js` | Player profile: name, XP → level, titles, customizations, mode records, era mastery | Rendering (in ui.js) |
+| `src/bonuses.js` | Gameplay bonuses of customization items, sets, outfits and origin synergies (data + totals, `CUSTOM_BONUSES.md`) | Applying them in a run (game.js), the Player Card (ui.js) |
 | `src/dailycards.js` | Daily reward card content (data only) | Daily challenge rules (in game.js) |
 | `src/dailythemes.js` | Themed daily decks: cards each day of the year always deals (data only) | Deck building (`_withDateCards`, game.js) |
 | `assets/bgm.mp3` | Background music | Volume controls (in ui.js) |
@@ -852,13 +865,12 @@ Resolves: #issue-number (if applicable)
 
 ### Branching Strategy
 
-**Current**: Direct commits to `main` (solo project)
-
-**If project grows**:
-- `main`: Stable, deployed version
-- `develop`: Integration branch
-- `feature/feature-name`: New features
-- `fix/bug-description`: Bug fixes
+- `main` is the published game: GitHub Pages serves it at `https://szyfman.github.io/chronos/`, so **a push to `main` is a release**.
+- Each feature is built on its own branch (`feat/…`, `feature/…`, `fix/…`, `review/…`) created from an updated `main`, with `PREVIEW_ENABLED = true` (progression.js). The developer tests it in the desktop browser.
+- Before merging: `PREVIEW_ENABLED = false`, `sw.js` set to `main`'s current version + 1 (check at merge time — other chats bump it too), `main` merged into the branch, then `git merge --no-ff` into `main` and push. The developer then tests on the phone; if it is bad, revert and bump `sw.js` forward.
+- The working folder is shared by several chats, sometimes at the same moment: run `git status` before anything — it may be on another chat's branch, with uncommitted work that is not yours — and again right before each commit. Stage only your own files, by name (never `git add -A` or `git commit -a`), and never commit, revert or stash another chat's uncommitted work.
+- Small content or documentation changes may go straight to `main`.
+- Push feature branches to `origin` as a backup; a branch that exists only on the developer's machine is lost with it.
 
 ### Versioning
 
@@ -875,15 +887,18 @@ Resolves: #issue-number (if applicable)
 
 ### Current Deployment Method
 
-**Manual** (assumed):
-1. Edit files locally
-2. Test thoroughly
-3. Increment `sw.js` cache version
-4. Commit to git
-5. Upload files to web hosting / push to GitHub Pages
+**GitHub Pages**, from the `main` branch of `Szyfman/chronos`: pushing `main` publishes the game at `https://szyfman.github.io/chronos/` within a few minutes. There is no build and no staging site; the step-by-step for a release is in `documentation/PROJECT_STATUS.md`.
+
+1. Edit files locally, on a feature branch (see *Branching Strategy*)
+2. Test thoroughly in the desktop browser
+3. Preview off, increment `sw.js` cache version
+4. Commit, merge into `main`, push
+5. Check on the phone
 
 ### Pre-Deployment Checklist
 
+- [ ] `PREVIEW_ENABLED` is `false` (progression.js)
+- [ ] `documentation/PROJECT_STATUS.md` updated (published version, what is still in progress)
 - [ ] All files saved
 - [ ] Service worker cache version incremented
 - [ ] No console errors in browser
@@ -1194,4 +1209,4 @@ Migration: None needed (pure UI enhancement)
 
 ---
 
-*This guide was written for AI assistants helping with the Chronos codebase. Last updated: 2026-10-22*
+*This guide was written for AI assistants helping with the Chronos codebase. Last updated: 2026-11-29*

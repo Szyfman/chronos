@@ -859,6 +859,87 @@
   .pf-xp-fill{height:100%;background:var(--gold);border-radius:4px;transition:width .4s}
   .pf-xp-foot{display:flex;justify-content:space-between;gap:8px;font:.58rem/1.3 Inter,sans-serif;color:var(--cream-dim)}
   /* Gameover XP block (reuses the .pf-level-row / .pf-xp-bar pieces) */
+  /* Player Card (ui.js, PLAYER CARD) — a card that flips; between the trophy
+     panel (716) and the trophy modal (800) */
+  .pf-avatar.lg{width:116px;height:116px;font-size:3.3rem;border-width:4px}
+  .pf-avatar.pf-tap{cursor:pointer;padding:0;color:inherit;font-family:inherit;transition:transform .15s}
+  .pf-avatar.pf-tap:active{transform:scale(.94)}
+  .pc-rank{font:600 .62rem/1.3 Inter,sans-serif;margin-top:3px;color:rgba(232,220,192,.75)}
+  .pc-rank b{color:var(--gold)}
+  .pc-rank span{font-style:italic;opacity:.6}
+  .pc-set.secret{opacity:.6;border-style:dashed}
+  .pc-equip{align-self:flex-start;margin-top:2px;padding:6px 12px;border-radius:8px;border:1px solid var(--gold);background:rgba(201,168,76,.14);color:var(--gold);font:700 .62rem/1 Inter,sans-serif;letter-spacing:.04em;cursor:pointer}
+  .pc-equip.done{background:none;border-color:transparent;padding-left:0;cursor:default}
+  body.light .pc-rank b,body.light .pc-equip{color:#1d4ed8;border-color:#1d4ed8}
+  body.light .pc-equip.done{border-color:transparent}
+  #pcard-bg{position:fixed;inset:0;z-index:780;background:rgba(0,0,0,.72);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
+  #pcard-bg.open{opacity:1;pointer-events:all}
+  #pcard{position:fixed;left:50%;top:50%;z-index:781;width:min(360px,calc(100vw - 32px));transform:translate(-50%,-47%) scale(.96);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1);perspective:1400px}
+  #pcard.open{opacity:1;pointer-events:all;transform:translate(-50%,-50%)}
+  #pcard-flip{position:relative;height:min(560px,calc(100dvh - 130px));transition:transform .6s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d}
+  #pcard.flipped #pcard-flip{transform:rotateY(180deg)}
+  @media (prefers-reduced-motion:reduce){#pcard-flip{transition:none}}
+  .pc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:2px solid var(--gold);background:linear-gradient(160deg,#241e12,#110f0a);box-shadow:0 12px 40px rgba(0,0,0,.6);padding:18px 16px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:10px;font-family:Inter,sans-serif;color:#e8dcc0;text-align:left}
+  .pc-face::-webkit-scrollbar{display:none}
+  .pc-face>*{flex-shrink:0}
+  .pc-back{transform:rotateY(180deg)}
+  .pc-hd{display:flex;align-items:center;gap:14px}
+  .pc-id{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .pc-name{font:800 1.05rem/1.2 'Playfair Display',serif;color:var(--gold);overflow-wrap:anywhere}
+  .pc-title{font:600 .72rem/1.3 Inter,sans-serif}
+  .pc-lvl{font:700 .6rem/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(201,168,76,.7)}
+  .pc-sec{font:700 .58rem/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(201,168,76,.6);margin-top:6px}
+  .pc-slot{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(201,168,76,.18);border-radius:10px;background:rgba(201,168,76,.04);cursor:pointer}
+  .pc-slot-i{width:40px;flex-shrink:0;display:flex;justify-content:center;font-size:1.3rem}
+  .pc-slot-i .pf-th-sw{width:36px;height:36px;font-size:1rem}
+  .pc-slot-b{min-width:0}
+  .pc-slot-c{font:700 .52rem/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(201,168,76,.55)}
+  .pc-slot-n{font:700 .78rem/1.3 Inter,sans-serif;margin-top:2px}
+  .pc-slot-x{font:500 .66rem/1.35 Inter,sans-serif;color:#d9c48a;margin-top:2px}
+  .pc-note,.pc-empty,.pc-lore{font:500 .62rem/1.45 Inter,sans-serif;color:rgba(232,220,192,.6)}
+  .pc-lore{font-style:italic;margin-top:4px}
+  .pc-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .pc-chip{padding:4px 9px;border-radius:14px;border:1px solid rgba(201,168,76,.3);background:rgba(201,168,76,.08);font:600 .62rem/1.3 Inter,sans-serif}
+  .pc-chip.capped{opacity:.55}
+  .pc-set{padding:9px 10px;border:1px solid rgba(201,168,76,.15);border-radius:10px;display:flex;flex-direction:column;gap:5px;opacity:.75}
+  .pc-set.on{opacity:1;border-color:rgba(201,168,76,.5);background:rgba(201,168,76,.06)}
+  .pc-set-hd{display:flex;justify-content:space-between;gap:8px;font:700 .76rem/1.3 Inter,sans-serif}
+  .pc-dots{color:var(--gold);letter-spacing:.1em;white-space:nowrap}
+  .pc-pieces{display:flex;flex-wrap:wrap;gap:4px}
+  .pc-piece{font:500 .58rem/1.3 Inter,sans-serif;padding:2px 7px;border-radius:10px;border:1px dashed rgba(201,168,76,.3);color:rgba(232,220,192,.65)}
+  .pc-piece.on{border-style:solid;border-color:var(--gold);color:var(--gold)}
+  .pc-tier{font:500 .64rem/1.4 Inter,sans-serif;color:rgba(232,220,192,.55)}
+  .pc-tier.on{color:#e8dcc0}
+  .pc-tier b{color:var(--gold);font-weight:700}
+  .pc-all summary{cursor:pointer;font:700 .66rem/1.2 Inter,sans-serif;color:var(--gold);padding:8px 0;list-style:none}
+  .pc-all summary::-webkit-details-marker{display:none}
+  .pc-all summary::before{content:'▸ '}
+  .pc-all[open] summary::before{content:'▾ '}
+  .pc-all .pc-set{margin-bottom:8px}
+  .pc-btns{display:flex;gap:10px;margin-top:12px}
+  .pc-btns button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--gold);background:rgba(201,168,76,.12);color:var(--gold);font:700 .72rem/1 Inter,sans-serif;letter-spacing:.06em;cursor:pointer}
+  #pc-close-btn{background:none}
+  body.light .pc-face{background:#ffffff;border-color:#1d4ed8;color:#1e293b}
+  body.light .pc-name,body.light .pc-dots,body.light .pc-tier b,body.light .pc-all summary{color:#1d4ed8}
+  body.light .pc-sec,body.light .pc-lvl,body.light .pc-slot-c{color:#64748b}
+  body.light .pc-slot-x,body.light .pc-tier.on{color:#334155}
+  body.light .pc-note,body.light .pc-empty,body.light .pc-lore,body.light .pc-tier,body.light .pc-piece{color:#64748b}
+  body.light .pc-slot,body.light .pc-set,body.light .pc-chip{border-color:#cbd5e1;background:#f8fafc}
+  body.light .pc-piece.on{color:#1d4ed8;border-color:#1d4ed8}
+  body.light .pc-btns button{border-color:#1d4ed8;color:#1d4ed8;background:#eff6ff}
+  /* Badge of the kind of bonus a customization item gives (bonuses.js) */
+  .pf-bn{position:absolute;top:3px;right:4px;font-size:.6rem;line-height:1}
+  .pf-bn.pf-bn-ttl{position:static;margin-left:6px}
+  #tp-modal-bonus{font:600 .74rem/1.55 Inter,sans-serif;color:#d9c48a;white-space:pre-line;text-align:center;margin:4px 0 12px}
+  body.light #tp-modal-bonus{color:#334155}
+  /* Multiplier next to the streak (game.js, MULTIPLIER) */
+  #mult-val{font-size:.6rem;font-weight:800;margin-left:3px;vertical-align:super;opacity:.85}
+  #mult-val:empty{display:none}
+  /* Gameover: sets and protections of the run, as chips (no points) */
+  #go-bonus{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:300px;margin:-8px auto 18px}
+  #go-bonus:empty{display:none}
+  #go-bonus span{padding:3px 9px;border-radius:12px;border:1px solid rgba(201,168,76,.3);font:600 .58rem/1.3 Inter,sans-serif;color:var(--gold)}
+  body.light #go-bonus span{border-color:#cbd5e1;color:#1d4ed8}
   #go-xp{width:100%;max-width:260px;margin:-8px auto 20px;display:flex;flex-direction:column;gap:6px;text-align:left}
   #go-xp:empty{display:none}
   #go-xp .pf-xp-fill{transition:width .9s cubic-bezier(.22,1,.36,1)}
@@ -1514,6 +1595,7 @@
 <script src="src/sfx.js"></script>
 <script src="src/hitsfx.js"></script>
 <script src="src/i18n.js"></script>
+<script src="src/bonuses.js"></script>
 <script src="src/game.js"></script>
 <script src="src/runsave.js"></script>
 <script src="src/sync.js"></script>
@@ -1658,7 +1740,7 @@
   </div>
   <div id="hdr-center">
     <div id="stats">
-      <div class="stat"><div class="stat-val" id="streak-val">0</div><div class="stat-label" id="streak-lbl">Streak</div></div>
+      <div class="stat"><div class="stat-val"><span id="streak-val">0</span><span id="mult-val"></span></div><div class="stat-label" id="streak-lbl">Streak</div></div>
       <div class="stat"><div class="stat-val" id="placed-val">0</div><div class="stat-label" id="placed-lbl">Placed</div></div>
       <div class="stat"><div class="stat-val" id="score-val">0</div><div class="stat-label" id="score-lbl">Score</div></div>
       <div class="stat" id="lives-stat"><div class="stat-val" id="lives-val">3</div><div class="stat-label" id="lives-lbl">Lives</div></div>
@@ -1751,6 +1833,7 @@
   <div id="go-score-lbl">Final Score</div>
   <div id="go-record"></div>
   <div id="go-xp"></div>
+  <div id="go-bonus"></div>
   <div class="go-btns">
     <button class="go-btn primary" id="go-retry-btn" style="display:none" onclick="retryDailyChallenge()">🔄 Try Again</button>
     <button class="go-btn primary" id="go-dcard-btn" style="display:none">🎴 See Today's Card</button>
@@ -1841,6 +1924,7 @@
   <div id="tp-modal-badge"></div>
   <div id="tp-modal-name"></div>
   <div id="tp-modal-date"></div>
+  <div id="tp-modal-bonus" style="display:none"></div>
   <div id="tp-modal-section-lbl"></div>
   <div id="tp-modal-body"></div>
   <div id="tp-modal-divider" style="height:1px;background:rgba(201,168,76,.12);margin:14px 0;display:none"></div>
@@ -1848,6 +1932,21 @@
   <div id="tp-modal-req-body" style="display:none;font-size:.82rem;line-height:1.65;color:rgba(201,168,76,.55);font-family:Inter,sans-serif"></div>
   <button id="tp-modal-action" style="display:none"></button>
   <button id="tp-modal-close" onclick="closeTrophyModal()">Close</button>
+</div>
+
+<!-- PLAYER CARD (ui.js, openPlayerCard): the profile on the front, bonuses
+     and sets on the back. Below the trophy modal, so an item opened from it
+     shows on top. -->
+<div id="pcard-bg" onclick="closePlayerCard()"></div>
+<div id="pcard">
+  <div id="pcard-flip">
+    <div class="pc-face" id="pc-front"></div>
+    <div class="pc-face pc-back" id="pc-back"></div>
+  </div>
+  <div class="pc-btns">
+    <button id="pc-flip-btn" onclick="flipPlayerCard()"></button>
+    <button id="pc-close-btn" onclick="closePlayerCard()"></button>
+  </div>
 </div>
 
 <!-- DAILY REWARD CARD MODAL -->
